@@ -464,6 +464,8 @@ function fallbackCopy(val){
   const ta=document.createElement("textarea");ta.value=val;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);
 }
 function openDriveSubmit(){if(window.DriveManager&&window.DriveManager.getEffective){const eff=window.DriveManager.getEffective();if(eff.url){window.open(eff.url,"_blank","noopener,noreferrer");return;}window.DriveManager.openModal("Em chưa lưu liên kết thư mục. Hãy dán link Google Drive cá nhân do Thầy Giang đã cấp:");}}
+
+  if(location.hash==="#ex"){document.querySelector('.mode-btn[data-mode="practice"]')?.click();document.querySelector('.sub-tab[data-sub="p-ex"]')?.click();}
 </script>
 </body>
 </html>
