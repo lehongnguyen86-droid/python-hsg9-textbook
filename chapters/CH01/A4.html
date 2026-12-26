@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tập 1 · Chương 1 — Môi trường Python, Biến, Kiểu dữ liệu, Toán tử &amp; I/O (Bản Học sinh)</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{max-width:100%;overflow-x:hidden}
+  body{font-family:'Segoe UI',Arial,sans-serif;max-width:940px;margin:18px auto;padding:0 16px;line-height:1.62;color:#0f172a;background:#f8fafc;font-size:15px}
+  h1{color:#0f172a;border-bottom:3px solid #0284c7;padding-bottom:8px;font-size:1.55rem}
+  h2{color:#0369a1;margin-top:24px;font-size:1.2rem;border-left:4px solid #0284c7;padding-left:10px;page-break-after:avoid}
+  h3{color:#0f172a;margin:14px 0 6px;font-size:1.03rem;page-break-after:avoid}
+  .badge{display:inline-block;background:#e0f2fe;color:#075985;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700;margin:0 4px 4px 0}
+  .box{background:#fff;border:1px solid #cbd5e1;border-left:4px solid #0284c7;padding:11px 14px;margin:11px 0;border-radius:6px;page-break-inside:avoid}
+  .warn{border-left-color:#dc2626;background:#fef2f2}
+  .tip{border-left-color:#16a34a;background:#f0fdf4}
+  pre{background:#0f172a;color:#e2e8f0;padding:11px 13px;border-radius:6px;overflow-x:auto;font-size:13.2px;line-height:1.45;page-break-inside:avoid}
+  code{font-family:Consolas,'Courier New',monospace;font-size:0.93em}
+  .table-wrap{width:100%;overflow-x:auto;margin:10px 0}
+  table{border-collapse:collapse;width:100%;background:#fff;font-size:13.8px}
+  th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:#f0f9ff;color:#0c4a6e}
+  td.c,th.c{text-align:center}
+  .prob{background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:10px 14px;margin:10px 0;page-break-inside:avoid}
+  @page{size:A4;margin:13mm}
+  @media print{
+    body{background:#fff;margin:0;max-width:none;font-size:10.3pt;color:#000}
+    pre{background:#f1f5f9;color:#0f172a;border:1px solid #94a3b8}
+    .table-wrap{overflow:visible}
+  }
+
+    .prob-card{background:#fff;border:1px solid #cbd5e1;border-left:4px solid #0284c7;border-radius:8px;padding:11px 14px;margin:12px 0;page-break-inside:avoid}
+    .prob-cp{border-left-color:#d97706;background:#fffbeb}
+    .prob-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid #e2e8f0}
+    .prob-title{font-weight:800;font-size:14.5px;color:#0f172a}
+    .prob-meta{margin-left:auto;font-family:Consolas,monospace;font-size:11.5px;color:#475569;background:#f1f5f9;padding:2px 7px;border-radius:6px}
+    .prob-sec{margin-bottom:6px}
+    .io-spec{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:6px 10px;margin:6px 0;font-size:13px}
+    .ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:6px}
+    .ex-block{border:1px solid #cbd5e1;border-radius:6px;overflow:hidden;background:#fff}
+    .ex-head{background:#e2e8f0;padding:3px 9px;font-weight:700;font-size:12px;color:#1e293b}
+    .io-tbl{margin:0!important;width:100%;border-collapse:collapse;font-size:12.5px}
+    .io-tbl th{background:#f1f5f9;font-size:11.5px;padding:3px 8px;width:50%;text-align:left}
+    .io-tbl td{padding:0!important;border-top:1px solid #cbd5e1;vertical-align:top}
+    .io-pre{margin:0;border-radius:0;padding:7px 9px;background:#0f172a;color:#e2e8f0;font-family:Consolas,monospace;font-size:12.4px;white-space:pre-wrap;word-break:break-word}
+    .tier-core{background:#dcfce7;color:#166534;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700}
+    .tier-hsg{background:#ede9fe;color:#5b21b6;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700}
+    .tier-cp{background:#fef3c7;color:#92400e;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700}
+    @media print{ .io-pre{background:#f1f5f9!important;color:#0f172a!important;border:1px solid #94a3b8} }
+    
+
+.subm-box{margin-top:9px;background:#f0fdf4;border:1.5px solid #16a34a;border-radius:7px;padding:8px 11px;font-size:12.5px;color:#0f172a;page-break-inside:avoid}
+.subm-title{font-weight:800;color:#14532d;margin-bottom:5px;font-size:13px}
+.subm-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin-bottom:5px}
+.subm-grid code{background:#dcfce7;color:#14532d;padding:1px 5px;border-radius:4px;font-weight:700;font-family:Consolas,monospace}
+.subm-chk{margin:4px 0 0;padding-left:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:12px}
+.subm-chk li::before{content:"☐ ";font-weight:800;color:#15803d}
+.drive-note{font-size:11.5px;color:#92400e;margin-top:4px}
+@media print{.subm-box{background:#fff;border:1.5px solid #0f172a}.subm-grid code{background:#f1f5f9;color:#0f172a}}
+
+</style>
+</head>
+<body><div style="margin-bottom:10px"><a href="../../index.html" style="text-decoration:none;background:#0284c7;color:#fff;padding:5px 12px;border-radius:7px;font-weight:700;font-size:13px">🏠 Về trang chủ giáo trình</a></div>
+<span class="badge">TẬP 1 · CHƯƠNG 1</span>
+<span class="badge">BẢN HỌC SINH • v1.4-DRAFT</span>
+<span class="badge">F01–F03 · L0</span>
+<span class="badge">TÁI SỬ DỤNG NHIỀU NĂM</span>
+<h1>Chương 1: Môi trường Python, Biến, Kiểu dữ liệu, Toán tử &amp; Nhập/Xuất</h1>
+
+<div class="box">
+  <strong>Mục tiêu sau khi học xong Chương 1:</strong>
+  <ul>
+    <li>Tạo, lưu và chạy được chương trình Python 3 cơ bản (<code>.py</code>), hiểu thông báo lỗi cú pháp/chuyển kiểu cơ bản.</li>
+    <li>Phân biệt và sử dụng đúng 4 kiểu dữ liệu cốt lõi: <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code> (<code>F01</code>).</li>
+    <li>Đọc và ghi dữ liệu chuẩn <code>STDIO</code> bằng <code>input()</code>, <code>map()</code>, <code>print()</code> và <em>f-string</em> (<code>F02</code>).</li>
+    <li>Thành thạo các toán tử số học — đặc biệt phân biệt <code>/</code>, <code>//</code>, <code>%</code> và <strong>chính xác số nguyên lớn</strong> (<code>F03</code>).</li>
+  </ul>
+  <p style="margin-bottom:0"><strong>Kiến thức tiền đề:</strong> Không yêu cầu đã biết lập trình; biết các phép tính số học THCS và thao tác tệp cơ bản.</p>
+</div>
+
+<h2>1.1. Môi trường Python &amp; chương trình đầu tiên</h2>
+<p>Một chương trình Python 3 được lưu trong tệp có phần mở rộng <code>.py</code> (ví dụ <code>bai1.py</code>) và thực thi tuần tự từ trên xuống dưới. Quy tắc vàng khi làm bài lập trình chấm tự động:</p>
+<ul>
+  <li><strong>Không in lời nhắc thừa:</strong> viết <code>input()</code>, <em>không</em> viết <code>input("Nhap n: ")</code> vì máy chấm sẽ coi dòng chữ đó là sai định dạng output.</li>
+  <li><strong>Mã hóa UTF-8:</strong> lưu tệp với UTF-8; với bài có yêu cầu xuất chữ cái/số, luôn xuất đúng y hệt ký tự đề bài yêu cầu.</li>
+</ul>
+<pre># Chuong trinh dau tien
+print("Xin chao Python 3!")</pre>
+
+<h2>1.2. Biến và 4 kiểu dữ liệu cốt lõi (<code>F01</code>)</h2>
+<p><strong>Biến</strong> là tên gắn với một giá trị trong bộ nhớ. Tên biến chỉ gồm chữ cái không dấu, chữ số, dấu gạch dưới <code>_</code> và không bắt đầu bằng chữ số; phân biệt chữ hoa/thường (<code>soA</code> khác <code>soa</code>).</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Kiểu</th><th>Tên đầy đủ</th><th>Ví dụ</th><th>Ghi chú khi giải bài</th></tr>
+  <tr><td><code>int</code></td><td>Số nguyên</td><td><code>-7</code>, <code>0</code>, <code>10**18</code></td><td>Python hỗ trợ số nguyên lớn <strong>chính xác tuyệt đối</strong> (không tràn 64-bit).</td></tr>
+  <tr><td><code>float</code></td><td>Số thực</td><td><code>3.14</code>, <code>2.0</code></td><td>Có thể sai số làm tròn với số rất lớn (ví dụ &gt; <code>10<sup>15</sup></code>).</td></tr>
+  <tr><td><code>str</code></td><td>Xâu ký tự</td><td><code>"123"</code>, <code>'A'</code></td><td><code>"12" + "3"</code> cho <code>"123"</code>, <strong>không</strong> phải <code>15</code>!</td></tr>
+  <tr><td><code>bool</code></td><td>Logic</td><td><code>True</code>, <code>False</code></td><td>Kết quả của phép so sánh như <code>a &gt; b</code>.</td></tr>
+</table>
+</div>
+
+<h2>1.3. Toán tử số học &amp; bẫy chia nguyên / chia dư (<code>F03</code>)</h2>
+<div class="table-wrap">
+<table>
+  <tr><th class="c">Toán tử</th><th>Ý nghĩa</th><th class="c">Ví dụ</th><th class="c">Kết quả</th><th>Lưu ý quan trọng</th></tr>
+  <tr><td class="c"><code>+  -  *</code></td><td>Cộng, trừ, nhân</td><td class="c"><code>7 * 3</code></td><td class="c"><code>21</code></td><td>Với <code>int</code> cho kết quả <code>int</code> chính xác</td></tr>
+  <tr><td class="c"><code>**</code></td><td>Lũy thừa</td><td class="c"><code>2 ** 5</code></td><td class="c"><code>32</code></td><td>Tính trước phép nhân/chia</td></tr>
+  <tr><td class="c"><code>/</code></td><td>Chia <strong>thực</strong></td><td class="c"><code>6 / 2</code></td><td class="c"><code>3.0</code></td><td>Luôn trả về <code>float</code> — dễ sai với số nguyên lớn!</td></tr>
+  <tr><td class="c"><code>//</code></td><td>Chia <strong>nguyên</strong> (làm tròn xuống)</td><td class="c"><code>7 // 3</code></td><td class="c"><code>2</code></td><td>An toàn tuyệt đối cho số nguyên lớn</td></tr>
+  <tr><td class="c"><code>%</code></td><td>Chia lấy <strong>dư</strong></td><td class="c"><code>7 % 3</code></td><td class="c"><code>1</code></td><td>Tách chữ số cuối (<code>n % 10</code>), chu kỳ đồng hồ</td></tr>
+</table>
+</div>
+<div class="box warn">
+  <strong>Điều kiện áp dụng &amp; cảnh báo số âm:</strong>
+  <ul>
+    <li>Không được chia hoặc lấy dư cho <code>0</code> (lỗi <code>ZeroDivisionError</code>).</li>
+    <li>Với số âm, Python làm tròn <strong>xuống âm vô cực</strong>: <code>-7 // 3 == -3</code> và <code>-7 % 3 == 2</code> (khác C++/Pascal). Luôn ghi rõ điều kiện số dương hoặc kiểm chứng lại khi bài có số âm.</li>
+    <li>Khi cần tính phần nguyên của <code>m × n × (n-1) / 2</code>, <strong>bắt buộc dùng <code>//</code></strong> để không xuất ra <code>.0</code> và không mất độ chính xác ở <code>10<sup>18</sup></code>.</li>
+  </ul>
+</div>
+
+<h2>1.4. Nhập / xuất chuẩn (<code>STDIO</code>) &amp; f-string Python 3 (<code>F02</code>)</h2>
+<pre># Doc 2 so nguyen tren cung 1 dong, cach nhau boi khoang trang
+a, b = map(int, input().split())
+
+# In nhieu gia tri cach nhau boi 1 dau cach
+print(a + b, a - b)
+
+# In so thuc lam tron dung 2 chu so thap phan (f-string Python 3 chuan)
+r = float(input())
+print(f"{3.14 * r * r:.2f}")</pre>
+<p class="tip box"><strong>Mẹo chuẩn hóa:</strong> Dùng <em>f-string</em> <code>f"{x:.3f}"</code> thay cho cú pháp cũ <code>"%.3f" % x</code>. Nếu đề có dữ liệu số lượng lớn hoặc nhiều dòng có thể trống, ta sẽ dùng <code>sys.stdin.read().split()</code> ở các chương sau.</p>
+
+<h2>1.5. Ví dụ mẫu có hướng dẫn &amp; Bảng mô phỏng</h2>
+<p><em>Lưu ý: Hai ví dụ dưới đây khác hoàn toàn các bài tập tự luyện ở Mục 1.7.</em></p>
+
+<h3>Ví dụ mẫu 1 — Quy đổi tổng số giây thành Giờ, Phút, Giây</h3>
+<p>Cho <code>T</code> giây (<code>0 ≤ T ≤ 10<sup>9</sup></code>). In <code>h m s</code> tương ứng (<code>0 ≤ m, s &lt; 60</code>).</p>
+<pre>T = int(input())
+h = T // 3600
+con_lai = T % 3600
+m = con_lai // 60
+s = con_lai % 60
+print(h, m, s)</pre>
+<div class="table-wrap">
+<table>
+  <tr><th class="c">Bước</th><th>Lệnh thực thi</th><th class="c"><code>T</code></th><th class="c"><code>h</code></th><th class="c"><code>con_lai</code></th><th class="c"><code>m</code></th><th class="c"><code>s</code></th></tr>
+  <tr><td class="c">1</td><td><code>T = int(input())</code> (đọc <code>3665</code>)</td><td class="c">3665</td><td class="c">—</td><td class="c">—</td><td class="c">—</td><td class="c">—</td></tr>
+  <tr><td class="c">2</td><td><code>h = T // 3600</code></td><td class="c">3665</td><td class="c">1</td><td class="c">—</td><td class="c">—</td><td class="c">—</td></tr>
+  <tr><td class="c">3</td><td><code>con_lai = T % 3600</code></td><td class="c">3665</td><td class="c">1</td><td class="c">65</td><td class="c">—</td><td class="c">—</td></tr>
+  <tr><td class="c">4</td><td><code>m = con_lai // 60</code></td><td class="c">3665</td><td class="c">1</td><td class="c">65</td><td class="c">1</td><td class="c">—</td></tr>
+  <tr><td class="c">5</td><td><code>s = con_lai % 60</code> → In <code>1 1 5</code></td><td class="c">3665</td><td class="c">1</td><td class="c">65</td><td class="c">1</td><td class="c">5</td></tr>
+</table>
+</div>
+
+<h3>Ví dụ mẫu 2 — Chu vi và diện tích hình chữ nhật</h3>
+<p>Cho 2 số thực dương <code>dai, rong</code> trên một dòng. In chu vi và diện tích làm tròn 2 chữ số thập phân.</p>
+<pre>dai, rong = map(float, input().split())
+chu_vi = 2 * (dai + rong)
+dien_tich = dai * rong
+print(f"{chu_vi:.2f} {dien_tich:.2f}")  # Voi 3.5 2 -> 11.00 7.00</pre>
+
+<h2>1.6. Bốn lỗi thường gặp &amp; Checklist tự kiểm</h2>
+<ol>
+  <li><strong>Quên ép kiểu:</strong> <code>a = input(); b = input(); print(a + b)</code> nối 2 xâu thay vì cộng số (<code>"2" + "3" = "23"</code>).</li>
+  <li><strong>In lời nhắc trong <code>input()</code>:</strong> làm sai hợp đồng output khi chấm tự động.</li>
+  <li><strong>Dùng <code>/</code> thay vì <code>//</code>:</strong> xuất ra <code>12.0</code> thay vì <code>12</code>, hoặc sai số với số lớn hơn <code>10<sup>15</sup></code>.</li>
+  <li><strong>Nhầm thứ tự ưu tiên phép toán:</strong> viết <code>a + b / 2</code> thay vì <code>(a + b) / 2</code>.</li>
+</ol>
+<div class="box">
+  <strong>Checklist trước khi nộp mỗi bài:</strong>
+  ☐ Không có lời nhắc trong <code>input()</code> · ☐ Đúng số lượng giá trị &amp; thứ tự output · ☐ Đúng kiểu <code>int</code> / số chữ số thập phân · ☐ Đã tự thử giá trị biên nhỏ nhất và lớn nhất.
+</div>
+
+<h2>1.7. Bài tập tự luyện phân hóa (5 bậc nhận thức — <code>STDIO</code>)</h2>
+<p><em>Không chứa lời giải hoặc test ẩn. Học sinh tự viết code và kiểm tra với ví dụ trước khi nộp.</em></p>
+
+<div class="prob">
+  <strong>Bài 1 — Nhận biết (<code>P1_TIME</code>): Đổi phút sang giờ và phút</strong><br>
+  Cho một số nguyên không âm <code>P</code> (<code>0 ≤ P ≤ 10<sup>9</sup></code>). In <code>h m</code> (số giờ nguyên và số phút lẻ <code>0 ≤ m &lt; 60</code>).<br>
+  <em>Ví dụ:</em> Input <code>135</code> → Output <code>2 15</code>.
+</div>
+
+<div class="prob">
+  <strong>Bài 2 — Thông hiểu (<code>P2_ARITH</code>): Năm phép tính số nguyên</strong><br>
+  Cho hai số nguyên dương <code>a, b</code> trên cùng một dòng (<code>1 ≤ a, b ≤ 10<sup>9</sup></code>). In trên một dòng 5 số nguyên cách nhau một dấu cách: tổng <code>a+b</code>, hiệu <code>a-b</code>, tích <code>a*b</code>, thương nguyên <code>a//b</code> và số dư <code>a%b</code>.<br>
+  <em>Ví dụ:</em> Input <code>17 5</code> → Output <code>22 12 85 3 2</code>.
+</div>
+
+<div class="prob">
+  <strong>Bài 3 — Vận dụng (<code>P3_DIGITS3</code>): Tổng các chữ số của số có 3 chữ số</strong><br>
+  Cho một số nguyên dương <code>n</code> có đúng 3 chữ số (<code>100 ≤ n ≤ 999</code>). Dùng <code>//</code> và <code>%</code> (không đổi sang xâu) để tính tổng 3 chữ số của <code>n</code>.<br>
+  <em>Ví dụ:</em> Input <code>508</code> → Output <code>13</code>.
+</div>
+
+<div class="prob">
+  <strong>Bài 4 — Vận dụng cao (<code>P4_TRIANGLES</code>): Đếm số tam giác trên hai đường thẳng song song</strong><br>
+  Trên đường thẳng <code>d<sub>1</sub></code> có <code>m</code> điểm phân biệt, trên đường thẳng <code>d<sub>2</sub></code> song song với <code>d<sub>1</sub></code> có <code>n</code> điểm phân biệt (<code>0 ≤ m, n ≤ 10<sup>6</sup></code>). Hỏi có bao nhiêu tam giác <strong>khác nhau</strong> tạo thành từ 3 đỉnh chọn trong số <code>m + n</code> điểm đó? In một số nguyên duy nhất.<br>
+  <em>Gợi ý phân tích:</em> Nghĩ xem có <strong>mấy cách</strong> chọn 3 điểm không thẳng hàng từ hai đường thẳng song song!<br>
+  <em>Ví dụ:</em> Input <code>2 3</code> → Output <code>9</code>.
+</div>
+
+<div class="prob">
+  <strong>Bài 5 — Nâng cao (<code>P5_CLOCK</code>): Đồng hồ điện tử sau <code>K</code> phút</strong><br>
+  Một đồng hồ 24 giờ đang chỉ <code>H</code> giờ <code>M</code> phút (<code>0 ≤ H ≤ 23</code>, <code>0 ≤ M ≤ 59</code>). Sau đúng <code>K</code> phút nữa (<code>0 ≤ K ≤ 10<sup>9</sup></code>), đồng hồ sẽ chỉ mấy giờ, mấy phút? In <code>H_moi M_moi</code> (không cần thêm số 0 đứng đầu).<br>
+  <em>Ví dụ:</em> Input <code>23 50 25</code> → Output <code>0 15</code>.
+</div>
+
+<h2>1.8. Checkpoint độc lập cuối chương (<code>CP_BRICKS</code> — <code>STDIO</code>)</h2>
+<div class="box">
+  <p>Cần lát kín một con đường thẳng dài <code>L</code> cm bằng các viên gạch giống nhau, mỗi viên dài <code>d</code> cm và <strong>không được cắt gạch</strong> (có thể dư ra ngoài mép cuối). Cho <code>L</code> và <code>d</code> (<code>1 ≤ L, d ≤ 10<sup>18</sup></code>). Tính số viên gạch <strong>ít nhất</strong> cần dùng (in một số nguyên).</p>
+  <p><strong>Yêu cầu bắt buộc:</strong> (1) Giải bằng <strong>số nguyên chính xác</strong> (không dùng số thực <code>math.ceil(L/d)</code>); (2) Tự ghi ra <strong>3 test biên</strong> (<code>L</code> chia hết cho <code>d</code>, <code>L &lt; d</code>, và <code>L = 10<sup>18</sup>+1, d = 2</code>) kèm kết quả dự kiến trước khi chạy.</p>
+  <p><em>Lưu ý:</em> Một bài checkpoint cuối chương chỉ tạo 1 minh chứng cho nhóm kỹ năng <code>F01–F03 / D08</code>.</p>
+</div>
+
+<section style="margin-top:22px"><h2>Phụ lục Bài tập chi tiết kèm Ví dụ Input / Output (STDIO)</h2><div class="prob-card"><div class="prob-head"><span class="prob-title">Bài 1 — Nhận biết — <code>CH01_B01</code> <small style="opacity:.7;font-weight:600">(P1_TIME)</small></span><span class="tier-core">NỀN TẢNG (CORE)</span><span class="prob-meta">B01 · O(1) · STDIO</span></div><div class="prob-sec"><strong>Đề bài:</strong> Cho tổng số phút <code>P</code> (<code>0 ≤ P ≤ 10⁹</code>). Đổi <code>P</code> sang số giờ <code>h</code> và số phút lẻ <code>m</code>.</div><div class="io-spec"><div><strong>Dữ liệu vào (Input):</strong> 1 dòng chứa số nguyên không âm <code>P</code> (<code>0 ≤ P ≤ 10⁹</code>).</div><div><strong>Kết quả ra (Output):</strong> 1 dòng gồm 2 số nguyên <code>h m</code> cách nhau 1 dấu cách (<code>h = P // 60</code>, <code>m = P % 60</code>).</div></div><div class="ex-grid"><div class="ex-block"><div class="ex-head"><span>Ví dụ 1</span></div><table class="io-tbl"><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td><pre class="io-pre io-in">135</pre></td><td><pre class="io-pre">2 15</pre></td></tr></tbody></table></div><div class="ex-block"><div class="ex-head"><span>Ví dụ 2</span></div><table class="io-tbl"><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td><pre class="io-pre io-in">0</pre></td><td><pre class="io-pre">0 0</pre></td></tr></tbody></table></div></div><div class="subm-box"><div class="subm-title"><span>THÔNG TIN NỘP BÀI</span><span>Mã chuẩn: <code>CH01_B01</code></span></div><div class="subm-grid"><div>Mã bài: <code>CH01_B01</code></div><div>Thư mục chương: <code>CH01_BIEN_KIEUDULIEU</code></div><div>Thư mục bài: <code>CH01_B01_DOIGIO</code></div><div>File chương trình: <code>CH01_B01_DOIGIO.py</code></div><div>Kiểu I/O: <code>STDIO</code> (nhập/xuất chuẩn)</div><div>Hình thức nộp: <strong>Google Drive cá nhân</strong></div></div><div class="drive-note"><strong>Lưu ý nộp bài:</strong> Tải file lên đúng thư mục Google Drive cá nhân do Thầy Giang cấp (cấu trúc: <code>HSG_TIN9_2026-2027/HO_TEN_HOC_SINH/CH01_BIEN_KIEUDULIEU/CH01_B01_DOIGIO/CH01_B01_DOIGIO.py</code>). Không nộp testcase ẩn hoặc lời giải giáo viên.</div><ul class="subm-chk"><li>Đã đặt đúng tên thư mục</li><li>Đã đặt đúng tên file Python</li><li>Đã kiểm tra chương trình</li><li>Đã thử các ví dụ và trường hợp biên</li><li>Đã tải bài lên đúng thư mục Google Drive</li></ul></div></div><div class="prob-card"><div class="prob-head"><span class="prob-title">Bài 2 — Thông hiểu — <code>CH01_B02</code> <small style="opacity:.7;font-weight:600">(P2_ARITH)</small></span><span class="tier-core">NỀN TẢNG (CORE)</span><span class="prob-meta">B01 · O(1) · STDIO</span></div><div class="prob-sec"><strong>Đề bài:</strong> Nhập 2 số nguyên dương <code>a, b</code> (<code>1 ≤ a, b ≤ 10⁹</code>). Tính 5 phép toán số nguyên cơ bản.</div><div class="io-spec"><div><strong>Dữ liệu vào (Input):</strong> 1 dòng gồm 2 số nguyên dương <code>a b</code>.</div><div><strong>Kết quả ra (Output):</strong> 1 dòng gồm 5 số cách nhau 1 dấu cách: <code>a+b a-b a*b a//b a%b</code>.</div></div><div class="ex-grid"><div class="ex-block"><div class="ex-head"><span>Ví dụ 1</span></div><table class="io-tbl"><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td><pre class="io-pre io-in">17 5</pre></td><td><pre class="io-pre">22 12 85 3 2</pre></td></tr></tbody></table></div><div class="ex-block"><div class="ex-head"><span>Ví dụ 2</span></div><table class="io-tbl"><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td><pre class="io-pre io-in">1 1</pre></td><td><pre class="io-pre">2 0 1 1 0</pre></td></tr></tbody></table></div></div><div class="subm-box"><div class="subm-title"><span>THÔNG TIN NỘP BÀI</span><span>Mã chuẩn: <code>CH01_B02</code></span></div><div class="subm-grid"><div>Mã bài: <code>CH01_B02</code></div><div>Thư mục chương: <code>CH01_BIEN_KIEUDULIEU</code></div><div>Thư mục bài: <code>CH01_B02_NAMPHETOAN</code></div><div>File chương trình: <code>CH01_B02_NAMPHETOAN.py</code></div><div>Kiểu I/O: <code>STDIO</code> (nhập/xuất chuẩn)</div><div>Hình thức nộp: <strong>Google Drive cá nhân</strong></div></div><div class="drive-note"><strong>Lưu ý nộp bài:</strong> Tải file lên đúng thư mục Google Drive cá nhân do Thầy Giang cấp (cấu trúc: <code>HSG_TIN9_2026-2027/HO_TEN_HOC_SINH/CH01_BIEN_KIEUDULIEU/CH01_B02_NAMPHETOAN/CH01_B02_NAMPHETOAN.py</code>). Không nộp testcase ẩn hoặc lời giải giáo viên.</div><ul class="subm-chk"><li>Đã đặt đúng tên thư mục</li><li>Đã đặt đúng tên file Python</li><li>Đã kiểm tra chương trình</li><li>Đã thử các ví dụ và trường hợp biên</li><li>Đã tải bài lên đúng thư mục Google Drive</li></ul></div></div><div class="prob-card"><div class="prob-head"><span class="prob-title">Bài 3 — Vận dụng — <code>CH01_B03</code> <small style="opacity:.7;font-weight:600">(P3_DIGITS3)</small></span><span class="tier-core">NỀN TẢNG (CORE)</span><span class="prob-meta">B02 · O(1) · STDIO</span></div><div class="prob-sec"><strong>Đề bài:</strong> Nhập số nguyên dương <code>n</code> có đúng 3 chữ số (<code>100 ≤ n ≤ 999</code>). Tính tổng 3 chữ số bằng phép chia nguyên <code>//</code> và lấy dư <code>%</code>.</div><div class="io-spec"><div><strong>Dữ liệu vào (Input):</strong> 1 dòng chứa số nguyên <code>n</code> (<code>100 ≤ n ≤ 999</code>).</div><div><strong>Kết quả ra (Output):</strong> 1 dòng chứa tổng 3 chữ số của <code>n</code>.</div></div><div class="ex-grid"><div class="ex-block"><div class="ex-head"><span>Ví dụ 1</span></div><table class="io-tbl"><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td><pre class="io-pre io-in">508</pre></td><td><pre class="io-pre">13</pre></td></tr></tbody></table></div><div class="ex-block"><div class="ex-head"><span>Ví dụ 2</span></div><table class="io-tbl"><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td><pre class="io-pre io-in">100</pre></td><td><pre class="io-pre">1</pre></td></tr></tbody></table></div></div><div class="subm-box"><div class="subm-title"><span>THÔNG TIN NỘP BÀI</span><span>Mã chuẩn: <code>CH01_B03</code></span></div><div class="subm-grid"><div>Mã bài: <code>CH01_B03</code></div><div>Thư mục chương: <code>CH01_BIEN_KIEUDULIEU</code></div><div>Thư mục bài: <code>CH01_B03_TONGCHUSO3</code></div><div>File chương trình: <code>CH01_B03_TONGCHUSO3.py</code></div><div>Kiểu I/O: <code>STDIO</code> (nhập/xuất chuẩn)</div><div>Hình thức nộp: <strong>Google Drive cá nhân</strong></div></div><div class="drive-note"><strong>Lưu ý nộp bài:</strong> Tải file lên đúng thư mục Google Drive cá nhân do Thầy Giang cấp (cấu trúc: <code>HSG_TIN9_2026-2027/HO_TEN_HOC_SINH/CH01_BIEN_KIEUDULIEU/CH01_B03_TONGCHUSO3/CH01_B03_TONGCHUSO3.py</code>). Không nộp testcase ẩn hoặc lời giải giáo viên.</div><ul class="subm-chk"><li>Đã đặt đúng tên thư mục</li><li>Đã đặt đúng tên file Python</li><li>Đã kiểm tra chương trình</li><li>Đã thử các ví dụ và trường hợp biên</li><li>Đã tải bài lên đúng thư mục Google Drive</li></ul></div></div><div class="prob-card"><div class="prob-head"><span class="prob-title">Bài 4 — Vận dụng cao — <code>CH01_B04</code> <small style="opacity:.7;font-weight:600">(P4_TRIANGLES)</small></span><span class="tier-hsg">ĐỊNH HƯỚNG HSG9</span><span class="prob-meta">B02 · O(1) · STDIO</span></div><div class="prob-sec"><strong>Đề bài:</strong> Cho <code>m</code> điểm phân biệt trên đường thẳng <code>d₁</code> và <code>n</code> điểm phân biệt trên đường thẳng <code>d₂ ∥ d₁</code> (<code>0 ≤ m, n ≤ 10⁶</code>). Đếm số tam giác khác nhau tạo bởi 3 điểm bất kỳ (biên <code>m=0</code>, <code>n=0</code> hoặc <code>m+n &lt; 3</code> → <code>0</code>).</div><div class="io-spec"><div><strong>Dữ liệu vào (Input):</strong> 1 dòng gồm 2 số nguyên không âm <code>m n</code>.</div><div><strong>Kết quả ra (Output):</strong> 1 dòng chứa số nguyên là số tam giác tạo thành.</div></div><div class="ex-grid"><div class="ex-block"><div class="ex-head"><span>Ví dụ 1</span></div><table class="io-tbl"><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td><pre class="io-pre io-in">2 3</pre></td><td><pre class="io-pre">9</pre></td></tr></tbody></table></div><div class="ex-block"><div class="ex-head"><span>Ví dụ 2</span></div><table class="io-tbl"><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td><pre class="io-pre io-in">1 1</pre></td><td><pre class="io-pre">0</pre></td></tr></tbody></table></div></div><div class="subm-box"><div class="subm-title"><span>THÔNG TIN NỘP BÀI</span><span>Mã chuẩn: <code>CH01_B04</code></span></div><div class="subm-grid"><div>Mã bài: <code>CH01_B04</code></div><div>Thư mục chương: <code>CH01_BIEN_KIEUDULIEU</code></div><div>Thư mục bài: <code>CH01_B04_DEMTAMGIAC</code></div><div>File chương trình: <code>CH01_B04_DEMTAMGIAC.py</code></div><div>Kiểu I/O: <code>STDIO</code> (nhập/xuất chuẩn)</div><div>Hình thức nộp: <strong>Google Drive cá nhân</strong></div></div><div class="drive-note"><strong>Lưu ý nộp bài:</strong> Tải file lên đúng thư mục Google Drive cá nhân do Thầy Giang cấp (cấu trúc: <code>HSG_TIN9_2026-2027/HO_TEN_HOC_SINH/CH01_BIEN_KIEUDULIEU/CH01_B04_DEMTAMGIAC/CH01_B04_DEMTAMGIAC.py</code>). Không nộp testcase ẩn hoặc lời giải giáo viên.</div><ul class="subm-chk"><li>Đã đặt đúng tên thư mục</li><li>Đã đặt đúng tên file Python</li><li>Đã kiểm tra chương trình</li><li>Đã thử các ví dụ và trường hợp biên</li><li>Đã tải bài lên đúng thư mục Google Drive</li></ul></div></div><div class="prob-card"><div class="prob-head"><span class="prob-title">Bài 5 — Nâng cao — <code>CH01_B05</code> <small style="opacity:.7;font-weight:600">(P5_CLOCK)</small></span><span class="tier-hsg">ĐỊNH HƯỚNG HSG9</span><span class="prob-meta">B02 · O(1) · STDIO</span></div><div class="prob-sec"><strong>Đề bài:</strong> Đồng hồ 24 giờ đang chỉ <code>H M</code> (<code>0 ≤ H ≤ 23</code>, <code>0 ≤ M ≤ 59</code>). Hỏi sau <code>K</code> phút (<code>0 ≤ K ≤ 10⁹</code>) đồng hồ chỉ mấy giờ mấy phút?</div><div class="io-spec"><div><strong>Dữ liệu vào (Input):</strong> 1 dòng gồm 3 số nguyên <code>H M K</code>.</div><div><strong>Kết quả ra (Output):</strong> 1 dòng gồm 2 số nguyên <code>H_mới M_mới</code> (không thêm số 0 ở đầu).</div></div><div class="ex-grid"><div class="ex-block"><div class="ex-head"><span>Ví dụ 1</span></div><table class="io-tbl"><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td><pre class="io-pre io-in">23 50 25</pre></td><td><pre class="io-pre">0 15</pre></td></tr></tbody></table></div><div class="ex-block"><div class="ex-head"><span>Ví dụ 2</span></div><table class="io-tbl"><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td><pre class="io-pre io-in">0 0 0</pre></td><td><pre class="io-pre">0 0</pre></td></tr></tbody></table></div></div><div class="subm-box"><div class="subm-title"><span>THÔNG TIN NỘP BÀI</span><span>Mã chuẩn: <code>CH01_B05</code></span></div><div class="subm-grid"><div>Mã bài: <code>CH01_B05</code></div><div>Thư mục chương: <code>CH01_BIEN_KIEUDULIEU</code></div><div>Thư mục bài: <code>CH01_B05_DONGHO24H</code></div><div>File chương trình: <code>CH01_B05_DONGHO24H.py</code></div><div>Kiểu I/O: <code>STDIO</code> (nhập/xuất chuẩn)</div><div>Hình thức nộp: <strong>Google Drive cá nhân</strong></div></div><div class="drive-note"><strong>Lưu ý nộp bài:</strong> Tải file lên đúng thư mục Google Drive cá nhân do Thầy Giang cấp (cấu trúc: <code>HSG_TIN9_2026-2027/HO_TEN_HOC_SINH/CH01_BIEN_KIEUDULIEU/CH01_B05_DONGHO24H/CH01_B05_DONGHO24H.py</code>). Không nộp testcase ẩn hoặc lời giải giáo viên.</div><ul class="subm-chk"><li>Đã đặt đúng tên thư mục</li><li>Đã đặt đúng tên file Python</li><li>Đã kiểm tra chương trình</li><li>Đã thử các ví dụ và trường hợp biên</li><li>Đã tải bài lên đúng thư mục Google Drive</li></ul></div></div><div class="prob-card prob-cp"><div class="prob-head"><span class="prob-title">Checkpoint — <code>CH01_CP01</code> <small style="opacity:.7;font-weight:600">(CP_BRICKS)</small></span><span class="tier-cp">CHECKPOINT</span><span class="prob-meta">B01, B02 · O(1) · STDIO</span></div><div class="prob-sec"><strong>Đề bài:</strong> Lát đoạn đường dài <code>L</code> cm bằng các viên gạch dài <code>d</code> cm không cắt gạch (<code>1 ≤ L, d ≤ 10¹⁸</code>). Bắt buộc dùng số nguyên chính xác (không dùng float!).</div><div class="io-spec"><div><strong>Dữ liệu vào (Input):</strong> 1 dòng gồm 2 số nguyên dương <code>L d</code>.</div><div><strong>Kết quả ra (Output):</strong> In số viên gạch ít nhất cần dùng (hoặc theo đúng quy ước bài <code>T01/T02</code> bên dưới).</div></div><div class="ex-grid"><div class="ex-block"><div class="ex-head"><span>Ví dụ 1</span></div><table class="io-tbl"><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td><pre class="io-pre io-in">10 5</pre></td><td><pre class="io-pre">2</pre></td></tr></tbody></table></div><div class="ex-block"><div class="ex-head"><span>Ví dụ 2</span></div><table class="io-tbl"><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td><pre class="io-pre io-in">3 7</pre></td><td><pre class="io-pre">1</pre></td></tr></tbody></table></div></div><div class="subm-box"><div class="subm-title"><span>THÔNG TIN NỘP BÀI</span><span>Mã chuẩn: <code>CH01_CP01</code></span></div><div class="subm-grid"><div>Mã bài: <code>CH01_CP01</code></div><div>Thư mục chương: <code>CH01_BIEN_KIEUDULIEU</code></div><div>Thư mục bài: <code>CH01_CP01_LATGACH</code></div><div>File chương trình: <code>CH01_CP01_LATGACH.py</code></div><div>Kiểu I/O: <code>STDIO</code> (nhập/xuất chuẩn)</div><div>Hình thức nộp: <strong>Google Drive cá nhân</strong></div></div><div class="drive-note"><strong>Lưu ý nộp bài:</strong> Tải file lên đúng thư mục Google Drive cá nhân do Thầy Giang cấp (cấu trúc: <code>HSG_TIN9_2026-2027/HO_TEN_HOC_SINH/CH01_BIEN_KIEUDULIEU/CH01_CP01_LATGACH/CH01_CP01_LATGACH.py</code>). Không nộp testcase ẩn hoặc lời giải giáo viên.</div><ul class="subm-chk"><li>Đã đặt đúng tên thư mục</li><li>Đã đặt đúng tên file Python</li><li>Đã kiểm tra chương trình</li><li>Đã thử các ví dụ và trường hợp biên</li><li>Đã tải bài lên đúng thư mục Google Drive</li></ul></div></div></section>
+</body>
+</html>

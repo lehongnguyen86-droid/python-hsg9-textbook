@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Python Textbook — TẬP 1 · CH08: Ma trận / Lưới, Chỉ số 0-based &amp; Hợp đồng I/O tệp (V1.0-EA)</title>
+<style>
+  :root { --cream:#fffdf7; --ink:#1e293b; --muted:#475569; --teal:#0d9488; --sky:#0284c7; --amber:#d97706; --rose:#e11d48; --indigo:#4f46e5; --s:1; --fs-body:calc(18px * var(--s)); --fs-head:calc(22px * var(--s)); --fs-code:calc(17.5px * var(--s)); --fs-sub:calc(19px * var(--s)); --fs-btn:calc(15.5px * var(--s)); }
+  * { box-sizing:border-box; }
+  html,body { margin:0; padding:0; width:100%; height:100%; font-family:'Segoe UI',system-ui,Arial,sans-serif; background:#0f172a; color:var(--ink); overflow:hidden; }
+  .stage-shell { position:fixed; inset:0; width:100vw; height:100vh; margin:0; background:#1c1917; border-radius:0; overflow:hidden; border:none; box-shadow:none; perspective:1400px; }
+  .stage-shell.present { width:100vw; height:100vh; border-radius:0; }
+  .stage-shell:fullscreen { width:100vw; height:100vh; border-radius:0; }
+  .bg-layer { position:absolute; inset:-18px; background-size:cover; background-position:center; transition:opacity .35s ease,transform .18s ease-out; }
+  .bg-main { background-image:url("../../assets/bg_workshop_popup.jpg"); }
+  .bg-alt { background-image:url("../../assets/bg_station_popup.jpg"); opacity:0; }
+  .stage-shell[data-mode="story"] .bg-main { opacity:1; } .stage-shell[data-mode="story"] .bg-alt { opacity:0; }
+  .stage-shell[data-mode="learn"] .bg-main,.stage-shell[data-mode="practice"] .bg-main { opacity:.2; }
+  .stage-shell[data-mode="learn"] .bg-alt,.stage-shell[data-mode="practice"] .bg-alt { opacity:1; }
+  .vignette { position:absolute; inset:0; pointer-events:none; z-index:1; background:linear-gradient(180deg,rgba(15,23,42,.38) 0%,rgba(15,23,42,0) 18%,rgba(15,23,42,0) 76%,rgba(15,23,42,.68) 100%); }
+
+  .hud-top { position:absolute; top:14px; left:18px; right:18px; z-index:20; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  .brand-pill { background:rgba(15,23,42,.88); backdrop-filter:blur(8px); color:#fff; padding:7px 14px; border-radius:999px; font-size:var(--fs-btn); font-weight:700; display:flex; align-items:center; gap:8px; border:1px solid rgba(255,255,255,.2); }
+  .draft-tag { background:#fef3c7; color:#92400e; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:800; }
+  .mode-tabs { display:flex; gap:4px; background:rgba(15,23,42,.84); backdrop-filter:blur(8px); padding:4px; border-radius:999px; border:1px solid rgba(255,255,255,.18); }
+  .mode-btn { border:none; cursor:pointer; font-family:inherit; font-weight:700; font-size:var(--fs-btn); padding:6px 15px; border-radius:999px; background:transparent; color:#e2e8f0; }
+  .mode-btn.active { background:var(--cream); color:#0f172a; box-shadow:0 3px 10px rgba(0,0,0,.28); }
+  .hud-actions { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .font-grp { display:flex; align-items:center; gap:2px; background:rgba(15,23,42,.86); padding:3px; border-radius:999px; border:1px solid rgba(255,255,255,.22); }
+  .f-btn { border:none; cursor:pointer; font-family:inherit; font-weight:800; font-size:var(--fs-btn); padding:4px 9px; border-radius:999px; background:transparent; color:#e2e8f0; }
+  .f-btn:hover,.f-btn.active { background:#38bdf8; color:#0f172a; }
+  .icon-btn { border:1px solid rgba(255,255,255,.24); cursor:pointer; font-family:inherit; background:rgba(15,23,42,.86); color:#fff; font-weight:700; font-size:var(--fs-btn); padding:6px 12px; border-radius:999px; }
+  .icon-btn.active { background:#facc15; color:#0f172a; border-color:#fef08a; }
+  .mode-view { position:absolute; inset:0; z-index:5; display:none; padding:70px 22px 86px; }
+  .mode-view.active { display:flex; flex-direction:column; opacity:1; animation:pageSlide .22s ease-out; }
+  @keyframes pageSlide { from{opacity:1;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+  .story-stage { position:relative; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; min-height:0; }
+  .story-prop { position:absolute; top:2%; left:50%; transform:translateX(-50%); background:rgba(15,23,42,.95); border:4px solid #f59e0b; border-radius:18px; padding:12px 28px; text-align:center; color:#fef08a; min-width:min(480px,90%); box-shadow:0 14px 32px rgba(0,0,0,.48),0 6px 0 #78350f; z-index:8; opacity:1; }
+  .story-prop.unlocked { border-color:#22c55e; box-shadow:0 14px 32px rgba(34,197,94,.4),0 6px 0 #14532d; }
+  .story-prop .lbl { font-size:calc(13.5px * var(--s)); letter-spacing:1.2px; color:#cbd5e1; text-transform:uppercase; font-weight:700; }
+  .story-prop .big { font-family:Consolas,monospace; font-size:clamp(24px,2.9vw,38px); font-weight:800; margin:3px 0; }
+  .story-prop .hint { font-size:var(--fs-body); color:#7dd3fc; }
+  .story-mission { margin-top:10px; display:none; gap:8px; justify-content:center; flex-wrap:wrap; }
+  .story-mission.show { display:flex; }
+  .m-btn { border:2px solid #38bdf8; background:#0f172a; color:#e0f2fe; font-family:Consolas,monospace; font-weight:700; font-size:var(--fs-btn); padding:7px 14px; border-radius:9px; cursor:pointer; }
+  .m-btn.ok { background:#16a34a; border-color:#86efac; color:#fff; } .m-btn.bad { background:#be123c; border-color:#fda4af; color:#fff; }
+  .story-cast { position:relative; width:100%; height:64%; display:flex; align-items:flex-end; justify-content:center; gap:clamp(26px,5.5vw,92px); padding-bottom:6px; }
+  .actor { position:relative; display:flex; flex-direction:column; align-items:center; cursor:pointer; opacity:1; transition:transform .38s ease,filter .28s ease; }
+  .actor::after { content:""; width:74%; height:13px; border-radius:50%; background:radial-gradient(ellipse,rgba(15,23,42,.5) 0%,rgba(15,23,42,0) 72%); margin-top:-7px; pointer-events:none; }
+  .actor img { height:clamp(180px,36vh,350px); width:auto; object-fit:contain; opacity:1; filter:drop-shadow(0 12px 14px rgba(15,23,42,.38)); animation:bob 3.4s ease-in-out infinite; }
+  .actor.bip img { height:clamp(142px,28vh,275px); animation-delay:.5s; }
+  .actor.dim { filter:brightness(.82) saturate(.88); transform:scale(.95); opacity:1; } .actor.speaking { transform:scale(1.07) translateY(-10px); z-index:6; opacity:1; }
+  .actor.hop { animation:hopOnce .5s ease; }
+  .actor .nchip { position:relative; z-index:2; background:rgba(255,253,247,.97); color:#0f172a; font-size:var(--fs-btn); font-weight:800; padding:3px 13px; border-radius:999px; margin-top:-2px; box-shadow:0 3px 8px rgba(15,23,42,.28); }
+  @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+  @keyframes hopOnce { 0%,100%{transform:translateY(0) scale(1.07)} 45%{transform:translateY(-20px) scale(1.1)} }
+  .story-nav { position:absolute; right:18px; bottom:88px; z-index:15; display:flex; gap:7px; align-items:center; background:rgba(15,23,42,.88); padding:7px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.18); }
+  .bdot { width:11px; height:11px; border-radius:50%; background:rgba(255,255,255,.35); border:none; padding:0; cursor:pointer; }
+  .bdot.active { background:#facc15; transform:scale(1.25); } .bdot.locked { opacity:.28; cursor:not-allowed; }
+
+  .glass { flex:1; width:min(100%,1460px); max-height:100%; margin:0 auto; overflow-y:auto; background:rgba(255,253,247,.95); backdrop-filter:blur(8px); border:1.5px solid rgba(231,223,208,.95); border-radius:18px; padding:18px 24px; box-shadow:0 18px 40px rgba(15,23,42,.3); font-size:var(--fs-body); line-height:1.5; }
+  .sec-title { font-size:var(--fs-head); font-weight:800; color:#0c4a6e; margin:0 0 8px; }
+  .sub-tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  .sub-tab { border:1.5px solid #cbd5e1; background:#fff; color:var(--ink); padding:7px 15px; border-radius:999px; font-weight:700; font-size:var(--fs-btn); cursor:pointer; font-family:inherit; }
+  .sub-tab.active { background:var(--sky); color:#fff; border-color:var(--sky); }
+  .sub-panel { display:none; } .sub-panel.active { display:block; animation:pageIn .22s ease; }
+  .btn-sm { border:1.5px solid #cbd5e1; background:#fff; color:var(--ink); padding:6px 12px; border-radius:8px; font-weight:700; font-size:var(--fs-btn); cursor:pointer; font-family:inherit; }
+  .btn-sm:disabled { opacity:.42; cursor:not-allowed; }
+  .btn-sm.teal { background:var(--teal); color:#fff; border-color:var(--teal); }
+  .btn-sm.amber { background:var(--amber); color:#fff; border-color:var(--amber); }
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .lab-box { background:#f0f9ff; border:2px solid #7dd3fc; border-radius:14px; padding:14px 16px; margin-bottom:12px; font-size:var(--fs-body); }
+  .lab-box:last-child { margin-bottom:0; }
+
+  .sim-bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; background:#f1f5f9; border:1.5px solid #cbd5e1; border-radius:10px; padding:8px 12px; margin-bottom:10px; font-size:var(--fs-body); }
+  .sim-bar input { width:190px; padding:5px 8px; border:2px solid #94a3b8; border-radius:8px; font-family:Consolas,monospace; font-size:var(--fs-code); font-weight:700; }
+  .sim-bar input.invalid { border-color:#e11d48; background:#fff1f2; }
+  .err-pill { color:#be123c; background:#ffe4e6; padding:3px 10px; border-radius:999px; font-size:var(--fs-btn); font-weight:700; display:none; }
+  .code-box { background:#0f172a; color:#e2e8f0; border-radius:12px; padding:8px 0; font-family:Consolas,monospace; font-size:var(--fs-code); line-height:1.52; overflow-x:auto; }
+  .cl { padding:2px 14px; white-space:pre; } .cl.hit { background:rgba(250,204,21,.24); border-left:5px solid #facc15; padding-left:9px; color:#fef08a; font-weight:700; }
+  .console-out { margin-top:9px; background:#020617; color:#cbd5e1; border:2px solid #334155; border-radius:10px; padding:9px 13px; font-family:Consolas,monospace; font-size:var(--fs-code); }
+  .console-out strong { color:#4ade80; font-size:calc(19px * var(--s)); }
+  table.tr { width:100%; border-collapse:collapse; font-family:Consolas,monospace; font-size:var(--fs-code); background:#fff; }
+  table.tr th,table.tr td { border:1.5px solid #cbd5e1; padding:6px 8px; text-align:center; }
+  table.tr th { background:#e0f2fe; color:#0c4a6e; } table.tr tr.cur { background:#fef9c3; font-weight:700; }
+
+  .p-card { background:#fff; border:1.5px solid #cbd5e1; border-radius:12px; padding:12px 14px; margin-bottom:10px; font-size:var(--fs-body); }
+  .p-card:last-child { margin-bottom:0; }
+  .qbtn { border:1.5px solid #94a3b8; background:#f8fafc; border-radius:8px; padding:6px 14px; font-family:Consolas,monospace; font-size:var(--fs-btn); font-weight:700; cursor:pointer; margin:6px 6px 0 0; }
+  .qbtn.ok { background:#dcfce7; border-color:#16a34a; color:#166534; } .qbtn.bad { background:#ffe4e6; border-color:#e11d48; color:#9f1239; }
+  .bug-line { display:block; width:100%; text-align:left; font-family:Consolas,monospace; font-size:var(--fs-code); padding:6px 12px; margin:4px 0; border-radius:8px; border:1px solid #cbd5e1; background:#0f172a; color:#e2e8f0; cursor:pointer; }
+  .bug-line.hit-ok { background:#14532d; border-color:#4ade80; } .bug-line.hit-bad { background:#881337; border-color:#fb7185; }
+  .fill-in { width:110px; padding:4px 6px; font-family:Consolas,monospace; font-size:var(--fs-code); font-weight:700; text-align:center; border:2px solid #0284c7; border-radius:6px; }
+  .ord-item { display:flex; align-items:center; justify-content:space-between; gap:8px; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:8px; padding:6px 10px; margin:5px 0; font-family:Consolas,monospace; font-size:var(--fs-code); }
+  .prob-card { background:#fff; border:1.5px solid #cbd5e1; border-left:6px solid var(--sky); border-radius:12px; padding:13px 16px; margin-bottom:14px; font-size:var(--fs-body); box-shadow:0 2px 6px rgba(15,23,42,.06); }
+  .prob-cp { border-left-color:var(--amber); background:#fffbeb; }
+  .prob-head { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:8px; padding-bottom:7px; border-bottom:1.5px solid #e2e8f0; }
+  .prob-title { font-weight:800; font-size:calc(19px * var(--s)); color:#0f172a; }
+  .prob-meta { margin-left:auto; font-family:Consolas,monospace; font-size:calc(14px * var(--s)); color:#334155; background:#f1f5f9; padding:3px 9px; border-radius:6px; font-weight:700; }
+  .prob-sec { margin-bottom:8px; line-height:1.52; }
+  .io-spec { display:grid; grid-template-columns:1fr 1fr; gap:10px; background:#f8fafc; border:1.5px solid #e2e8f0; border-radius:9px; padding:8px 12px; margin:8px 0; font-size:calc(16px * var(--s)); }
+  .ex-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; margin-top:8px; }
+  .ex-block { border:1.5px solid #cbd5e1; border-radius:9px; overflow:hidden; background:#fff; }
+  .ex-head { display:flex; align-items:center; justify-content:space-between; background:#e2e8f0; padding:4px 10px; font-weight:800; font-size:calc(14.5px * var(--s)); color:#0f172a; }
+  .ex-copy { border:1px solid #94a3b8; background:#fff; color:#0f172a; font-size:calc(13px * var(--s)); font-weight:700; padding:2px 8px; border-radius:6px; cursor:pointer; font-family:inherit; }
+  .ex-copy:hover { background:#e0f2fe; border-color:#0284c7; }
+  .io-tbl { width:100%; border-collapse:collapse; margin:0; }
+  .io-tbl th { background:#f1f5f9; color:#0c4a6e; font-size:calc(14px * var(--s)); padding:4px 10px; border-bottom:1px solid #cbd5e1; text-align:left; width:50%; }
+  .io-tbl td { padding:0; border-right:1px solid #334155; vertical-align:top; background:#0f172a; }
+  .io-tbl td:last-child { border-right:none; }
+  .io-pre { margin:0; padding:9px 11px; background:#0f172a; color:#e2e8f0; font-family:Consolas,monospace; font-size:var(--fs-code); white-space:pre-wrap; word-break:break-word; line-height:1.45; }
+  .tier-tag,.tier-core,.tier-hsg,.tier-cp { display:inline-block; padding:2px 9px; border-radius:999px; font-size:calc(12.5px * var(--s)); font-weight:800; vertical-align:middle; }
+  .tier-core { background:#dcfce7; color:#166534; } .tier-hsg { background:#ede9fe; color:#5b21b6; } .tier-cp { background:#fef3c7; color:#92400e; }
+
+  .sub-bar { position:absolute; left:16px; right:16px; bottom:12px; z-index:20; background:rgba(15,23,42,.94); backdrop-filter:blur(8px); color:#f8fafc; border-radius:14px; padding:10px 16px; display:flex; align-items:center; gap:13px; border:1px solid rgba(255,255,255,.18); }
+  .sub-av { width:44px; height:44px; border-radius:50%; overflow:hidden; flex-shrink:0; background:#fef3c7; border:2px solid #38bdf8; }
+  .sub-av img { width:100%; height:100%; object-fit:cover; object-position:top; }
+  .sub-txt { font-size:var(--fs-sub); line-height:1.4; } .sub-txt strong { color:#fef08a; }
+  @media (max-width:1120px){ .mode-view{padding-top:106px} }
+  @media (max-width:820px){ html,body{overflow-y:auto} .stage-shell{position:relative;width:100%;height:auto;min-height:100vh} .mode-view{position:relative;padding:116px 10px 92px} .grid-2,.io-spec,.ex-grid{grid-template-columns:1fr} .story-nav{right:10px;bottom:86px} }
+
+/* === V1.0 EARLY ACCESS UNIFIED 2X TYPOGRAPHY & SUBMISSION UI === */
+:root { --s: 1; }
+html, body { margin:0 !important; padding:0 !important; width:100% !important; height:100% !important; overflow:hidden !important; background:#0f172a !important; }
+.stage-shell, .stage-shell.present, .stage-shell:fullscreen { position:fixed !important; inset:0 !important; width:100vw !important; height:100vh !important; max-width:none !important; max-height:none !important; border-radius:0 !important; border:none !important; box-shadow:none !important; margin:0 !important; }
+.hud-top { top:12px !important; left:14px !important; right:14px !important; gap:6px !important; }
+.brand-pill { font-size:calc(16.5px * var(--s)) !important; padding:6px 12px !important; }
+.draft-tag { font-size:calc(12.5px * var(--s)) !important; }
+.mode-btn { font-size:calc(17.5px * var(--s)) !important; padding:6px 14px !important; }
+.icon-btn { font-size:calc(16.5px * var(--s)) !important; padding:6px 11px !important; }
+.f-btn { font-size:calc(15.5px * var(--s)) !important; padding:4px 9px !important; }
+.ch-nav-grp { display:flex; align-items:center; gap:4px; }
+.ch-nav-link { text-decoration:none; border:1px solid rgba(255,255,255,.25); background:rgba(15,23,42,.86); color:#f8fafc; font-weight:700; font-size:calc(15px * var(--s)); padding:5px 10px; border-radius:999px; white-space:nowrap; }
+.ch-nav-link:hover { background:#0284c7; border-color:#38bdf8; }
+.mode-view { padding:72px 20px 96px !important; }
+.mode-view.active, .sub-panel.active { opacity:1 !important; animation:none !important; }
+.story-prop .lbl { font-size:calc(18px * var(--s)) !important; }
+.story-prop .big { font-size:clamp(30px,3.4vw,48px) !important; }
+.story-prop .hint, #prop-hint { font-size:calc(20px * var(--s)) !important; }
+.m-btn { font-size:calc(20px * var(--s)) !important; padding:8px 16px !important; }
+.actor .nchip { font-size:calc(18.5px * var(--s)) !important; padding:3px 13px !important; }
+.story-nav { bottom:98px !important; right:16px !important; padding:6px 11px !important; gap:6px !important; }
+.story-nav .btn-sm { font-size:calc(16.5px * var(--s)) !important; padding:5px 10px !important; }
+.sub-bar { left:16px !important; right:16px !important; bottom:10px !important; padding:10px 16px !important; }
+.sub-av { width:48px !important; height:48px !important; }
+.sub-txt { font-size:calc(21px * var(--s)) !important; line-height:1.38 !important; }
+.glass { flex:1 !important; width:min(100%,1500px) !important; max-height:100% !important; margin:0 auto !important; overflow-y:auto !important; padding:18px 24px !important; background:rgba(255,253,247,.97) !important; }
+.sec-title { font-size:calc(24px * var(--s)) !important; }
+.sub-tab { font-size:calc(19px * var(--s)) !important; padding:8px 16px !important; }
+.btn-sm { font-size:calc(18px * var(--s)) !important; padding:7px 13px !important; }
+.lab-box, .p-card { font-size:calc(20px * var(--s)) !important; }
+.code-box { font-size:calc(20.5px * var(--s)) !important; line-height:1.54 !important; }
+.console-out { font-size:calc(19.5px * var(--s)) !important; }
+.console-out strong { font-size:calc(24px * var(--s)) !important; }
+table.tr { font-size:calc(18.5px * var(--s)) !important; }
+.qbtn, .bug-line, .ord-item, .fill-in { font-size:calc(19px * var(--s)) !important; }
+.sim-bar, .sim-bar label, .sim-bar input { font-size:calc(19px * var(--s)) !important; }
+.prob-card { font-size:calc(19px * var(--s)) !important; }
+.prob-title { font-size:calc(21.5px * var(--s)) !important; }
+.prob-meta { font-size:calc(15px * var(--s)) !important; }
+.io-spec { font-size:calc(17.5px * var(--s)) !important; }
+.ex-head { font-size:calc(16px * var(--s)) !important; }
+.ex-copy { font-size:calc(14.5px * var(--s)) !important; }
+.io-tbl th { font-size:calc(15.5px * var(--s)) !important; }
+.io-pre { font-size:calc(19px * var(--s)) !important; }
+
+/* Submission Info Block */
+.subm-box { margin-top:12px; background:#f0fdf4; border:2px solid #16a34a; border-radius:10px; padding:11px 14px; font-size:calc(17px * var(--s,1)); color:#0f172a; page-break-inside:avoid; }
+.subm-title { font-weight:800; color:#14532d; margin-bottom:6px; font-size:calc(17.5px * var(--s,1)); letter-spacing:.3px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; }
+.subm-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:6px 14px; margin-bottom:8px; }
+.subm-grid code { background:#dcfce7; color:#14532d; padding:1px 6px; border-radius:5px; font-weight:700; font-family:Consolas,monospace; }
+.subm-actions { display:flex; flex-wrap:wrap; gap:7px; margin:8px 0; }
+.subm-btn { border:1.5px solid #15803d; background:#fff; color:#14532d; font-weight:700; font-size:calc(15px * var(--s,1)); padding:5px 11px; border-radius:7px; cursor:pointer; font-family:inherit; text-decoration:none; display:inline-flex; align-items:center; gap:5px; }
+.subm-btn:hover { background:#dcfce7; }
+.subm-btn.copied { background:#16a34a; color:#fff; border-color:#15803d; }
+.subm-btn-drive { background:#0284c7; color:#fff; border-color:#0369a1; }
+.subm-btn-drive:hover { background:#0369a1; }
+.drive-state { font-size:calc(14.5px * var(--s,1)); color:#92400e; background:#fef3c7; border:1px solid #fcd34d; padding:3px 9px; border-radius:6px; display:inline-block; margin-top:4px; }
+.subm-chk { margin:6px 0 0; padding-left:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:3px 12px; font-size:calc(15.5px * var(--s,1)); color:#1e293b; }
+.subm-chk li::before { content:"☐ "; color:#15803d; font-weight:800; }
+
+@media (max-width:1420px) {
+  .brand-pill { font-size:calc(14px * var(--s)) !important; padding:5px 9px !important; }
+  .ch-nav-link { font-size:calc(13.5px * var(--s)) !important; padding:4px 8px !important; }
+  .mode-btn { font-size:calc(14.5px * var(--s)) !important; padding:5px 10px !important; }
+  .icon-btn { font-size:calc(13.5px * var(--s)) !important; padding:5px 8px !important; }
+  .f-btn { font-size:calc(13px * var(--s)) !important; padding:3px 7px !important; }
+  .story-cast { gap:clamp(18px,3.2vw,56px) !important; padding-right:150px !important; }
+}
+@media (max-width:1080px) {
+  .mode-view { padding-top:116px !important; }
+  .ch-nav-link { font-size:calc(13.5px * var(--s)) !important; padding:4px 8px; }
+}
+@media (max-width:820px) {
+  html, body { overflow-y:auto !important; }
+  .stage-shell { position:relative !important; width:100% !important; height:auto !important; min-height:100vh !important; }
+  .mode-view { position:relative !important; padding:142px 10px 96px !important; }
+  .story-cast { padding-right:0 !important; gap:10px !important; }
+  .actor img { height:150px !important; } .actor.bip img { height:120px !important; }
+  .story-nav { position:relative !important; right:auto !important; bottom:auto !important; margin:8px auto 0 !important; justify-content:center !important; }
+  .sub-bar { position:relative !important; left:auto !important; right:auto !important; bottom:auto !important; margin:10px !important; }
+  .subm-grid, .subm-chk, .io-spec, .ex-grid, .grid-2 { grid-template-columns:1fr !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="stage-shell" id="stage" data-mode="story">
+  <div class="bg-layer bg-main" id="bg-s"></div>
+  <div class="bg-layer bg-alt" id="bg-w"></div>
+  <div class="vignette"></div>
+
+  <div class="hud-top">
+    <div class="brand-pill"><span>PYTHON HSG9 · CH08</span><span class="draft-tag">V1.0-EA</span></div>
+    <div class="ch-nav-grp"><a class="ch-nav-link" href="../../index.html">🏠</a><a class="ch-nav-link" href="../CH07/index.html">◀ CH07</a><a class="ch-nav-link" href="../CH09/index.html">CH09 ▶</a></div>
+    <div class="mode-tabs">
+      <button class="mode-btn active" data-mode="story">📖 Story</button>
+      <button class="mode-btn" data-mode="learn">🧪 Learning</button>
+      <button class="mode-btn" data-mode="practice">🎯 Practice</button>
+    </div>
+    <div class="hud-actions">
+      <div class="font-grp" title="Tùy chỉnh cỡ chữ">
+        <button class="f-btn" id="btn-f-down" onclick="chgFont(-1)">A−</button>
+        <button class="f-btn active" id="btn-f-reset" onclick="chgFont(0)">A</button>
+        <button class="f-btn" id="btn-f-up" onclick="chgFont(1)">A+</button>
+      </div>
+      <button class="icon-btn" id="btn-present" onclick="togglePresent()">📽 Trình chiếu</button>
+      <button class="icon-btn" id="btn-fs">⛶ Toàn màn hình</button>
+    </div>
+  </div>
+
+  <!-- STORY MODE -->
+  <section class="mode-view active" id="view-story">
+    <div class="story-stage">
+      <div class="story-prop" id="story-prop">
+        <div class="lbl" id="prop-lbl">Bảng Lưới 2D · Cảnh 1/5</div>
+        <div class="big" id="prop-big">[[0]*3]*3 → sửa 1 ô đổi cả 3 hàng!</div>
+        <div class="hint" id="prop-hint">Lỗi nhân danh sách lồng nhau!</div>
+        <div class="story-mission" id="story-mission"><button class="m-btn" onclick="checkMission(false,this)">[[0]*C]*R</button><button class="m-btn" onclick="checkMission(true,this)">[[0]*C for _ in range(R)]</button><button class="m-btn" onclick="checkMission(false,this)">[0]*R*C</button></div>
+      </div>
+      <div class="story-cast">
+        <div class="actor mit speaking" id="ac-mit" onclick="say('mit',BEATS[0].line)">
+          <img src="../../assets/char_mit.png" alt="Mít"><span class="nchip">Mít</span>
+        </div>
+        <div class="actor bip" id="ac-bip" onclick="say('bip',BEATS[2].line)">
+          <img src="../../assets/char_bip.png" alt="Bíp"><span class="nchip">Bíp</span>
+        </div>
+        <div class="actor giang" id="ac-giang" onclick="say('giang',BEATS[4].line)">
+          <img src="../../assets/char_giang.png" alt="Thầy Giang"><span class="nchip">Thầy Giang</span>
+        </div>
+      </div>
+    </div>
+    <div class="story-nav">
+      <button class="btn-sm" id="story-prev" onclick="prevBeat()">◀</button>
+      <button class="bdot active" onclick="setBeat(0)"></button>
+      <button class="bdot" onclick="setBeat(1)"></button>
+      <button class="bdot locked" onclick="setBeat(2)"></button>
+      <button class="bdot locked" onclick="setBeat(3)"></button>
+      <button class="bdot locked" onclick="setBeat(4)"></button>
+      <button class="btn-sm teal" id="story-play" onclick="toggleStory()">▶ Tự chạy</button>
+      <button class="btn-sm" id="story-next" onclick="nextBeat()">▶</button>
+    </div>
+  </section>
+
+  <!-- LEARNING MODE -->
+  <section class="mode-view" id="view-learn">
+    <div class="glass">
+      <h2 class="sec-title">CH08: Ma trận / Lưới, Chỉ số 0-based &amp; Hợp đồng I/O tệp</h2>
+      <div class="sub-tabs">
+        <button class="sub-tab active" data-sub="concept">1. Lý thuyết trọng tâm &amp; Độ phức tạp</button>
+        <button class="sub-tab" data-sub="sim">2. Mô phỏng thuật toán &amp; Bảng trace</button>
+      </div>
+      <div class="sub-panel active" id="sub-concept">
+        <div class="lab-box">
+          <strong>Kiến thức cốt lõi (D07–D08, CQA02 · L2):</strong>
+          <ul style="margin:6px 0 0;padding-left:20px"><li><strong>Tạo lưới an toàn:</strong> [[0]*C for _ in range(R)] tạo R hàng độc lập (KHÔNG nhân *R) (<code>O(R×C)</code>)</li><li><strong>Duyệt 4 hướng:</strong> dr = [-1,1,0,0], dc = [0,0,-1,1] và kiểm 0&lt;=nr&lt;R, 0&lt;=nc&lt;C (<code>O(1)/ô</code>)</li><li><strong>Hợp đồng FILE_IO:</strong> Mở đúng TEN.INP / TEN.OUT theo đề (hoặc STDIO khi chấm) (<code>O(1)</code>)</li></ul>
+        </div>
+        <div class="lab-box" style="background:#fffbeb;border-color:#fcd34d">
+          <strong>Bẫy biên &amp; Lưu ý:</strong> Viết <code>g = [[0]*C]*R</code> làm sửa 1 ô bị đổi cả cột; quên đổi <code>1-based</code> sang <code>0-based</code>; quên kiểm <code>0 &lt;= nr &lt; R and 0 &lt;= nc &lt; C</code> gây <code>IndexError</code> hoặc đọc nhầm phần tử cuối bằng chỉ số âm <code>-1</code>!
+        </div>
+      </div>
+      <div class="sub-panel" id="sub-sim">
+        <div class="sim-bar">
+          <label style="font-weight:700">Số n (lưới 2×n, n=1..6):</label>
+          <input id="sim-in" type="text" value="3">
+          <button class="btn-sm" onclick="setSim("3")">n=3</button><button class="btn-sm" onclick="setSim("1")">n=1</button><button class="btn-sm" onclick="setSim("5")">n=5</button>
+          <span class="err-pill" id="sim-err">Nhập n nguyên từ 1 đến 6!</span>
+          <span style="flex:1"></span>
+          <button class="btn-sm" id="btn-prev" onclick="simPrev()">◀ Lùi</button>
+          <button class="btn-sm teal" id="btn-play" onclick="simToggle()">▶ Chạy</button>
+          <button class="btn-sm" id="btn-next" onclick="simNext()">Tiến ▶</button>
+          <button class="btn-sm amber" id="btn-reset" onclick="simReset()">↺ Đặt lại</button>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="code-box" id="sim-code">
+              <div class="cl" data-l="0">1  n = int(input())</div>
+              <div class="cl" data-l="1">2  s = 0</div>
+              <div class="cl" data-l="2">3  for r in range(2):</div>
+              <div class="cl" data-l="3">4      for c in range(n):</div>
+              <div class="cl" data-l="4">5          s += (r + 1) * (c + 1)</div>
+              <div class="cl" data-l="5">6  print(s)</div>
+            </div>
+            <div class="console-out"><div>stdout (chỉ in ở lệnh <code>print</code>):</div><strong id="console-val">[chưa in]</strong></div>
+          </div>
+          <div style="overflow:auto;max-height:285px">
+            <table class="tr"><thead><tr><th>#</th><th>Dòng</th><th>Trạng thái</th><th>Kết quả trung gian</th></tr></thead><tbody id="sim-tb"></tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRACTICE MODE -->
+  <section class="mode-view" id="view-practice">
+    <div class="glass">
+      <h2 class="sec-title">Thực hành &amp; Bài tập phân hóa 5 bậc</h2>
+      <div class="sub-tabs">
+        <button class="sub-tab active" data-sub="p-mix">1. Dự đoán · Điền code · Bắt lỗi</button>
+        <button class="sub-tab" data-sub="p-ord">2. Sắp xếp DAG &amp; Kiểm biên</button>
+        <button class="sub-tab" data-sub="p-ex">3. Bài tập 5 bậc &amp; Checkpoint</button>
+      </div>
+      <div class="sub-panel active" id="sub-p-mix">
+        <div class="grid-2">
+          <div>
+            <div class="p-card"><strong>(1) Dự đoán output:</strong> <code>g = [[0]*2]*2; g[0][0] = 5; print(g[1][0])</code><br>
+              <button class="qbtn" onclick="checkQ('q1',true,this)">5</button><button class="qbtn" onclick="checkQ('q1',false,this)">0</button>
+              <div id="msg-q1" style="margin-top:5px;font-weight:700"></div>
+            </div>
+            <div class="p-card"><strong>(2) Điền code hoàn chỉnh:</strong><br>
+              <div style="font-family:Consolas,monospace;margin-top:8px">
+                g = [[0]*C <input class="fill-in" id="f-ans" placeholder="?"> ]
+                <button class="btn-sm teal" onclick="checkFill()">Kiểm</button>
+              </div>
+              <div id="msg-fill" style="margin-top:5px;font-weight:700"></div>
+            </div>
+          </div>
+          <div class="p-card">
+            <strong>(3) Bắt dòng lỗi trong đoạn code sau:</strong>
+            <button class="bug-line" onclick="checkBug(false,this)">1  nr, nc = r + dr, c + dc</button><button class="bug-line" onclick="checkBug(true,this)">2  if nr &lt; R and nc &lt; C:  # thieu &gt;= 0</button><button class="bug-line" onclick="checkBug(false,this)">3      ans += g[nr][nc]</button>
+            <div id="msg-bug" style="margin-top:6px;font-weight:700"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sub-panel" id="sub-p-ord">
+        <div class="grid-2">
+          <div class="p-card">
+            <strong>(4) Sắp xếp các bước thuật toán đúng phụ thuộc DAG:</strong>
+            <div id="ord-list"></div>
+            <button class="btn-sm teal" style="margin-top:6px" onclick="checkOrder()">Kiểm tra thứ tự</button>
+            <span id="msg-ord" style="font-weight:700;margin-left:8px"></span>
+          </div>
+          <div class="p-card" style="background:#fffbeb;border-color:#f59e0b">
+            <strong style="color:#92400e">(5) Biên quan trọng cần tự test:</strong>
+            <div style="background:#fff;padding:10px;border-radius:8px;border:1px solid #fcd34d;font-family:Consolas,monospace;font-size:var(--fs-code);margin-top:6px">• Ma trận <code>1 × 1</code> (toàn bộ 1 ô vừa là biên vừa là góc)<br>• Tọa độ <code>(1, 1)</code> 1-based → <code>(0, 0)</code><br>• Hướng ra ngoài biên <code>(-1, 0)</code> phải bỏ qua</div>
+          </div>
+        </div>
+      </div>
+      <div class="sub-panel" id="sub-p-ex">
+        <div style="color:var(--muted);margin-bottom:8px">Hợp đồng I/O: <code>STDIO</code>. Nhãn xanh = Nền tảng (CORE); nhãn vàng = Định hướng HSG9.</div>
+        <div class="prob-card"><div class="prob-head"><span class="prob-title">Bài 1 — Nhận biết — <code>CH08_B01</code> <small style="opacity:.7;font-weight:600">(B1_MATSUM)</small></span><span class="tier-core">NỀN TẢNG (CORE)</span><span class="prob-meta">D07 · O(R×C) · STDIO</span></div><div class="prob-sec"><strong>Đề bài:</strong> Cho ma trận <code>R × C</code> (<code>1 ≤ R, C ≤ 200</code>). Tính tổng toàn bộ các phần tử.</div><div class="io-spec"><div><strong>Dữ liệu vào (Input):</strong> Nhiều dòng (STDIO) theo đúng cấu trúc ở các ví dụ mẫu bên dưới.</div><div><strong>Kết quả ra (Output):</strong> In kết quả đúng định dạng như ví dụ mẫu bên dưới (không in thêm chữ giải thích).</div></div><div class="ex-grid"><div class="ex-block"><div class="ex-head"><span>Ví dụ 1</span><button class="ex-copy" type="button" onclick="copyEx(this)">Sao chép Input</button></div><table class="io-tbl"><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td><pre class="io-pre io-in">1 1
+7</pre></td><td><pre class="io-pre">7</pre></td></tr></tbody></table></div><div class="ex-block"><div class="ex-head"><span>Ví dụ 2</span><button class="ex-copy" type="button" onclick="copyEx(this)">Sao chép Input</button></div><table class="io-tbl"><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td><pre class="io-pre io-in">2 3
+1 2 3
+4 5 6</pre></td><td><pre class="io-pre">21</pre></td></tr></tbody></table></div></div><div class="subm-box"><div class="subm-title"><span>THÔNG TIN NỘP BÀI</span><span>Mã chuẩn: <code>CH08_B01</code></span></div><div class="subm-grid"><div>Mã bài: <code>CH08_B01</code></div><div>Thư mục chương: <code>CH08_MATRAN_FILEIO</code></div><div>Thư mục bài: <code>CH08_B01_MATSUM</code></div><div>File chương trình: <code>CH08_B01_MATSUM.py</code></div><div>Kiểu I/O: <code>STDIO</code> (nhập/xuất chuẩn)</div><div>Hình thức nộp: <strong>Google Drive cá nhân</strong></div></div><div class="subm-actions"><button type="button" class="subm-btn" onclick="copyTextBtn(this,'CH08_B01')">Sao chép mã bài</button><button type="button" class="subm-btn" onclick="copyTextBtn(this,'CH08_B01_MATSUM')">Sao chép tên thư mục</button><button type="button" class="subm-btn" onclick="copyTextBtn(this,'CH08_B01_MATSUM.py')">Sao chép tên file .py</button><button type="button" class="subm-btn subm-btn-drive" onclick="openDriveSubmit(this)">Nộp bài Google Drive</button></div><div class="drive-state">Google Drive: <strong>Chưa cấu hình link chung</strong> — dùng thư mục cá nhân Thầy Giang đã cấp.</div><ul class="subm-chk"><li>Đã đặt đúng tên thư mục</li><li>Đã đặt đúng tên file Python</li><li>Đã kiểm tra chương trình</li><li>Đã thử các ví dụ và trường hợp biên</li><li>Đã tải bài lên đúng thư mục Google Drive</li></ul></div></div><div class="prob-card"><div class="prob-head"><span class="prob-title">Bài 2 — Thông hiểu — <code>CH08_B02</code> <small style="opacity:.7;font-weight:600">(B2_ROWMAX)</small></span><span class="tier-core">NỀN TẢNG (CORE)</span><span class="prob-meta">D07 · O(R×C) · STDIO</span></div><div class="prob-sec"><strong>Đề bài:</strong> Cho ma trận <code>R × C</code>. Tìm chỉ số hàng (<code>1-based</code>) có tổng lớn nhất (nhỏ nhất nếu hòa).</div><div class="io-spec"><div><strong>Dữ liệu vào (Input):</strong> Nhiều dòng (STDIO) theo đúng cấu trúc ở các ví dụ mẫu bên dưới.</div><div><strong>Kết quả ra (Output):</strong> In kết quả đúng định dạng như ví dụ mẫu bên dưới (không in thêm chữ giải thích).</div></div><div class="ex-grid"><div class="ex-block"><div class="ex-head"><span>Ví dụ 1</span><button class="ex-copy" type="button" onclick="copyEx(this)">Sao chép Input</button></div><table class="io-tbl"><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td><pre class="io-pre io-in">1 1
+9</pre></td><td><pre class="io-pre">1</pre></td></tr></tbody></table></div><div class="ex-block"><div class="ex-head"><span>Ví dụ 2</span><button class="ex-copy" type="button" onclick="copyEx(this)">Sao chép Input</button></div><table class="io-tbl"><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td><pre class="io-pre io-in">2 2
+3 3
+4 2</pre></td><td><pre class="io-pre">1</pre></td></tr></tbody></table></div></div><div class="subm-box"><div class="subm-title"><span>THÔNG TIN NỘP BÀI</span><span>Mã chuẩn: <code>CH08_B02</code></span></div><div class="subm-grid"><div>Mã bài: <code>CH08_B02</code></div><div>Thư mục chương: <code>CH08_MATRAN_FILEIO</code></div><div>Thư mục bài: <code>CH08_B02_ROWMAX</code></div><div>File chương trình: <code>CH08_B02_ROWMAX.py</code></div><div>Kiểu I/O: <code>STDIO</code> (nhập/xuất chuẩn)</div><div>Hình thức nộp: <strong>Google Drive cá nhân</strong></div></div><div class="subm-actions"><button type="button" class="subm-btn" onclick="copyTextBtn(this,'CH08_B02')">Sao chép mã bài</button><button type="button" class="subm-btn" onclick="copyTextBtn(this,'CH08_B02_ROWMAX')">Sao chép tên thư mục</button><button type="button" class="subm-btn" onclick="copyTextBtn(this,'CH08_B02_ROWMAX.py')">Sao chép tên file .py</button><button type="button" class="subm-btn subm-btn-drive" onclick="openDriveSubmit(this)">Nộp bài Google Drive</button></div><div class="drive-state">Google Drive: <strong>Chưa cấu hình link chung</strong> — dùng thư mục cá nhân Thầy Giang đã cấp.</div><ul class="subm-chk"><li>Đã đặt đúng tên thư mục</li><li>Đã đặt đúng tên file Python</li><li>Đã kiểm tra chương trình</li><li>Đã thử các ví dụ và trường hợp biên</li><li>Đã tải bài lên đúng thư mục Google Drive</li></ul></div></div><div class="prob-card"><div class="prob-head"><span class="prob-title">Bài 3 — Vận dụng — <code>CH08_B03</code> <small style="opacity:.7;font-weight:600">(B3_DIAGSUM)</small></span><span class="tier-hsg">ĐỊNH HƯỚNG HSG9</span><span class="prob-meta">D07 · O(N²) · STDIO</span></div><div class="prob-sec"><strong>Đề bài:</strong> Cho ma trận vuông <code>N × N</code> (<code>1 ≤ N ≤ 200</code>). Tính tổng 2 đường chéo (chú ý ô tâm khi <code>N</code> lẻ chỉ tính <strong>1 lần</strong>!).</div><div class="io-spec"><div><strong>Dữ liệu vào (Input):</strong> Nhiều dòng (STDIO) theo đúng cấu trúc ở các ví dụ mẫu bên dưới.</div><div><strong>Kết quả ra (Output):</strong> In kết quả đúng định dạng như ví dụ mẫu bên dưới (không in thêm chữ giải thích).</div></div><div class="ex-grid"><div class="ex-block"><div class="ex-head"><span>Ví dụ 1</span><button class="ex-copy" type="button" onclick="copyEx(this)">Sao chép Input</button></div><table class="io-tbl"><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td><pre class="io-pre io-in">1
+5</pre></td><td><pre class="io-pre">5</pre></td></tr></tbody></table></div><div class="ex-block"><div class="ex-head"><span>Ví dụ 2</span><button class="ex-copy" type="button" onclick="copyEx(this)">Sao chép Input</button></div><table class="io-tbl"><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td><pre class="io-pre io-in">3
+1 2 3
+4 5 6
+7 8 9</pre></td><td><pre class="io-pre">25</pre></td></tr></tbody></table></div></div><div class="subm-box"><div class="subm-title"><span>THÔNG TIN NỘP BÀI</span><span>Mã chuẩn: <code>CH08_B03</code></span></div><div class="subm-grid"><div>Mã bài: <code>CH08_B03</code></div><div>Thư mục chương: <code>CH08_MATRAN_FILEIO</code></div><div>Thư mục bài: <code>CH08_B03_DIAGSUM</code></div><div>File chương trình: <code>CH08_B03_DIAGSUM.py</code></div><div>Kiểu I/O: <code>STDIO</code> (nhập/xuất chuẩn)</div><div>Hình thức nộp: <strong>Google Drive cá nhân</strong></div></div><div class="subm-actions"><button type="button" class="subm-btn" onclick="copyTextBtn(this,'CH08_B03')">Sao chép mã bài</button><button type="button" class="subm-btn" onclick="copyTextBtn(this,'CH08_B03_DIAGSUM')">Sao chép tên thư mục</button><button type="button" class="subm-btn" onclick="copyTextBtn(this,'CH08_B03_DIAGSUM.py')">Sao chép tên file .py</button><button type="button" class="subm-btn subm-btn-drive" onclick="openDriveSubmit(this)">Nộp bài Google Drive</button></div><div class="drive-state">Google Drive: <strong>Chưa cấu hình link chung</strong> — dùng thư mục cá nhân Thầy Giang đã cấp.</div><ul class="subm-chk"><li>Đã đặt đúng tên thư mục</li><li>Đã đặt đúng tên file Python</li><li>Đã kiểm tra chương trình</li><li>Đã thử các ví dụ và trường hợp biên</li><li>Đã tải bài lên đúng thư mục Google Drive</li></ul></div></div><div class="prob-card"><div class="prob-head"><span class="prob-title">Bài 4 — Vận dụng cao — <code>CH08_B04</code> <small style="opacity:.7;font-weight:600">(B4_NEIGHBOR4)</small></span><span class="tier-hsg">ĐỊNH HƯỚNG HSG9</span><span class="prob-meta">D07 · O(1) · STDIO</span></div><div class="prob-sec"><strong>Đề bài:</strong> Cho lưới <code>R × C</code> và tọa độ <code>r, c</code> (<code>1-based</code>). Tính tổng các ô kề 4 hướng của <code>(r, c)</code>.</div><div class="io-spec"><div><strong>Dữ liệu vào (Input):</strong> Nhiều dòng (STDIO) theo đúng cấu trúc ở các ví dụ mẫu bên dưới.</div><div><strong>Kết quả ra (Output):</strong> In kết quả đúng định dạng như ví dụ mẫu bên dưới (không in thêm chữ giải thích).</div></div><div class="ex-grid"><div class="ex-block"><div class="ex-head"><span>Ví dụ 1</span><button class="ex-copy" type="button" onclick="copyEx(this)">Sao chép Input</button></div><table class="io-tbl"><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td><pre class="io-pre io-in">2 2 1 1
+1 2
+3 4</pre></td><td><pre class="io-pre">5</pre></td></tr></tbody></table></div><div class="ex-block"><div class="ex-head"><span>Ví dụ 2</span><button class="ex-copy" type="button" onclick="copyEx(this)">Sao chép Input</button></div><table class="io-tbl"><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td><pre class="io-pre io-in">3 3 2 2
+1 2 3
+4 5 6
+7 8 9</pre></td><td><pre class="io-pre">20</pre></td></tr></tbody></table></div></div><div class="subm-box"><div class="subm-title"><span>THÔNG TIN NỘP BÀI</span><span>Mã chuẩn: <code>CH08_B04</code></span></div><div class="subm-grid"><div>Mã bài: <code>CH08_B04</code></div><div>Thư mục chương: <code>CH08_MATRAN_FILEIO</code></div><div>Thư mục bài: <code>CH08_B04_NEIGHBOR4</code></div><div>File chương trình: <code>CH08_B04_NEIGHBOR4.py</code></div><div>Kiểu I/O: <code>STDIO</code> (nhập/xuất chuẩn)</div><div>Hình thức nộp: <strong>Google Drive cá nhân</strong></div></div><div class="subm-actions"><button type="button" class="subm-btn" onclick="copyTextBtn(this,'CH08_B04')">Sao chép mã bài</button><button type="button" class="subm-btn" onclick="copyTextBtn(this,'CH08_B04_NEIGHBOR4')">Sao chép tên thư mục</button><button type="button" class="subm-btn" onclick="copyTextBtn(this,'CH08_B04_NEIGHBOR4.py')">Sao chép tên file .py</button><button type="button" class="subm-btn subm-btn-drive" onclick="openDriveSubmit(this)">Nộp bài Google Drive</button></div><div class="drive-state">Google Drive: <strong>Chưa cấu hình link chung</strong> — dùng thư mục cá nhân Thầy Giang đã cấp.</div><ul class="subm-chk"><li>Đã đặt đúng tên thư mục</li><li>Đã đặt đúng tên file Python</li><li>Đã kiểm tra chương trình</li><li>Đã thử các ví dụ và trường hợp biên</li><li>Đã tải bài lên đúng thư mục Google Drive</li></ul></div></div><div class="prob-card"><div class="prob-head"><span class="prob-title">Bài 5 — Nâng cao — <code>CH08_B05</code> <small style="opacity:.7;font-weight:600">(B5_SADDLE)</small></span><span class="tier-hsg">ĐỊNH HƯỚNG HSG9</span><span class="prob-meta">D07 · O(R×C) · STDIO</span></div><div class="prob-sec"><strong>Đề bài:</strong> Đếm số phần tử là <strong>nhỏ nhất hàng</strong> đồng thời <strong>lớn nhất cột</strong> trong ma trận <code>R × C</code>.</div><div class="io-spec"><div><strong>Dữ liệu vào (Input):</strong> Nhiều dòng (STDIO) theo đúng cấu trúc ở các ví dụ mẫu bên dưới.</div><div><strong>Kết quả ra (Output):</strong> In kết quả đúng định dạng như ví dụ mẫu bên dưới (không in thêm chữ giải thích).</div></div><div class="ex-grid"><div class="ex-block"><div class="ex-head"><span>Ví dụ 1</span><button class="ex-copy" type="button" onclick="copyEx(this)">Sao chép Input</button></div><table class="io-tbl"><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td><pre class="io-pre io-in">2 3
+1 2 3
+1 5 4</pre></td><td><pre class="io-pre">2</pre></td></tr></tbody></table></div><div class="ex-block"><div class="ex-head"><span>Ví dụ 2</span><button class="ex-copy" type="button" onclick="copyEx(this)">Sao chép Input</button></div><table class="io-tbl"><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td><pre class="io-pre io-in">2 2
+1 4
+3 2</pre></td><td><pre class="io-pre">0</pre></td></tr></tbody></table></div></div><div class="subm-box"><div class="subm-title"><span>THÔNG TIN NỘP BÀI</span><span>Mã chuẩn: <code>CH08_B05</code></span></div><div class="subm-grid"><div>Mã bài: <code>CH08_B05</code></div><div>Thư mục chương: <code>CH08_MATRAN_FILEIO</code></div><div>Thư mục bài: <code>CH08_B05_SADDLE</code></div><div>File chương trình: <code>CH08_B05_SADDLE.py</code></div><div>Kiểu I/O: <code>STDIO</code> (nhập/xuất chuẩn)</div><div>Hình thức nộp: <strong>Google Drive cá nhân</strong></div></div><div class="subm-actions"><button type="button" class="subm-btn" onclick="copyTextBtn(this,'CH08_B05')">Sao chép mã bài</button><button type="button" class="subm-btn" onclick="copyTextBtn(this,'CH08_B05_SADDLE')">Sao chép tên thư mục</button><button type="button" class="subm-btn" onclick="copyTextBtn(this,'CH08_B05_SADDLE.py')">Sao chép tên file .py</button><button type="button" class="subm-btn subm-btn-drive" onclick="openDriveSubmit(this)">Nộp bài Google Drive</button></div><div class="drive-state">Google Drive: <strong>Chưa cấu hình link chung</strong> — dùng thư mục cá nhân Thầy Giang đã cấp.</div><ul class="subm-chk"><li>Đã đặt đúng tên thư mục</li><li>Đã đặt đúng tên file Python</li><li>Đã kiểm tra chương trình</li><li>Đã thử các ví dụ và trường hợp biên</li><li>Đã tải bài lên đúng thư mục Google Drive</li></ul></div></div><div class="prob-card prob-cp"><div class="prob-head"><span class="prob-title">Checkpoint — <code>CH08_CP01</code> <small style="opacity:.7;font-weight:600">(CP_BORDER)</small></span><span class="tier-cp">CHECKPOINT</span><span class="prob-meta">D07, D08 · O(R×C) · STDIO</span></div><div class="prob-sec"><strong>Đề bài:</strong> Tính tổng các phần tử nằm trên <strong>đường viền</strong> của ma trận <code>R × C</code> (không cộng trùng góc; nếu <code>R=1</code> hoặc <code>C=1</code> thì chính là tổng toàn lưới).</div><div class="io-spec"><div><strong>Dữ liệu vào (Input):</strong> Nhiều dòng (STDIO) theo đúng cấu trúc ở các ví dụ mẫu bên dưới.</div><div><strong>Kết quả ra (Output):</strong> In kết quả đúng định dạng như ví dụ mẫu bên dưới (không in thêm chữ giải thích).</div></div><div class="ex-grid"><div class="ex-block"><div class="ex-head"><span>Ví dụ 1</span><button class="ex-copy" type="button" onclick="copyEx(this)">Sao chép Input</button></div><table class="io-tbl"><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td><pre class="io-pre io-in">1 1
+9</pre></td><td><pre class="io-pre">9</pre></td></tr></tbody></table></div><div class="ex-block"><div class="ex-head"><span>Ví dụ 2</span><button class="ex-copy" type="button" onclick="copyEx(this)">Sao chép Input</button></div><table class="io-tbl"><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td><pre class="io-pre io-in">1 3
+1 2 3</pre></td><td><pre class="io-pre">6</pre></td></tr></tbody></table></div></div><div class="subm-box"><div class="subm-title"><span>THÔNG TIN NỘP BÀI</span><span>Mã chuẩn: <code>CH08_CP01</code></span></div><div class="subm-grid"><div>Mã bài: <code>CH08_CP01</code></div><div>Thư mục chương: <code>CH08_MATRAN_FILEIO</code></div><div>Thư mục bài: <code>CH08_CP01_BORDER</code></div><div>File chương trình: <code>CH08_CP01_BORDER.py</code></div><div>Kiểu I/O: <code>STDIO</code> (nhập/xuất chuẩn)</div><div>Hình thức nộp: <strong>Google Drive cá nhân</strong></div></div><div class="subm-actions"><button type="button" class="subm-btn" onclick="copyTextBtn(this,'CH08_CP01')">Sao chép mã bài</button><button type="button" class="subm-btn" onclick="copyTextBtn(this,'CH08_CP01_BORDER')">Sao chép tên thư mục</button><button type="button" class="subm-btn" onclick="copyTextBtn(this,'CH08_CP01_BORDER.py')">Sao chép tên file .py</button><button type="button" class="subm-btn subm-btn-drive" onclick="openDriveSubmit(this)">Nộp bài Google Drive</button></div><div class="drive-state">Google Drive: <strong>Chưa cấu hình link chung</strong> — dùng thư mục cá nhân Thầy Giang đã cấp.</div><ul class="subm-chk"><li>Đã đặt đúng tên thư mục</li><li>Đã đặt đúng tên file Python</li><li>Đã kiểm tra chương trình</li><li>Đã thử các ví dụ và trường hợp biên</li><li>Đã tải bài lên đúng thư mục Google Drive</li></ul></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sub-bar">
+    <div class="sub-av"><img id="sub-img" src="../../assets/char_mit.png" alt="Nhân vật"></div>
+    <div class="sub-txt"><strong id="sub-name">Mít:</strong> <span id="sub-line">Ôi! Em gán g[0][1] = 9 mà cả g[1][1] và g[2][1] cũng biến thành 9 luôn ạ!</span></div>
+  </div>
+</div>
+
+<script>
+  const CAST={mit:{name:"Mít",img:"../../assets/char_mit.png"},bip:{name:"Bíp",img:"../../assets/char_bip.png"},giang:{name:"Thầy Giang",img:"../../assets/char_giang.png"}};
+  const stage=document.getElementById("stage");
+  stage.addEventListener("mousemove",(e)=>{const r=stage.getBoundingClientRect();const dx=((e.clientX-r.left)/r.width-0.5)*-14,dy=((e.clientY-r.top)/r.height-0.5)*-10;document.getElementById("bg-s").style.transform=`translate3d(${dx}px,${dy}px,0) scale(1.03)`;document.getElementById("bg-w").style.transform=`translate3d(${dx}px,${dy}px,0) scale(1.03)`;});
+  function say(who,line){const c=CAST[who]||CAST.mit;document.getElementById("sub-name").textContent=c.name+":";document.getElementById("sub-line").textContent=line;document.getElementById("sub-img").src=c.img;document.querySelectorAll(".actor").forEach(a=>{a.classList.toggle("speaking",a.classList.contains(who));a.classList.toggle("dim",!a.classList.contains(who));});}
+  document.getElementById("btn-fs").addEventListener("click",()=>{if(!document.fullscreenElement)stage.requestFullscreen?.();else document.exitFullscreen?.();});
+  const SCALES=[0.9,1.0,1.14,1.28]; let scaleIdx=1;
+  function chgFont(d){if(d===0)scaleIdx=1;else scaleIdx=Math.max(0,Math.min(SCALES.length-1,scaleIdx+d));document.documentElement.style.setProperty("--s",SCALES[scaleIdx]);document.getElementById("btn-f-down").classList.toggle("active",scaleIdx===0);document.getElementById("btn-f-reset").classList.toggle("active",scaleIdx===1);document.getElementById("btn-f-up").classList.toggle("active",scaleIdx>=2);}
+  function togglePresent(){const on=stage.classList.toggle("present");document.getElementById("btn-present").classList.toggle("active",on);}
+
+  let storyTimer=null, simTimer=null, missionTimeout=null;
+  function stopAll(){if(storyTimer){clearInterval(storyTimer);storyTimer=null;document.getElementById("story-play").textContent="▶ Tự chạy";}if(simTimer){clearInterval(simTimer);simTimer=null;document.getElementById("btn-play").textContent="▶ Chạy";}if(missionTimeout){clearTimeout(missionTimeout);missionTimeout=null;}}
+  document.querySelectorAll(".mode-btn").forEach(btn=>btn.addEventListener("click",()=>{stopAll();const m=btn.dataset.mode;stage.dataset.mode=m;document.querySelectorAll(".mode-btn").forEach(b=>b.classList.toggle("active",b===btn));document.querySelectorAll(".mode-view").forEach(v=>v.classList.toggle("active",v.id==="view-"+m));if(m==="story")setBeat(curBeat);if(m==="learn")say("giang","Hãy xem kỹ lý thuyết và chạy mô phỏng từng bước ở tab 2 nhé!");if(m==="practice")say("mit","Hoàn thành đủ 5 dạng tương tác và thử các test biên nhé!");}));
+  document.querySelectorAll(".sub-tab").forEach(btn=>btn.addEventListener("click",()=>{stopAll();const g=btn.closest(".glass");g.querySelectorAll(".sub-tab").forEach(b=>b.classList.toggle("active",b===btn));g.querySelectorAll(".sub-panel").forEach(p=>p.classList.toggle("active",p.id==="sub-"+btn.dataset.sub));}));
+
+  const BEATS=[{"who": "mit", "lbl": "Bảng Lưới 2D · Cảnh 1/5", "big": "[[0]*3]*3 → sửa 1 ô đổi cả 3 hàng!", "hint": "Lỗi nhân danh sách lồng nhau!", "mission": false, "line": "Ôi! Em gán g[0][1] = 9 mà cả g[1][1] và g[2][1] cũng biến thành 9 luôn ạ!"}, {"who": "bip", "lbl": "Nhiệm vụ tạo lưới · Cảnh 2/5", "big": "Tạo R hàng độc lập?", "hint": "Chọn cú pháp đúng:", "mission": true, "line": "Giúp Bíp chọn cách tạo ma trận R×C có các hàng độc lập hoàn toàn trong bộ nhớ!"}, {"who": "bip", "lbl": "An toàn bộ nhớ! · Cảnh 3/5", "big": "[[0]*C for _ in range(R)]", "hint": "Mỗi hàng là một list mới!", "mission": false, "line": "Chính xác! Vòng for tạo R đối tượng list riêng biệt nên sửa ô nào chỉ đổi đúng ô đó!"}, {"who": "mit", "lbl": "Cận lưới & 0-based · Cảnh 4/5", "big": "0 <= nr < R and 0 <= nc < C", "hint": "Tránh chỉ số âm -1!", "mission": false, "line": "Còn khi đi 4 hướng, phải kiểm 0 <= nr < R để không bị Python lấy nhầm hàng cuối bằng chỉ số -1!"}, {"who": "giang", "lbl": "Sẵn sàng · Cảnh 5/5", "big": "Chuyển sang Learning!", "hint": "Mô phỏng duyệt 4 hướng & tính tổng hàng", "mission": false, "line": "Sang Learning chạy thử mô phỏng tính tổng biên và duyệt ô lân cận nhé!"}];
+  let curBeat=0, missionDone=false;
+  function setBeat(i){let t=Math.max(0,Math.min(BEATS.length-1,i));if(t>1&&!missionDone){t=1;say("mit","Hãy giải xong nhiệm vụ ở Cảnh 2 để mở khóa nhé!");}curBeat=t;const b=BEATS[curBeat];document.getElementById("prop-lbl").textContent=b.lbl;document.getElementById("prop-big").textContent=b.big;document.getElementById("prop-hint").textContent=b.hint;document.getElementById("story-mission").classList.toggle("show",b.mission&&!missionDone);document.getElementById("story-prop").classList.toggle("unlocked",curBeat>=3||missionDone);document.querySelectorAll(".bdot").forEach((d,idx)=>{d.classList.toggle("active",idx===curBeat);d.classList.toggle("locked",idx>1&&!missionDone);});document.getElementById("story-next").disabled=(curBeat===1&&!missionDone)||(curBeat===BEATS.length-1);document.getElementById("story-prev").disabled=(curBeat===0);say(b.who,b.line);const ac=document.getElementById("ac-"+b.who);if(ac){ac.classList.remove("hop");void ac.offsetWidth;ac.classList.add("hop");}}
+  function checkMission(ok,btn){if(missionTimeout){clearTimeout(missionTimeout);missionTimeout=null;}btn.parentElement.querySelectorAll(".m-btn").forEach(x=>x.classList.remove("ok","bad"));if(ok){btn.classList.add("ok");missionDone=true;document.getElementById("story-prop").classList.add("unlocked");document.querySelectorAll(".bdot").forEach(d=>d.classList.remove("locked"));document.getElementById("story-next").disabled=false;say("bip","Chính xác! Đang mở Cảnh 3...");missionTimeout=setTimeout(()=>{missionTimeout=null;setBeat(2);},900);}else{btn.classList.add("bad");say("mit","Chưa đúng — kiểm tra kỹ điều kiện biên hoặc logic nhé!");}}
+  function nextBeat(){if(curBeat===1&&!missionDone){say("mit","Giải nhiệm vụ Cảnh 2 trước nhé!");return;}setBeat(curBeat+1);}
+  function prevBeat(){setBeat(curBeat-1);}
+  function toggleStory(){if(storyTimer){stopAll();return;}document.getElementById("story-play").textContent="⏸ Tạm dừng";storyTimer=setInterval(()=>{if(curBeat===1&&!missionDone){stopAll();return;}if(curBeat<BEATS.length-1)nextBeat();else stopAll();},2800);}
+
+  let simSteps=[], simIdx=-1, simValid=true;
+  function setCtrl(ok){["btn-prev","btn-play","btn-next"].forEach(id=>document.getElementById(id).disabled=!ok);}
+  function buildSim(raw){
+    
+          if (!/^\d+$/.test(raw) || Number(raw)<1 || Number(raw)>6) return {ok:false};
+          const n = Number(raw); let s = 0;
+          const steps = [{l:0, st:`n=${n}`, val:'—', p:null}, {l:1, st:'s=0', val:0, p:null}];
+          for (let r = 0; r < 2; r++) {
+            steps.push({l:2, st:`r=${r}`, val:s, p:null});
+            for (let c = 0; c < n; c++) {
+              steps.push({l:3, st:`(r,c)=(${r},${c})`, val:s, p:null});
+              s += (r + 1) * (c + 1);
+              steps.push({l:4, st:`+(${(r+1)*(c+1)})`, val:s, p:null});
+            }
+          }
+          steps.push({l:5, st:'in kq', val:s, p:String(s)});
+          return {ok:true, steps};
+        
+  }
+  function loadSim(){
+    const raw=document.getElementById("sim-in").value.trim(), err=document.getElementById("sim-err");
+    const res=buildSim(raw);
+    if(!res||!res.ok){stopAll();simValid=false;simSteps=[];simIdx=-1;setCtrl(false);document.getElementById("sim-in").classList.add("invalid");err.style.display="inline";document.getElementById("sim-tb").innerHTML="";document.getElementById("console-val").textContent="[bị chặn do input không hợp lệ]";document.querySelectorAll("#sim-code .cl").forEach(e=>e.classList.remove("hit"));return false;}
+    simValid=true;setCtrl(true);document.getElementById("sim-in").classList.remove("invalid");err.style.display="none";
+    simSteps=res.steps;simIdx=-1;renderSim();return true;
+  }
+  function renderSim(){
+    const tb=document.getElementById("sim-tb");tb.innerHTML="";
+    simSteps.forEach((s,i)=>{if(i>simIdx)return;const tr=document.createElement("tr");if(i===simIdx)tr.className="cur";tr.innerHTML=`<td>${i+1}</td><td>dòng ${s.l+1}</td><td>${s.st}</td><td>${s.val}</td>`;tb.appendChild(tr);});
+    document.querySelectorAll("#sim-code .cl").forEach(e=>e.classList.toggle("hit",simIdx>=0&&Number(e.dataset.l)===simSteps[simIdx].l));
+    const pr=simIdx>=0?simSteps[simIdx].p:null;
+    document.getElementById("console-val").textContent=pr!==null?`> ${pr}`:"[chưa chạy tới lệnh print]";
+  }
+  function setSim(v){document.getElementById("sim-in").value=v;stopAll();if(loadSim())simNext();}
+  function simReset(){stopAll();loadSim();}
+  function simNext(){if(!simValid)return;if(simIdx<simSteps.length-1){simIdx++;renderSim();}else stopAll();}
+  function simPrev(){if(!simValid)return;stopAll();if(simIdx>=0){simIdx--;renderSim();}}
+  function simToggle(){if(!simValid)return;if(simTimer){stopAll();return;}if(simIdx>=simSteps.length-1){simIdx=-1;renderSim();}document.getElementById("btn-play").textContent="⏸ Tạm dừng";simNext();simTimer=setInterval(()=>{if(simIdx<simSteps.length-1)simNext();else stopAll();},700);}
+  document.getElementById("sim-in").addEventListener("input",()=>{stopAll();loadSim();});
+
+  function checkQ(id,ok,btn){btn.parentElement.querySelectorAll(".qbtn").forEach(x=>x.classList.remove("ok","bad"));btn.classList.add(ok?"ok":"bad");const m=document.getElementById("msg-"+id);m.style.color=ok?"#166534":"#9f1239";m.textContent=ok?"\u2713 Chu\u1ea9n! [[0]*2]*2 d\u00f9ng chung tham chi\u1ebfu h\u00e0ng.":"\u2717 C\u00e1c h\u00e0ng b\u1ecb tr\u1ecf chung m\u1ed9t list!";}
+  function checkFill(){const v=document.getElementById("f-ans").value.replace(/\s+/g,""), m=document.getElementById("msg-fill");if(v==="for_inrange(R)"){m.style.color="#166534";m.textContent="✓ Chính xác!";}else{m.style.color="#9f1239";m.textContent="✗ Chưa đúng, kiểm tra lại cú pháp!";}}
+  function checkBug(ok,btn){btn.parentElement.querySelectorAll(".bug-line").forEach(x=>x.classList.remove("hit-ok","hit-bad"));btn.classList.add(ok?"hit-ok":"hit-bad");const m=document.getElementById("msg-bug");m.style.color=ok?"#166534":"#9f1239";m.textContent=ok?"\u2713 \u0110\u00fang! Thi\u1ebfu 0 <= nr v\u00e0 0 <= nc khi\u1ebfn ch\u1ec9 s\u1ed1 -1 \u0111\u1ecdc nh\u1ea7m h\u00e0ng/c\u1ed9t cu\u1ed1i!":"✗ Chưa phải dòng lỗi!";}
+  let ordItems=[{"id": 3, "txt": "print(s)"}, {"id": 1, "txt": "g = [list(map(int,input().split())) for _ in range(R)]"}, {"id": 2, "txt": "duyet 0<=r<R, 0<=c<C"}, {"id": 0, "txt": "R, C = map(int, input().split())"}];
+  function isValidDag(ids){
+    const pos={};ids.forEach((id,i)=>{pos[id]=i;});
+    return pos[0]<pos[1] && pos[1]<pos[2] && pos[2]<pos[3];
+  }
+  function renderOrd(){const box=document.getElementById("ord-list");box.innerHTML="";ordItems.forEach((it,i)=>{const r=document.createElement("div");r.className="ord-item";r.innerHTML=`<span>${i+1}. ${it.txt}</span><span><button class="btn-sm" onclick="mv(${i},-1)">▲</button> <button class="btn-sm" onclick="mv(${i},1)">▼</button></span>`;box.appendChild(r);});}
+  function mv(i,d){const j=i+d;if(j<0||j>=ordItems.length)return;[ordItems[i],ordItems[j]]=[ordItems[j],ordItems[i]];renderOrd();}
+  function checkOrder(){const ok=isValidDag(ordItems.map(x=>x.id));const m=document.getElementById("msg-ord");m.style.color=ok?"#166534":"#9f1239";m.textContent=ok?"✓ Hợp lệ theo phụ thuộc DAG!":"✗ Sai thứ tự phụ thuộc!";}
+  function copyEx(btn){const pre=btn.closest(".ex-block").querySelector(".io-in");if(!pre)return;navigator.clipboard?.writeText(pre.textContent).then(()=>{const t=btn.textContent;btn.textContent="Đã chép ✓";setTimeout(()=>btn.textContent=t,1200);}).catch(()=>{});}
+
+  setBeat(0); loadSim(); renderOrd();
+  const h=(location.hash||"").replace("#","");
+  if(h==="learn") document.querySelector('.mode-btn[data-mode="learn"]').click();
+  else if(h==="sim"){document.querySelector('.mode-btn[data-mode="learn"]').click();document.querySelector('.sub-tab[data-sub="sim"]').click();for(let k=0;k<4;k++)simNext();}
+  else if(h==="practice") document.querySelector('.mode-btn[data-mode="practice"]').click();
+</script>
+<script src="../../drive-config.js"></script>
+<script>
+function copyTextBtn(btn, val){
+  const done=()=>{const old=btn.dataset.orig||btn.textContent;btn.dataset.orig=old;btn.textContent="Đã chép ✓";btn.classList.add("copied");setTimeout(()=>{btn.textContent=old;btn.classList.remove("copied");},1400);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(val).then(done).catch(()=>{fallbackCopy(val);done();});}
+  else{fallbackCopy(val);done();}
+}
+function fallbackCopy(val){
+  const ta=document.createElement("textarea");ta.value=val;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);
+}
+function openDriveSubmit(btn){
+  const cfg=window.DRIVE_CONFIG||{};
+  if(cfg.status==="CONFIGURED"&&cfg.folderUrl&&/^https:\/\//.test(cfg.folderUrl)){
+    window.open(cfg.folderUrl,"_blank","noopener,noreferrer");
+  }else{
+    const st=btn.closest(".subm-box")?.querySelector(".drive-state");
+    if(st){st.textContent="Chưa cấu hình liên kết chung — hãy mở thư mục Google Drive cá nhân do Thầy Giang đã cấp!";}
+    else{alert("Chưa cấu hình liên kết Google Drive chung. Em hãy mở thư mục Google Drive cá nhân do Thầy Giang đã cấp!");}
+  }
+}
+</script>
+</body>
+</html>
