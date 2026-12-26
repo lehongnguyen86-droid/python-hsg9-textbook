@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Interactive Python Textbook — TẬP 3 · CH22: BFS Đường Ngắn Nhất Không Trọng Số &amp; BFS Đa Nguồn (V1.0-EA)</title>
+<title>Interactive Python Textbook — TẬP 3 · CH22: BFS Đường Ngắn Nhất Không Trọng Số &amp; BFS Đa Nguồn (V1.1-EA)</title>
 <style>
   :root { --cream:#fffdf7; --ink:#1e293b; --muted:#475569; --teal:#0d9488; --sky:#0284c7; --amber:#d97706; --rose:#e11d48; --indigo:#4f46e5; --s:1; --fs-body:calc(18px * var(--s)); --fs-head:calc(22px * var(--s)); --fs-code:calc(17.5px * var(--s)); --fs-sub:calc(19px * var(--s)); --fs-btn:calc(15.5px * var(--s)); }
   * { box-sizing:border-box; }
@@ -212,7 +212,7 @@ table.tr { font-size:calc(18.5px * var(--s)) !important; }
   <div class="vignette"></div>
 
   <div class="hud-top">
-    <div class="brand-pill"><span>PYTHON HSG9 · CH22</span><span class="draft-tag">V1.0-EA</span></div>
+    <div class="brand-pill"><span>PYTHON HSG9 · CH22</span><span class="draft-tag">V1.1-EA</span></div>
     <div class="ch-nav-grp"><a class="ch-nav-link" href="../../index.html">🏠</a><a class="ch-nav-link" href="../CH21/index.html">◀ CH21</a><a class="ch-nav-link" href="../CH23/index.html">CH23 ▶</a></div>
     <div class="mode-tabs">
       <button class="mode-btn active" data-mode="story">📖 Story</button>
@@ -476,16 +476,7 @@ function copyTextBtn(btn, val){
 function fallbackCopy(val){
   const ta=document.createElement("textarea");ta.value=val;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);
 }
-function openDriveSubmit(btn){
-  const cfg=window.DRIVE_CONFIG||{};
-  if(cfg.status==="CONFIGURED"&&cfg.folderUrl&&/^https:\/\//.test(cfg.folderUrl)){
-    window.open(cfg.folderUrl,"_blank","noopener,noreferrer");
-  }else{
-    const st=btn.closest(".subm-box")?.querySelector(".drive-state");
-    if(st){st.textContent="Chưa cấu hình liên kết chung — hãy mở thư mục Google Drive cá nhân do Thầy Giang đã cấp!";}
-    else{alert("Chưa cấu hình liên kết Google Drive chung. Em hãy mở thư mục Google Drive cá nhân do Thầy Giang đã cấp!");}
-  }
-}
+function openDriveSubmit(){if(window.DriveManager&&window.DriveManager.getEffective){const eff=window.DriveManager.getEffective();if(eff.url){window.open(eff.url,"_blank","noopener,noreferrer");return;}window.DriveManager.openModal("Em chưa lưu liên kết thư mục. Hãy dán link Google Drive cá nhân do Thầy Giang đã cấp:");}}
 </script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 {
   "repo": "python-hsg9-textbook",
-  "tag": "v1.0.0-early-access",
+  "tag": "v1.1.0-early-access",
   "file_count": 73,
   "files": {
     ".gitignore": {
@@ -36,236 +36,236 @@
       "bytes": 224666
     },
     "BACKLOG.md": {
-      "sha256": "2044e92278989b341a7ace51a2a10cef12b81d6d3f6066f3f8ca1cd511eb4845",
-      "bytes": 1224
+      "sha256": "766313ca604aa270e6f4b3f07233fa806ed24a6169ee11dd25114f7e9425a993",
+      "bytes": 1304
     },
     "CHANGELOG.md": {
-      "sha256": "b3ca31cb6296a68b13195bf8847402b586241b83da7ae0b5e2d3807ccd443e94",
-      "bytes": 967
+      "sha256": "03dd2ae4b73d80e00dd5fb9e5625b022d963be0044e18e20004ff1d5cd91148b",
+      "bytes": 2120
     },
     "chapters/CH01/A4.html": {
       "sha256": "fa388652b06034f39c899f426f341241a335251706e53ad728c10bbadfcabb7e",
       "bytes": 34439
     },
     "chapters/CH01/index.html": {
-      "sha256": "1a4c82525908db908417c8a7e101bcf9231f844ffea37ba5e9aedb9cf9438b22",
-      "bytes": 88741
+      "sha256": "57601ba9a58a7a2fd2fe4be1de2ce961da48313bc29babe5edd27fa3fa098a0a",
+      "bytes": 88488
     },
     "chapters/CH02/A4.html": {
       "sha256": "1f4e98cfd2560b4a0e42b95630eface66412a8883a3d534c37dde91420ed2684",
       "bytes": 25745
     },
     "chapters/CH02/index.html": {
-      "sha256": "07c4ce81dab022b76663010c4cd9732dd19af8e9754771fc18eff208182b2f2c",
-      "bytes": 81680
+      "sha256": "2c004176c1292aafbeabacb1ecc25e0f5e84845cdd6d19938c0a155cf8f4879f",
+      "bytes": 81427
     },
     "chapters/CH03/A4.html": {
       "sha256": "238395c6d3cfd71572cb088385ced0015e42defc4e7f1fd5abdb298f7c73d681",
       "bytes": 24157
     },
     "chapters/CH03/index.html": {
-      "sha256": "7f9a86aefd5488c42cf1d0dfa6f19f1d5413a42119db2904081bc6ce79912946",
-      "bytes": 72792
+      "sha256": "fd60ea39656b08458387e8cf8bb849a8fc87fcbad15f42eb3c49adaad963f126",
+      "bytes": 72539
     },
     "chapters/CH04/A4.html": {
       "sha256": "247e3fe681a4916b14eb21b1b07d08f3c3fa9202bd8de8a9a6a310fa08ad200f",
       "bytes": 24660
     },
     "chapters/CH04/index.html": {
-      "sha256": "389ee5dcab948953ae645bed7bae579d6753a3f4de16618e921c94f680d2af55",
-      "bytes": 69827
+      "sha256": "84051906c6ac7f1e5010d0fb3ef9ca65c61962e4961bac696fc86fd489d720f5",
+      "bytes": 69574
     },
     "chapters/CH05/A4.html": {
       "sha256": "44cae4d9773e476f642219535962ac70d2d08ffd0004e5c990cf11b7d95e8bcc",
       "bytes": 24495
     },
     "chapters/CH05/index.html": {
-      "sha256": "843ed7fb548d3f088ba8d6dcbe9479f4693d9e445e3d854677f15660695d8a62",
-      "bytes": 71276
+      "sha256": "687260467bedc0c7e370aec69ce061f88ed7bebaad0a2ec6e4cd07badb1ee8ab",
+      "bytes": 71023
     },
     "chapters/CH06/A4.html": {
       "sha256": "52a62fd6cd4ca1607b1c0d37e21df5932c43e40a790b75e6f7e7bb93c7550114",
       "bytes": 21857
     },
     "chapters/CH06/index.html": {
-      "sha256": "47bc7af6de35381c0d7dcd39002b2a7de8b072d1f984041554310538394e4d36",
-      "bytes": 65211
+      "sha256": "ba857d296249d38e446fff36ccad978ab150b438193fbf793c24edadff57e535",
+      "bytes": 64958
     },
     "chapters/CH07/A4.html": {
       "sha256": "887ca0f5e24aede4656fecff1ab9c40bab3401d4aef9d423b97159500ebdaf4f",
       "bytes": 21841
     },
     "chapters/CH07/index.html": {
-      "sha256": "a9f560a5bb1396035c1cb8c1faebbbe49b65f668efd670f125644d8229f289f6",
-      "bytes": 65075
+      "sha256": "b1506c6ccdf25335ed6f931e4d2b73bf7d53d0250894d6340be04046f9b8a0f6",
+      "bytes": 64822
     },
     "chapters/CH08/A4.html": {
       "sha256": "4d7fee98c57c85bc329e1a956d9b8fa4f4f9e99c5c57e0154d175a70962e1e56",
       "bytes": 22006
     },
     "chapters/CH08/index.html": {
-      "sha256": "b3f712d00a367101fffa55b2e5856540b661bf8d31895e35b617980d4a807cfc",
-      "bytes": 65369
+      "sha256": "6a1e47cc5c8a23cbdde607e51bceba17c8044ea2c00d74449615162e05ac09a7",
+      "bytes": 65116
     },
     "chapters/CH09/A4.html": {
       "sha256": "f6d2f7cc16506d67f34e22ba03123b8a060277e6ff40450e396d3e468017fde7",
       "bytes": 21889
     },
     "chapters/CH09/index.html": {
-      "sha256": "e787f5b3d1f3ad59e86aa87a4cb6193800aea72152b62e32e8bdbc99cba4bdb6",
-      "bytes": 65071
+      "sha256": "0ffd8a26b2ff2bb2052132d425708f65c686c12ce1e4d26ea022f62153d73d4b",
+      "bytes": 64818
     },
     "chapters/CH10/A4.html": {
       "sha256": "ea65d240355a402ad7f8f6d78894068ac4bf7389f807891a76b261aaced6dba0",
       "bytes": 21689
     },
     "chapters/CH10/index.html": {
-      "sha256": "cbc6aa6f822683b7471de2926d6f8ef3c7f402ef17814fb3ca9c49df3871cc0f",
-      "bytes": 64963
+      "sha256": "f5d1d3d6c1cfac84f5d3c02cfbcfbae622e1b0e52149bc6513fbd21410bb7855",
+      "bytes": 64710
     },
     "chapters/CH11/A4.html": {
       "sha256": "4118b765836cf2dcd5c4a7cc627e3ff8b82c13db3e7679a3ef93e217075c8cbd",
       "bytes": 21659
     },
     "chapters/CH11/index.html": {
-      "sha256": "3d63290f28b2c0783877e8370be007c0855ed1595af2a6d792a3d6fcda4da094",
-      "bytes": 65436
+      "sha256": "a897907eda264dc018a67a053ff74ea4e5c4f610b49b1933b0e9dd979586d522",
+      "bytes": 65183
     },
     "chapters/CH12/A4.html": {
       "sha256": "5e65d78f2b06005ed27f7b85128d56ab94cc92e659d5c4904794680a23cabbd1",
       "bytes": 21620
     },
     "chapters/CH12/index.html": {
-      "sha256": "cc72a19e6141068b5d69d58e6045c93dc7be32af96f7e1aa2aa7e1aba5510d45",
-      "bytes": 65169
+      "sha256": "9d3c6254dcbc349d6415b8b9854faaa3c0449cf7a918eb3ff22e16887691e81b",
+      "bytes": 64916
     },
     "chapters/CH13/A4.html": {
       "sha256": "480492847a19c039153e5a1b1b4ee06c213366cb4046d2bcacdafa1ed947b2f2",
       "bytes": 21918
     },
     "chapters/CH13/index.html": {
-      "sha256": "42f8f817884f835e9873d4bacba59eeb3994ca6b5c84e67cb0a73610eebc87cb",
-      "bytes": 65443
+      "sha256": "54796a6759b644d80423ece165300391613efed7254c4fbc93cc7ce6829e1ddc",
+      "bytes": 65190
     },
     "chapters/CH14/A4.html": {
       "sha256": "2e5eb6ef2b34ccd00a1315501ac5c703109e2ea1bf5e5d73d42a8c84ee1ee2d0",
       "bytes": 22152
     },
     "chapters/CH14/index.html": {
-      "sha256": "0c67e5d71714de9bd335ba8b2add85a86201ba88aa5d87631524a6eca7651359",
-      "bytes": 66002
+      "sha256": "9f13188197986192407ce5281d90725931373a985d0e9601c26ca517980b2021",
+      "bytes": 65749
     },
     "chapters/CH15/A4.html": {
       "sha256": "44b7ddd783782be1a9aaae7ff961b7ea7af4c7da95181378ab84679df8c32137",
       "bytes": 22111
     },
     "chapters/CH15/index.html": {
-      "sha256": "8edd9effc96ac93fe617c7b20973904608246c99a5fd2c62ce11461c09706e64",
-      "bytes": 65563
+      "sha256": "710441cfeccd110e06fcef25a80a8da085bb38ac76126309b7caccec00ebe858",
+      "bytes": 65310
     },
     "chapters/CH16/A4.html": {
       "sha256": "3b6bedfa6df8584f089123ea6700c4ad17ef705b92bc45bb1919f3112d1d9129",
       "bytes": 22397
     },
     "chapters/CH16/index.html": {
-      "sha256": "ba6ad690ccbc7c1b92cbd17c06e4fef015cc939ceb720be06a114960ec56f2f5",
-      "bytes": 66634
+      "sha256": "297e9754bb8328b675af5ba0a6546d0a053718c1654f69f53fc5ad32e860dad5",
+      "bytes": 66381
     },
     "chapters/CH17/A4.html": {
       "sha256": "7459c3e8e784a9382e989c985c3b2c2ad4f5e7605e82be13338864a9ccd31372",
       "bytes": 22158
     },
     "chapters/CH17/index.html": {
-      "sha256": "a01a0c6b82bbab18bb0ad8ed285296f73265db47b0746588db9c11c9e8b3f488",
-      "bytes": 66385
+      "sha256": "c4dbe50b9ee501801a320216843c0e1f46edd2e8d08af434e281319ea5465386",
+      "bytes": 66132
     },
     "chapters/CH18/A4.html": {
       "sha256": "80b96755b76c966f0ee7cbee3ad5b6c1ffa0db160b2a0cc17f14ba8c67c47e49",
       "bytes": 22272
     },
     "chapters/CH18/index.html": {
-      "sha256": "4fc929cc4432786ccd0c7d555ff429409abae74e2e6235d74b1a313dcbb324ab",
-      "bytes": 66250
+      "sha256": "cac303963f3ae31497041eabbef27922380eb46d46db5b3abf879db18058d5b9",
+      "bytes": 65997
     },
     "chapters/CH19/A4.html": {
       "sha256": "1bfaff2d1e87cbd94082357ae32d8a05f9c3a6f14106e5c9d6ff5249f1ad4e28",
       "bytes": 21957
     },
     "chapters/CH19/index.html": {
-      "sha256": "61de3c151e277239da1d807a8804c8dda8f48a6c6aa0b62feb628cda991ad014",
-      "bytes": 65244
+      "sha256": "37671d94695ffb8803a9ae49897812f39d2d03e39e3402b005f57773179beb31",
+      "bytes": 64991
     },
     "chapters/CH20/A4.html": {
       "sha256": "9116d88cc85622637f21d6e0003b1644115afec913de7b0b1f0649aeb5ac1545",
       "bytes": 22131
     },
     "chapters/CH20/index.html": {
-      "sha256": "c90fbb4d53798207abb70aaedb420f4e857584915c6d64fdb2f68f3c2b0c987d",
-      "bytes": 65900
+      "sha256": "8821c9cf4c39d71dbff83bd65b50159cd879ae28d613f0eccd2a85a30d3dbb85",
+      "bytes": 65647
     },
     "chapters/CH21/A4.html": {
       "sha256": "8aa0cfdccad0d66e1359e827a2fb291ba276a7b4cf45f8f5e9ecfa7c89c69b7a",
       "bytes": 22411
     },
     "chapters/CH21/index.html": {
-      "sha256": "d3bb46d5d87f0c1cce780f9fcb91b08e1fc4fad805d39bb21aec7cf4ca3ec3e2",
-      "bytes": 66150
+      "sha256": "550019ee1f14aebb29c08c256b1c6d0fe87719c2bd765b44ac44afafd6ca32a4",
+      "bytes": 65897
     },
     "chapters/CH22/A4.html": {
       "sha256": "ba8aebe89a0ed8839ae73c7f5dadfecdc2f5f890c30efcd19a6025d9b6782faa",
       "bytes": 23015
     },
     "chapters/CH22/index.html": {
-      "sha256": "bef0a218c3b74d01cece1b30dd5d22fe6d15212b0355ccd27c3801d9f28d1f2e",
-      "bytes": 66614
+      "sha256": "c2938f6d806fc2397d3ff6b9301dd23d95584a91c874d0c151e089ed5a86ef3c",
+      "bytes": 66361
     },
     "chapters/CH23/A4.html": {
       "sha256": "4a212da66ed5a8ec80b7c74dcdc71cd6e2e7f8c08f84ddcb92fa9ced9594c46d",
       "bytes": 22986
     },
     "chapters/CH23/index.html": {
-      "sha256": "56bbe4cef329522276c6ab8bbcc604a1dd6a65a150b6144ac8d49ca9b49da76b",
-      "bytes": 66682
+      "sha256": "7c00a83c9caf3e28929fb144133393922fb33ccbaeb74575596ba3fcb96388b9",
+      "bytes": 66429
     },
     "chapters/CH24/A4.html": {
       "sha256": "8e6068103144fc47644a4b4a844346bfa766755302065e3d0bec1b79f7dbb5d9",
       "bytes": 22252
     },
     "chapters/CH24/index.html": {
-      "sha256": "53fc33f4b366e060e4376e56abb80fa362a6ee29734f45b8fd9e109d99ac2d8c",
-      "bytes": 65774
+      "sha256": "14a8799ca3b5d0749b4725077c89680b2d6bd6b97445dc307f0363f68cced84d",
+      "bytes": 65521
     },
     "chapters/CH25/A4.html": {
       "sha256": "ba2bec6f158371bc533a3b5336ab63785e184ae29f201c1dc95686b739481eaf",
       "bytes": 22151
     },
     "chapters/CH25/index.html": {
-      "sha256": "73eac78ffc69b7bee463535c834892b0853acd8fd3833fb2454ceda6bb8315fc",
-      "bytes": 66232
+      "sha256": "19c03e95e37033c4c26700ca07ff3addadadf7510099ba70c44d5b5e1ceaec61",
+      "bytes": 65979
     },
     "chapters/CH26/A4.html": {
       "sha256": "04611e4defdaf12bc36f22940d97d6c0933bbc5e89cce755506c0448b60883a4",
       "bytes": 22338
     },
     "chapters/CH26/index.html": {
-      "sha256": "b6ce8e4d8bd1fcb56606de0d089e416933bad4d9610f77fadc5549feb6bd7fae",
-      "bytes": 66035
+      "sha256": "0d869c5842134339ce8387e606ad58014f712b83a8adcc4ab43b1470a9ea204c",
+      "bytes": 65782
     },
     "chapters/CH27/A4.html": {
       "sha256": "5ee377293a7de4c123d0c65852af2b7dd78b090cbda4f19931cdd890fd082577",
       "bytes": 21886
     },
     "chapters/CH27/index.html": {
-      "sha256": "f7da479840bfbc721d000f573b77e9a6911a99b62e6c46d4b01dd9b7d30ec3d6",
-      "bytes": 65621
+      "sha256": "af1438351c318102005afe251d91bdd80a46ab996a1071fc02e7b0c27f321dc2",
+      "bytes": 65368
     },
     "chapters/CH28/A4.html": {
       "sha256": "c5c5f58ebe9caf316e854306646ec4343e5907e5498457624676394813a0b819",
       "bytes": 22483
     },
     "chapters/CH28/index.html": {
-      "sha256": "e3dea01f380206271936c0ef7492a590083348e97da85bbb6cd8e106aaab690b",
-      "bytes": 66209
+      "sha256": "8916788d72b9e09b0b09261a4908f502913ba4d2c58f113262510f83f732a728",
+      "bytes": 65956
     },
     "data/PROBLEM_REGISTRY_PUBLIC.csv": {
       "sha256": "2726b6fba73b8c346ddf08ae8affab0ed004b7cacc31bb77e2826d61c04b601c",
@@ -276,19 +276,19 @@
       "bytes": 115213
     },
     "drive-config.js": {
-      "sha256": "f8cd301a91e1f02c510f35f432be2bcda8efb873754133ba030e24c7592b44e5",
-      "bytes": 353
+      "sha256": "e0bbe7514dccb52019cd802b6fec7df4d81f76fa922a92a0d58596c77e1ba66b",
+      "bytes": 15292
     },
     "HUONG_DAN_NOP_BAI.html": {
-      "sha256": "4faa1bf1dde7aaa7b282c563fc1a88e14b822709efbbbb96387e33a4dbca0af5",
-      "bytes": 39227
+      "sha256": "44bc0f312917e74434381cc3ccb3fde4cf16c6eec1c03545995afc04930ec220",
+      "bytes": 39102
     },
     "index.html": {
-      "sha256": "b0bae9757f8aa006bc9a2483b57bf90b8e4e23a505d1e38efac5eb577fc37109",
-      "bytes": 28148
+      "sha256": "f1b0e730f8af96f1839c0ea6686aa8771a4d5e6af5c9d734040cc695cc5b11f4",
+      "bytes": 28362
     },
     "README.md": {
-      "sha256": "8663c13d97430e4d7694ea3c7be1ecbf6d366988cbc1b2d17506f7804a9e5052",
+      "sha256": "478ed887976a301b34b8138c78cced8b47cc3552055eba575a70423feeed9d77",
       "bytes": 839
     },
     "vercel.json": {
