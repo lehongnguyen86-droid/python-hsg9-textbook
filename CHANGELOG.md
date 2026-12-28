@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## [v1.3.0-volume-tests] — 2026-12-28
+- **Big Update — Bài test tổng kết tính giờ cuối mỗi Tập (`tests/VOL1.html`–`VOL4.html`):**
+  - Bổ sung 4 bài kiểm tra trắc nghiệm độc lập cuối mỗi tập, tổng cộng **80 câu hỏi** bao phủ đầy đủ **28/28 chương (`CH01–CH28`)**:
+    - `VOL1.html` (Khu rừng Khởi nguyên, `CH01–CH08`): 20 câu · 30 phút.
+    - `VOL2.html` (Thung lũng Số học, `CH09–CH14`): 20 câu · 35 phút.
+    - `VOL3.html` (Mê cung Thuật toán, `CH15–CH23`): 20 câu · 40 phút.
+    - `VOL4.html` (Lâu đài Trí tuệ, `CH24–CH28`): 20 câu · 45 phút.
+  - Đồng hồ đếm ngược chuẩn `Date.now()` (cảnh báo vàng `<5 phút`, đỏ `<1 phút`, tự động nộp bài khi hết giờ `00:00`).
+  - Bảng điều hướng câu hỏi `1–20`, đánh dấu xem lại (`🚩`), hộp thoại xác nhận nộp bài, phím tắt (`A–D`/`1–4`/`←`/`→`/`F`), điều chỉnh cỡ chữ `A− / A / A+` và toàn màn hình.
+  - Lưu thành tích cao nhất cục bộ qua `localStorage` (`hsg9_vol_test_best_v1`), Huy hiệu Vàng khi đạt `≥ 80%`.
+  - Màn hình kết quả có phân tích năng lực theo từng chương kèm link **`Ôn lại CHxx →`** và xem lại chi tiết đáp án/giải thích có bộ lọc (`Tất cả` / `Câu sai` / `Đã đánh dấu` / `Câu đúng`).
+  - Gắn thẻ **Final Boss Vàng** nổi bật ở cuối mỗi bản đồ vùng đất (`#vol=VOL1..VOL4`) và nút **`🏆 Test Tập x`** trong `Danh sách chương` (`#list`).
+  - Giữ nguyên: 0 backend, 0 PII, 0 âm thanh, bảo toàn toàn bộ `localStorage` tiến độ và Google Drive hiện có.
+
+## [v1.2.0-magic-book] — 2026-12-26
+- Nâng cấp trang chủ sang mô hình **Cuốn sách phép thuật 3D — Hành trình chinh phục Python** (`assets/magic_book_bg.webp`) với 4 cổng vùng đất (`Nền tảng`, `Số học`, `Thuật toán`, `Quy hoạch động`), bản đồ hành trình theo từng tập, hiệu ứng đom đóm nhẹ, chế độ tiết kiệm hiệu ứng và liên kết `#ex` vào thẳng tab Bài tập của cả 28 chương.
+
 ## [v1.1.0-early-access] — 2026-12-26
 - **Google Drive Submission Integration (cục bộ, không PII):**
   - Bổ sung module tập trung `drive-config.js` quản lý liên kết thư mục Google Drive cá nhân của học sinh qua `localStorage` (`hsg9_personal_drive_url_v1`).
