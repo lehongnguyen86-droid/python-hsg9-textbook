@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [v1.3.1-vol1-full-test] — 2026-12-31
+- **Nâng cấp bài test cuối Tập 1 (`tests/VOL1.html`, 45 phút · 10,0 điểm) thành đủ 4 phần:**
+  - **Phần I — Trắc nghiệm:** 12 câu × 0,25 đ = **3,0 đ** (phủ `CH01–CH08`).
+  - **Phần II — Đúng / Sai:** 4 câu × 4 mệnh đề (16 ý) × 0,125 đ = **2,0 đ**.
+  - **Phần III — Sắp xếp code Python:** 4 bài × 0,5 đ = **2,0 đ** (đổi chỗ bằng nút `▲/▼`, kiểm tra syntax & nhiều thứ tự hợp lệ).
+  - **Phần IV — Bài tập thực hành lập trình Python:** 2 bài × 1,5 đ = **3,0 đ** (`VOL1_TEST_B01_TONG_SO_DEP.py` & `VOL1_TEST_B02_VIEN_VA_TAN_SUAT.py`), đầy đủ ví dụ Input/Output đã kiểm chứng Python, rubric, checklist và tích hợp nộp Google Drive qua `drive-config.js`.
+  - Cập nhật nhãn thẻ Test Tập 1 trên trang chủ `index.html` (`4 phần · 45 phút · 10 điểm`).
+
 ## [v1.3.0-volume-tests] — 2026-12-28
 - **Big Update — Bài test tổng kết tính giờ cuối mỗi Tập (`tests/VOL1.html`–`VOL4.html`):**
   - Bổ sung 4 bài kiểm tra trắc nghiệm độc lập cuối mỗi tập, tổng cộng **80 câu hỏi** bao phủ đầy đủ **28/28 chương (`CH01–CH28`)**:
