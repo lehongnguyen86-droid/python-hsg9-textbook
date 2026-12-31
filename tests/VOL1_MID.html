@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Bài test kiểm tra CH01–CH04 — Nền tảng Python (4 Phần) — Python HSG Tin học 9</title>
+<style>
+:root {
+  --s: 1;
+  --gold: #facc15;
+  --gold-d: #b45309;
+  --bg: linear-gradient(155deg,#052e16 0%,#064e3b 45%,#0c4a6e 100%);
+  --ink: #0f172a;
+  --card: #fffdf7;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; min-height: 100%;
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  background: var(--bg); color: #f8fafc; background-attachment: fixed;
+}
+code, pre { font-family: Consolas, "Cascadia Code", monospace; }
+
+/* ===== STICKY TOPBAR ===== */
+.topbar {
+  position: sticky; top: 0; z-index: 70;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 10px 18px;
+  background: rgba(15,23,42,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 2px solid rgba(250,204,21,.42);
+  box-shadow: 0 8px 24px rgba(0,0,0,.38);
+}
+.tb-left, .tb-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tbtn {
+  display: inline-flex; align-items: center; gap: 5px; padding: 7px 13px; border-radius: 999px;
+  border: 1.5px solid rgba(255,255,255,.22); background: rgba(30,41,59,.88); color: #f8fafc;
+  font-family: inherit; font-weight: 700; font-size: calc(14.5px * var(--s));
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: background .16s, border-color .16s, transform .12s;
+}
+.tbtn:hover, .tbtn:focus-visible { background: #0284c7; border-color: #7dd3fc; outline: none; }
+.tbtn.submit {
+  background: linear-gradient(180deg,#fde047,#f59e0b); color: #451a03;
+  border-color: #fef9c3; font-weight: 900;
+}
+.tbtn.submit:hover { background: linear-gradient(180deg,#fef08a,#facc15); transform: translateY(-1px); }
+.vol-badge {
+  background: rgba(250,204,21,.18); border: 1.5px solid rgba(250,204,21,.6);
+  color: #fef08a; font-weight: 900; font-size: calc(14.5px * var(--s));
+  padding: 5px 12px; border-radius: 999px;
+}
+.fgrp { display: inline-flex; background: rgba(30,41,59,.9); border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 2px; }
+.fgrp button { border: none; background: transparent; color: #e2e8f0; font-weight: 800; font-size: 13.5px; padding: 4px 8px; border-radius: 999px; cursor: pointer; font-family: inherit; }
+.fgrp button.active { background: #38bdf8; color: #0f172a; }
+.timer {
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 15px; border-radius: 999px;
+  background: #0f172a; border: 2px solid #22c55e; color: #86efac;
+  font-family: Consolas, monospace; font-weight: 900; font-size: calc(19px * var(--s)); letter-spacing: 1px;
+}
+.timer.warn { border-color: #f59e0b; color: #fde047; background: rgba(120,53,15,.55); }
+.timer.danger { border-color: #ef4444; color: #fecaca; background: rgba(127,29,29,.78); animation: pulseT 1s ease-in-out infinite; }
+@keyframes pulseT { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+.wrap { max-width: 1280px; margin: 0 auto; padding: 22px 18px 68px; }
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ===== START SCREEN ===== */
+.hero-card {
+  max-width: 980px; margin: 12px auto 0; background: var(--card); color: var(--ink);
+  border-radius: 26px; padding: 30px 34px; border: 4px solid var(--gold);
+  box-shadow: 0 28px 68px rgba(0,0,0,.52); text-align: center;
+}
+.trophy-ring {
+  width: 84px; height: 84px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 42px; background: radial-gradient(circle at 35% 30%, #fef9c3, #facc15 58%, #b45309 100%);
+  border: 4px solid #fffbeb; box-shadow: 0 10px 26px rgba(180,83,9,.45);
+}
+.hero-kicker {
+  display: inline-block; padding: 4px 14px; border-radius: 999px;
+  background: #fef3c7; color: #92400e; font-weight: 900; font-size: calc(13.5px * var(--s));
+  letter-spacing: .5px; text-transform: uppercase; margin-bottom: 8px;
+}
+.hero-card h1 { margin: 0 0 8px; font-size: clamp(25px, 3vw, 35px); line-height: 1.25; }
+.hero-sub { margin: 0 auto 16px; max-width: 860px; color: #475569; font-size: calc(16.5px * var(--s)); line-height: 1.45; }
+.ch-chips { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 18px; }
+.ch-chip { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; padding: 3px 10px; border-radius: 8px; font-family: Consolas, monospace; font-weight: 800; font-size: calc(13.5px * var(--s)); }
+
+.part-overview { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin-bottom: 18px; text-align: left; }
+.po-box { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 15px; padding: 13px 14px; border-top: 5px solid var(--pc); }
+.po-box strong { display: block; font-size: calc(16px * var(--s)); color: #0f172a; margin-bottom: 3px; }
+.po-box .pts { display: inline-block; background: #e2e8f0; color: #0f172a; padding: 2px 8px; border-radius: 999px; font-size: 13px; font-weight: 900; margin-bottom: 5px; }
+.po-box span { display: block; font-size: calc(14px * var(--s)); color: #475569; line-height: 1.35; }
+
+.best-banner {
+  display: none; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+  margin: 0 auto 16px; padding: 10px 16px; border-radius: 13px;
+  background: #ecfdf5; border: 2px solid #22c55e; color: #166534; font-weight: 800; font-size: calc(15.5px * var(--s));
+}
+.best-banner.show { display: flex; }
+.rules-box {
+  text-align: left; background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 14px;
+  padding: 13px 17px; margin-bottom: 20px; font-size: calc(15px * var(--s)); color: #78350f; line-height: 1.5;
+}
+.rules-box ul { margin: 5px 0 0; padding-left: 20px; }
+.cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-start {
+  border: 3px solid #fef9c3; cursor: pointer; font-family: inherit; font-weight: 900;
+  font-size: calc(20px * var(--s)); color: #451a03; padding: 13px 34px; border-radius: 999px;
+  background: linear-gradient(180deg,#fef08a 0%,#facc15 50%,#d97706 100%);
+  box-shadow: 0 12px 26px rgba(180,83,9,.38);
+}
+.btn-start:hover { transform: translateY(-2px) scale(1.03); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 6px; text-decoration: none; cursor: pointer;
+  font-family: inherit; font-weight: 800; font-size: calc(16px * var(--s)); color: #0c4a6e;
+  background: #e0f2fe; border: 2px solid #7dd3fc; padding: 12px 20px; border-radius: 999px;
+}
+
+/* ===== PART TABS ===== */
+.part-tabs {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px;
+}
+.ptab {
+  text-align: left; font-family: inherit; cursor: pointer;
+  padding: 12px 15px; border-radius: 15px;
+  background: rgba(15,23,42,.72); border: 2px solid rgba(255,255,255,.22); color: #e2e8f0;
+  transition: transform .12s, border-color .12s;
+}
+.ptab:hover { border-color: #fde047; transform: translateY(-2px); }
+.ptab.active { background: #fffdf7; color: #0f172a; border: 3px solid #facc15; box-shadow: 0 12px 28px rgba(0,0,0,.35); }
+.ptab strong { display: block; font-size: calc(16px * var(--s)); }
+.ptab small { font-size: calc(13.5px * var(--s)); opacity: .85; font-weight: 700; }
+
+.part-pane { display: none; }
+.part-pane.active { display: block; }
+
+.sec-banner {
+  background: rgba(15,23,42,.62); border: 1.5px solid rgba(250,204,21,.4);
+  border-radius: 16px; padding: 14px 20px; margin-bottom: 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.sec-banner h2 { margin: 0; font-size: calc(21px * var(--s)); color: #fef08a; }
+.sec-banner p { margin: 3px 0 0; font-size: calc(15px * var(--s)); color: #e2e8f0; }
+
+/* Shared question cards */
+.card {
+  background: var(--card); color: var(--ink);
+  border-radius: 20px; padding: 22px 24px; margin-bottom: 18px;
+  border: 2.5px solid rgba(255,255,255,.85);
+  box-shadow: 0 16px 38px rgba(0,0,0,.32);
+}
+.q-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.badge-num { background: #0f172a; color: #fde047; font-weight: 900; font-size: calc(14px * var(--s)); padding: 4px 11px; border-radius: 999px; }
+.badge-ch { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; font-family: Consolas, monospace; font-weight: 800; font-size: calc(13.5px * var(--s)); padding: 3px 9px; border-radius: 7px; }
+.badge-pts { margin-left: auto; background: #fef3c7; color: #92400e; font-weight: 900; font-size: calc(13.5px * var(--s)); padding: 3px 10px; border-radius: 999px; }
+.q-text { font-size: calc(18.5px * var(--s)); font-weight: 700; line-height: 1.5; margin: 0 0 12px; color: #0f172a; }
+.q-text code { background: #e2e8f0; padding: 1px 6px; border-radius: 5px; font-size: .92em; }
+.code-blk {
+  background: #0f172a; color: #e2e8f0; border: 2px solid #334155; border-radius: 13px;
+  padding: 13px 16px; margin: 0 0 14px; font-size: calc(16px * var(--s));
+  line-height: 1.5; overflow-x: auto; white-space: pre;
+}
+
+/* Part I MCQ */
+.mcq-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.opt {
+  display: flex; align-items: flex-start; gap: 11px; width: 100%; text-align: left;
+  font-family: inherit; cursor: pointer; padding: 12px 14px; border-radius: 13px;
+  background: #fff; border: 2.5px solid #cbd5e1; color: #0f172a;
+  font-size: calc(16.5px * var(--s)); line-height: 1.4; font-weight: 600;
+}
+.opt:hover { border-color: #0284c7; background: #f0f9ff; }
+.opt.sel { border-color: #0284c7; background: #e0f2fe; }
+.opt-key {
+  flex-shrink: 0; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center;
+  background: #e2e8f0; color: #0f172a; font-weight: 900; font-size: 14.5px;
+}
+.opt.sel .opt-key { background: #0284c7; color: #fff; }
+
+/* Part II True / False */
+.tf-table { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
+.tf-row td { background: #f8fafc; border-top: 1.5px solid #cbd5e1; border-bottom: 1.5px solid #cbd5e1; padding: 11px 12px; vertical-align: middle; }
+.tf-row td:first-child { border-left: 1.5px solid #cbd5e1; border-radius: 11px 0 0 11px; font-weight: 800; color: #0c4a6e; width: 46px; text-align: center; }
+.tf-row td:nth-child(2) { font-size: calc(16.5px * var(--s)); line-height: 1.45; }
+.tf-row td:nth-child(2) code { background: #e2e8f0; padding: 1px 5px; border-radius: 4px; font-size: .92em; }
+.tf-row td:last-child { border-right: 1.5px solid #cbd5e1; border-radius: 0 11px 11px 0; width: 170px; text-align: right; white-space: nowrap; }
+.tf-btn {
+  border: 2px solid #94a3b8; background: #fff; color: #334155; font-family: inherit;
+  font-weight: 900; font-size: calc(14.5px * var(--s)); padding: 6px 13px; border-radius: 9px;
+  cursor: pointer; margin-left: 5px;
+}
+.tf-btn.t.on { background: #16a34a; border-color: #15803d; color: #fff; }
+.tf-btn.f.on { background: #dc2626; border-color: #b91c1c; color: #fff; }
+
+/* Part III Code Ordering */
+.ord-list { display: flex; flex-direction: column; gap: 9px; margin: 12px 0; }
+.ord-item {
+  display: flex; align-items: center; gap: 10px;
+  background: #0f172a; color: #f8fafc; border: 2px solid #334155;
+  border-radius: 12px; padding: 10px 12px;
+}
+.ord-pos {
+  flex-shrink: 0; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center;
+  background: #334155; color: #fde047; font-weight: 900; font-size: 14px;
+}
+.ord-code {
+  flex: 1; margin: 0; font-family: Consolas, monospace; font-size: calc(15.5px * var(--s));
+  line-height: 1.45; white-space: pre-wrap; overflow-x: auto; color: #e2e8f0;
+}
+.ord-ctrls { display: flex; gap: 5px; flex-shrink: 0; }
+.mv-btn {
+  width: 36px; height: 36px; border-radius: 9px; border: 1.5px solid #64748b;
+  background: #1e293b; color: #fff; font-weight: 900; font-size: 16px; cursor: pointer;
+}
+.mv-btn:hover:not(:disabled) { background: #0284c7; border-color: #7dd3fc; }
+.mv-btn:disabled { opacity: .35; cursor: not-allowed; }
+.ord-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.mini-btn {
+  border: 1.5px solid #0284c7; background: #e0f2fe; color: #075985; font-family: inherit;
+  font-weight: 800; font-size: calc(14px * var(--s)); padding: 6px 12px; border-radius: 9px; cursor: pointer;
+}
+
+/* Part IV Practice */
+.io-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 13px; padding: 13px 16px; margin: 10px 0; font-size: calc(16px * var(--s)); line-height: 1.5; }
+.sample-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 12px 0; }
+.smp-card { background: #fff; border: 2px solid #94a3b8; border-radius: 12px; padding: 11px 13px; }
+.smp-card pre { background: #0f172a; color: #e2e8f0; padding: 8px 10px; border-radius: 8px; margin: 4px 0 8px; font-size: calc(15px * var(--s)); overflow-x: auto; }
+.smp-card small { color: #475569; font-size: calc(13.5px * var(--s)); display: block; line-height: 1.4; }
+.subm-box {
+  background: #f0f9ff; border: 2.5px solid #0284c7; border-radius: 14px;
+  padding: 15px 17px; margin: 14px 0;
+}
+.subm-box h4 { margin: 0 0 8px; color: #0c4a6e; font-size: calc(17px * var(--s)); }
+.subm-kv { display: grid; gap: 6px; font-size: calc(15px * var(--s)); margin-bottom: 10px; }
+.subm-kv code { background: #fff; border: 1px solid #7dd3fc; padding: 2px 7px; border-radius: 6px; color: #0f172a; }
+.copy-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.cp-btn {
+  border: 1.5px solid #0284c7; background: #fff; color: #0369a1; font-family: inherit;
+  font-weight: 800; font-size: calc(14px * var(--s)); padding: 7px 12px; border-radius: 9px; cursor: pointer;
+}
+.cp-btn:hover { background: #e0f2fe; }
+.cp-btn.drive { background: #16a34a; color: #fff; border-color: #15803d; }
+.cp-btn.drive:hover { background: #15803d; }
+.chk-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 5px; font-size: calc(14.5px * var(--s)); }
+.chk-list label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+.chk-list input { width: 17px; height: 17px; margin-top: 2px; accent-color: #16a34a; }
+.rubric-box { background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px; padding: 12px 15px; margin-top: 10px; font-size: calc(14.5px * var(--s)); color: #78350f; }
+.rubric-box ul { margin: 5px 0 0; padding-left: 18px; line-height: 1.5; }
+
+.bottom-nav {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+/* ===== RESULT SCREEN ===== */
+.res-hero {
+  background: var(--card); color: var(--ink); border-radius: 24px; padding: 26px 28px;
+  border: 4px solid var(--gold); box-shadow: 0 24px 60px rgba(0,0,0,.48);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 22px; justify-content: space-between; margin-bottom: 20px;
+}
+.res-hero.pass { border-color: #22c55e; background: linear-gradient(135deg,#f0fdf4 0%,#fffdf7 70%); }
+.score-circle {
+  width: 142px; height: 142px; border-radius: 50%; flex-shrink: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 6px solid #0284c7; background: #f0f9ff;
+}
+.res-hero.pass .score-circle { border-color: #16a34a; background: #dcfce7; }
+.score-circle strong { font-size: 30px; line-height: 1.05; }
+.score-circle span { font-size: 14.5px; font-weight: 800; color: #475569; margin-top: 3px; }
+.res-badge { display: inline-block; padding: 5px 14px; border-radius: 999px; font-weight: 900; font-size: calc(14.5px * var(--s)); margin-bottom: 7px; }
+.res-badge.pass { background: #16a34a; color: #fff; }
+.res-badge.retry { background: #d97706; color: #fff; }
+.part-scores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+.ps-card { background: var(--card); color: var(--ink); border-radius: 16px; padding: 15px 16px; border: 2px solid #cbd5e1; border-top: 5px solid var(--pc); }
+.ps-card strong { display: block; font-size: calc(22px * var(--s)); color: #0f172a; margin: 4px 0; }
+.ps-card span { font-size: calc(14px * var(--s)); color: #475569; font-weight: 700; }
+.rev-item { border: 2px solid #cbd5e1; border-left-width: 7px; border-radius: 13px; padding: 13px 16px; margin-bottom: 11px; background: #fff; color: #0f172a; }
+.rev-item.ok { border-left-color: #16a34a; background: #f0fdf4; }
+.rev-item.bad { border-left-color: #dc2626; background: #fef2f2; }
+.rev-exp { margin-top: 7px; padding: 8px 12px; border-radius: 9px; background: rgba(15,23,42,.06); font-size: calc(14.5px * var(--s)); line-height: 1.45; }
+
+/* Modal */
+.modal-bg { position: fixed; inset: 0; z-index: 120; background: rgba(15,23,42,.75); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; padding: 16px; }
+.modal-bg.open { display: flex; }
+.modal { width: min(540px, 100%); background: #fffdf7; color: #0f172a; border-radius: 20px; padding: 24px 26px; border: 3px solid var(--gold); box-shadow: 0 26px 65px rgba(0,0,0,.55); }
+.modal h3 { margin: 0 0 10px; font-size: calc(21px * var(--s)); }
+.m-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 13px 0; }
+.m-box { background: #f1f5f9; padding: 10px 12px; border-radius: 10px; font-weight: 700; font-size: 14.5px; }
+.m-box.warn { background: #fef3c7; color: #92400e; border: 1.5px solid #f59e0b; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+
+@media (max-width: 960px) {
+  .part-overview, .part-tabs, .part-scores { grid-template-columns: repeat(2, 1fr); }
+  .mcq-opts { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .part-overview, .part-tabs, .part-scores, .m-grid { grid-template-columns: 1fr; }
+  .hero-card, .card { padding: 18px 15px; }
+  .tf-row td:last-child { width: auto; white-space: normal; }
+  .tf-btn { margin: 3px 3px 0 0; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="tb-left">
+    <a class="tbtn" href="../index.html#vol=VOL1">← Bản đồ Tập 1</a>
+    <span class="vol-badge">⚡ Test Giữa Tập 1 · CH01–CH04</span>
+  </div>
+  <div class="tb-right">
+    <div class="timer" id="timer-box" style="display:none" aria-live="polite">⏱ <span id="timer-txt">35:00</span></div>
+    <div class="fgrp" title="Tùy chỉnh cỡ chữ">
+      <button type="button" id="fd" onclick="setScale(-1)">A−</button>
+      <button type="button" id="fr" class="active" onclick="setScale(0)">A</button>
+      <button type="button" id="fu" onclick="setScale(1)">A+</button>
+    </div>
+    <button type="button" class="tbtn" onclick="toggleFs()" title="Toàn màn hình">⛶</button>
+    <button type="button" class="tbtn submit" id="tb-submit" style="display:none" onclick="openSubmitModal()">📤 Nộp bài</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ===== 1. START SCREEN ===== -->
+  <section class="screen active" id="scr-start">
+    <div class="hero-card">
+      <div class="trophy-ring" aria-hidden="true">🏆</div>
+      <div class="hero-kicker">Kiểm tra giữa Tập 1 (CH01–CH04) · Có tính giờ · 35 phút</div>
+      <h1>Bài test kiểm tra CH01–CH04 — Nền tảng Python</h1>
+      <p class="hero-sub">Tổng hợp 4 chương đầu: Biến &amp; Kiểu dữ liệu · Rẽ nhánh &amp; Logic · Vòng lặp · Hàm (def)</p>
+      <div class="ch-chips"><span class="ch-chip">CH01</span><span class="ch-chip">CH02</span><span class="ch-chip">CH03</span><span class="ch-chip">CH04</span></div>
+
+      <div class="part-overview">
+        <div class="po-box" style="--pc:#0284c7">
+          <strong>Phần I · Trắc nghiệm</strong>
+          <span class="pts">12 câu · 3,0 đ</span>
+          <span>Chọn 1 đáp án đúng (A–D) phủ đều CH01–CH04.</span>
+        </div>
+        <div class="po-box" style="--pc:#16a34a">
+          <strong>Phần II · Đúng / Sai</strong>
+          <span class="pts">4 câu (16 ý) · 2,0 đ</span>
+          <span>Đánh giá Đúng/Sai từng mệnh đề code Python.</span>
+        </div>
+        <div class="po-box" style="--pc:#d97706">
+          <strong>Phần III · Sắp xếp code</strong>
+          <span class="pts">4 bài · 2,0 đ</span>
+          <span>Sắp xếp lại các dòng code bị xáo trộn bằng nút ▲ / ▼.</span>
+        </div>
+        <div class="po-box" style="--pc:#9333ea">
+          <strong>Phần IV · Thực hành</strong>
+          <span class="pts">2 bài · 3,0 đ</span>
+          <span>Viết 2 chương trình Python chuẩn STDIO &amp; nộp Google Drive.</span>
+        </div>
+      </div>
+
+      <div class="best-banner" id="best-banner"></div>
+
+      <div class="rules-box">
+        <strong>Cấu trúc chấm điểm &amp; hướng dẫn:</strong>
+        <ul>
+          <li><strong>Phần I + II + III (7,0 điểm):</strong> Hệ thống tự động chấm ngay khi nộp bài và giải thích chi tiết từng câu/mệnh đề.</li>
+          <li><strong>Phần IV (3,0 điểm):</strong> Em viết code trong IDE Python cục bộ, tự kiểm tra biên theo ví dụ, sau đó tải 2 file <code>.py</code> lên Google Drive cá nhân để Thầy Giang chấm.</li>
+          <li>Đồng hồ <strong>35 phút</strong> bắt đầu chạy khi bấm <strong>Bắt đầu làm bài</strong> (vàng &lt; 5 phút, đỏ &lt; 1 phút, tự động nộp khi hết giờ).</li>
+          <li>Thành tích cao nhất chỉ lưu cục bộ trên trình duyệt (không thu thập dữ liệu cá nhân, không chạy mã không tin cậy trên web).</li>
+        </ul>
+      </div>
+
+      <div class="cta-row">
+        <button type="button" class="btn-start" onclick="startExam()">▶ Bắt đầu làm bài (35 phút)</button>
+        <a class="btn-ghost" href="../index.html#vol=VOL1">← Quay lại Bản đồ Tập 1</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2. ACTIVE EXAM ===== -->
+  <section class="screen" id="scr-exam">
+    <nav class="part-tabs" aria-label="4 phần bài kiểm tra">
+      <button type="button" class="ptab active" data-part="p1" onclick="showPart('p1')">
+        <strong>Phần I · Trắc nghiệm</strong>
+        <small id="pt-p1">0/12 câu · 3,0 đ</small>
+      </button>
+      <button type="button" class="ptab" data-part="p2" onclick="showPart('p2')">
+        <strong>Phần II · Đúng / Sai</strong>
+        <small id="pt-p2">0/16 ý · 2,0 đ</small>
+      </button>
+      <button type="button" class="ptab" data-part="p3" onclick="showPart('p3')">
+        <strong>Phần III · Sắp xếp code</strong>
+        <small id="pt-p3">0/4 bài đã chỉnh · 2,0 đ</small>
+      </button>
+      <button type="button" class="ptab" data-part="p4" onclick="showPart('p4')">
+        <strong>Phần IV · Thực hành</strong>
+        <small id="pt-p4">2 bài · 3,0 đ (Nộp Drive)</small>
+      </button>
+    </nav>
+
+    <div class="part-pane active" id="pane-p1">
+      <div class="sec-banner">
+        <div>
+          <h2>Phần I — Trắc nghiệm (12 câu · 3,0 điểm)</h2>
+          <p>Mỗi câu đúng được 0,25 điểm. Chọn 1 đáp án đúng nhất cho từng câu.</p>
+        </div>
+      </div>
+      <div id="mcq-list"></div>
+      <div class="bottom-nav">
+        <span></span>
+        <button type="button" class="btn-start" style="font-size:16.5px;padding:10px 24px" onclick="showPart('p2')">Sang Phần II: Đúng / Sai →</button>
+      </div>
+    </div>
+
+    <div class="part-pane" id="pane-p2">
+      <div class="sec-banner">
+        <div>
+          <h2>Phần II — Đúng / Sai (4 câu × 4 mệnh đề · 2,0 điểm)</h2>
+          <p>Mỗi ý trả lời đúng được 0,125 điểm. Đọc kỹ đoạn code trước khi chọn <strong>Đúng</strong> hoặc <strong>Sai</strong>.</p>
+        </div>
+      </div>
+      <div id="tf-list"></div>
+      <div class="bottom-nav">
+        <button type="button" class="btn-ghost" onclick="showPart('p1')">← Về Phần I</button>
+        <button type="button" class="btn-start" style="font-size:16.5px;padding:10px 24px" onclick="showPart('p3')">Sang Phần III: Sắp xếp code →</button>
+      </div>
+    </div>
+
+    <div class="part-pane" id="pane-p3">
+      <div class="sec-banner">
+        <div>
+          <h2>Phần III — Sắp xếp code Python (4 bài · 2,0 điểm)</h2>
+          <p>Mỗi bài xếp đúng hoàn toàn thứ tự các dòng code được 0,5 điểm. Dùng nút <strong>▲ / ▼</strong> để đổi vị trí.</p>
+        </div>
+      </div>
+      <div id="ord-list"></div>
+      <div class="bottom-nav">
+        <button type="button" class="btn-ghost" onclick="showPart('p2')">← Về Phần II</button>
+        <button type="button" class="btn-start" style="font-size:16.5px;padding:10px 24px" onclick="showPart('p4')">Sang Phần IV: Bài tập thực hành →</button>
+      </div>
+    </div>
+
+    <div class="part-pane" id="pane-p4">
+      <div class="sec-banner">
+        <div>
+          <h2>Phần IV — Bài tập thực hành lập trình Python (2 bài · 3,0 điểm)</h2>
+          <p>Mỗi bài 1,5 điểm (giáo viên chấm sau khi em tải file <code>.py</code> lên thư mục Google Drive cá nhân).</p>
+        </div>
+        <button type="button" class="cp-btn drive" onclick="window.DriveManager?.openModal()">☁️ Cài đặt link Google Drive</button>
+      </div>
+      <div class="gd-panel" data-gd-panel></div>
+      <div id="pr-list"></div>
+      <div class="bottom-nav">
+        <button type="button" class="btn-ghost" onclick="showPart('p3')">← Về Phần III</button>
+        <button type="button" class="tbtn submit" style="font-size:17px;padding:12px 26px" onclick="openSubmitModal()">📤 Nộp bài &amp; Xem điểm Phần I–III</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. RESULT SCREEN ===== -->
+  <section class="screen" id="scr-result">
+    <div class="res-hero" id="res-hero">
+      <div class="score-circle">
+        <strong id="res-auto">0.00/7</strong>
+        <span id="res-pct">0%</span>
+      </div>
+      <div style="flex:1;min-width:260px">
+        <span class="res-badge" id="res-badge"></span>
+        <h2 style="margin:0 0 6px;font-size:24px" id="res-title"></h2>
+        <div id="res-meta" style="color:#475569;font-size:15.5px;display:flex;flex-wrap:wrap;gap:14px"></div>
+        <p style="margin:8px 0 0;font-size:14.5px;color:#334155"><strong>Lưu ý:</strong> Phần IV (3,0 điểm thực hành) không tự chạy code trên trình duyệt — em hãy nộp 2 file <code>.py</code> lên Google Drive để Thầy Giang chấm bổ sung vào tổng điểm <strong>10,0</strong>.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;min-width:205px">
+        <button type="button" class="btn-start" style="font-size:16px;padding:10px 20px" onclick="startExam()">🔄 Làm lại bài test</button>
+        <a class="btn-ghost" style="justify-content:center;font-size:14.5px;padding:9px 16px" href="../index.html#vol=VOL1">← Bản đồ Tập 1</a>
+        <a class="btn-ghost" style="justify-content:center;font-size:14.5px;padding:9px 16px;background:#f1f5f9;border-color:#cbd5e1;color:#0f172a" href="../index.html">🏠 Trang chủ 3D</a>
+      </div>
+    </div>
+
+    <div class="part-scores" id="part-scores"></div>
+
+    <div class="card">
+      <h3 style="margin:0 0 12px;color:#0c4a6e;font-size:21px">📝 Chi tiết đáp án &amp; giải thích (Phần I, II, III)</h3>
+      <div id="rev-body"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 10px;color:#0c4a6e;font-size:21px">💻 Nhắc nộp Phần IV (2 bài thực hành · 3,0 điểm)</h3>
+      <div id="rev-pr"></div>
+    </div>
+  </section>
+</main>
+
+<!-- CONFIRM SUBMIT MODAL -->
+<div class="modal-bg" id="sub-modal" role="dialog" aria-modal="true" onclick="closeSubmitModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <h3>📤 Xác nhận nộp bài kiểm tra CH01–CH04</h3>
+    <p style="margin:0;color:#475569;font-size:15px">Kiểm tra tiến độ 4 phần trước khi kết thúc:</p>
+    <div class="m-grid" id="modal-stats"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost" style="padding:9px 16px;font-size:15px" onclick="closeSubmitModal()">← Tiếp tục làm</button>
+      <button type="button" class="tbtn submit" style="padding:10px 20px;font-size:15px" onclick="submitExam('manual')">✓ Xác nhận nộp bài</button>
+    </div>
+  </div>
+</div>
+
+<script src="../drive-config.js"></script>
+<script>
+const AUDIO_REFS = [];
+const BEST_KEY = "hsg9_vol_test_best_v1";
+const DATA = {"id": "VOL1_MID", "num": 1, "short_badge": "⚡ Test Giữa Tập 1 · CH01–CH04", "kicker": "Kiểm tra giữa Tập 1 (CH01–CH04) · Có tính giờ · 35 phút", "title": "Bài test kiểm tra CH01–CH04 — Nền tảng Python", "subtitle": "Tổng hợp 4 chương đầu: Biến & Kiểu dữ liệu · Rẽ nhánh & Logic · Vòng lặp · Hàm (def)", "modal_title": "📤 Xác nhận nộp bài kiểm tra CH01–CH04", "start_btn": "▶ Bắt đầu làm bài (35 phút)", "pass_title": "Xuất sắc! Em đã nắm vững kiến thức 4 chương đầu CH01–CH04!", "done_title": "Em đã hoàn thành bài test CH01–CH04!", "minutes": 35, "pass_pct": 80, "auto_max": 7.0, "practice_max": 3.0, "total_max": 10.0, "chapters": ["CH01", "CH02", "CH03", "CH04"], "mcq": [{"id": "MMCQ01", "ch": "CH01", "pts": 0.25, "q": "Trong Python, kiểu dữ liệu trả về của hàm <code>input()<\/code> luôn là?", "code": "", "opts": ["int", "float", "str", "bool"], "ans": 2, "exp": "Hàm input() luôn trả về chuỗi ký tự (str); muốn tính toán số học cần ép kiểu int() hoặc float()."}, {"id": "MMCQ02", "ch": "CH01", "pts": 0.25, "q": "Đồng hồ 24 giờ đang chỉ <code>23:50<\/code>. Công thức tính <strong>số giờ<\/strong> mới sau <code>K<\/code> phút là?", "code": "", "opts": ["((23 * 60 + 50 + K) % 1440) // 60", "(23 * 60 + 50 + K) // 60", "(23 + K // 60) % 24", "(23 + K) % 24"], "ans": 0, "exp": "Đổi về tổng số phút, cộng K, lấy dư 1440 (số phút 1 ngày) rồi chia nguyên 60 để ra giờ trong [0..23]."}, {"id": "MMCQ03", "ch": "CH01", "pts": 0.25, "q": "Kết quả của <code>print(17 // 5, 17 % 5, 2 ** 3)<\/code> là?", "code": "", "opts": ["3.4 2 6", "3 2 8", "3 2 6", "4 2 8"], "ans": 1, "exp": "17 // 5 = 3 (chia nguyên), 17 % 5 = 2 (chia dư), 2 ** 3 = 8 (lũy thừa)."}, {"id": "MMCQ04", "ch": "CH02", "pts": 0.25, "q": "Thứ tự ưu tiên từ cao xuống thấp của các toán tử logic là?", "code": "", "opts": ["or → and → not", "and → or → not", "not → and → or", "not → or → and"], "ans": 2, "exp": "Trong Python: phép so sánh trước, sau đó đến not, tiếp theo and, cuối cùng là or."}, {"id": "MMCQ05", "ch": "CH02", "pts": 0.25, "q": "Với 3 cạnh nguyên dương <code>a ≤ b ≤ c<\/code> tạo thành tam giác, điều kiện kiểm tra <strong>tam giác vuông<\/strong> an toàn nhất (không sai số float) là?", "code": "", "opts": ["a * a + b * b == c * c", "math.sqrt(a*a + b*b) == c", "a + b == c", "a / c + b / c == 1"], "ans": 0, "exp": "So sánh bình phương số nguyên tránh hoàn toàn sai số dấu phẩy động của hàm sqrt()."}, {"id": "MMCQ06", "ch": "CH02", "pts": 0.25, "q": "Khi xét <code>x = 85<\/code> với chuỗi <code>if x >= 80: ... elif x >= 50: ...<\/code>, nhánh nào được thực thi?", "code": "", "opts": ["Cả hai nhánh", "Chỉ nhánh đầu tiên (x >= 80)", "Chỉ nhánh thứ hai (x >= 50)", "Không nhánh nào"], "ans": 1, "exp": "Trong cấu trúc if/elif, Python dừng lại ngay ở nhánh đúng đầu tiên."}, {"id": "MMCQ07", "ch": "CH03", "pts": 0.25, "q": "<code>list(range(2, 10, 3))<\/code> tạo ra danh sách nào?", "code": "", "opts": ["[2, 5, 8]", "[2, 5, 8, 11]", "[2, 4, 6, 8]", "[3, 6, 9]"], "ans": 0, "exp": "Bắt đầu từ 2, mỗi bước cộng 3 và dừng trước khi >= 10 → [2, 5, 8]."}, {"id": "MMCQ08", "ch": "CH03", "pts": 0.25, "q": "Đếm số chữ số của số nguyên không âm <code>n<\/code>. Giá trị biên nào khiến vòng <code>while n &gt; 0<\/code> cho kết quả sai thành <code>0<\/code>?", "code": "", "opts": ["n = 1", "n = 0", "n = 9", "n = 100"], "ans": 1, "exp": "Khi n = 0, vòng while không chạy lần nào nên cần xử lý riêng if n == 0: print(1)."}, {"id": "MMCQ09", "ch": "CH03", "pts": 0.25, "q": "Câu lệnh <code>continue<\/code> bên trong vòng lặp <code>for<\/code> có tác dụng gì?", "code": "", "opts": ["Thoát hẳn khỏi vòng lặp", "Bỏ qua phần còn lại của lần lặp hiện tại và chuyển sang lần lặp kế tiếp", "Dừng toàn bộ chương trình", "Khởi động lại vòng lặp từ đầu"], "ans": 1, "exp": "break thoát hẳn vòng lặp, còn continue chỉ bỏ qua phần còn lại của vòng lặp hiện tại."}, {"id": "MMCQ10", "ch": "CH04", "pts": 0.25, "q": "Vì sao <code>def cong(a, b): print(a + b)<\/code> gây lỗi <code>TypeError<\/code> khi viết <code>kq = cong(2, 3) * 2<\/code>?", "code": "", "opts": ["Hàm không có tham số", "Hàm không có return nên trả về None", "Không được gọi hàm trong phép nhân", "Thiếu từ khóa global"], "ans": 1, "exp": "print() chỉ in ra màn hình; không có return nên hàm trả về None và None * 2 gây TypeError."}, {"id": "MMCQ11", "ch": "CH04", "pts": 0.25, "q": "Đoạn code sau in ra kết quả gì?", "code": "def f(a, b=3):\n    return a * b\nprint(f(4), f(4, 5))", "opts": ["12 12", "12 20", "7 9", "Lỗi thiếu tham số"], "ans": 1, "exp": "b=3 là tham số mặc định: f(4) dùng b=3 ra 12; f(4, 5) ghi đè b=5 ra 20."}, {"id": "MMCQ12", "ch": "CH04", "pts": 0.25, "q": "Nguyên tắc thiết kế tốt nhất khi dùng hàm trong bài thi HSG là?", "code": "", "opts": ["Gộp hết input() và print() vào trong hàm tính toán", "Tách hàm xử lý thuần túy nhận tham số và return kết quả", "Lưu mọi biến trung gian bằng global", "Chỉ dùng hàm khi code dài hơn 200 dòng"], "ans": 1, "exp": "Hàm thuần túy dễ kiểm thử bằng testcase biên và tái sử dụng làm oracle độc lập."}], "tf": [{"id": "MTF01", "ch": "CH01", "pts": 0.5, "title": "Biến, ép kiểu, phép chia & sai số float", "context": "Cho các biểu thức Python với biến <code>L = 10, d = 3<\/code>:", "code": "a = L // d\nb = L % d\nc = (L + d - 1) // d\nprint(a, b, c)", "items": [{"t": "Chương trình in ra <code>3 1 4<\/code>.", "ans": true, "exp": "10//3 = 3, 10%3 = 1, và công thức làm tròn lên (10+3-1)//3 = 12//3 = 4."}, {"t": "Công thức <code>(L + d - 1) // d<\/code> dùng để tính số viên gạch độ dài <code>d<\/code> cần lát kín đoạn dài <code>L<\/code> (<code>L, d &gt; 0<\/code>).", "ans": true, "exp": "Đây là công thức ceil(L/d) hoàn toàn bằng số nguyên, không bị sai số float."}, {"t": "Phép toán <code>-5 // 2<\/code> trong Python cho kết quả là <code>-2<\/code>.", "ans": false, "exp": "Trong Python // làm tròn xuống âm vô cùng nên -5 // 2 = -3."}, {"t": "Biểu thức <code>int(\"3.14\")<\/code> chạy bình thường và trả về <code>3<\/code>.", "ans": false, "exp": "int(\"3.14\") báo ValueError; phải viết int(float(\"3.14\"))."}]}, {"id": "MTF02", "ch": "CH02", "pts": 0.5, "title": "Rẽ nhánh, đoản mạch & tam giác", "context": "Cho đoạn chương trình kiểm tra chia hết an toàn:", "code": "a, b = map(int, input().split())\nif a != 0 and b % a == 0:\n    print('YES')\nelse:\n    print('NO')", "items": [{"t": "Với input <code>0 10<\/code>, chương trình báo lỗi <code>ZeroDivisionError<\/code>.", "ans": false, "exp": "Nhờ cơ chế đoản mạch của and, vế trái a != 0 sai nên Python bỏ qua b % a và in NO."}, {"t": "Nếu đổi chỗ thành <code>if b % a == 0 and a != 0:<\/code> thì input <code>0 10<\/code> sẽ gây lỗi chia cho 0.", "ans": true, "exp": "Python kiểm tra từ trái sang phải nên sẽ tính 10 % 0 trước và báo ZeroDivisionError."}, {"t": "Ba cạnh <code>(1, 2, 3)<\/code> tạo thành một tam giác thực sự (không suy biến).", "ans": false, "exp": "1 + 2 = 3 không lớn hơn 3 nên bị suy biến thành đoạn thẳng."}, {"t": "Biểu thức <code>not (x &gt; 5)<\/code> tương đương với <code>x &lt;= 5<\/code> (với <code>x<\/code> là số).", "ans": true, "exp": "Phủ định của dấu lớn chặt (>) là nhỏ hơn hoặc bằng (<=)."}]}, {"id": "MTF03", "ch": "CH03", "pts": 0.5, "title": "Vòng lặp for / while & bất biến", "context": "Xét đoạn vòng lặp tính tổng từ <code>1<\/code> đến <code>n<\/code>:", "code": "s = 0\nfor i in range(1, n + 1):\n    if i % 2 == 0:\n        s += i\nprint(s)", "items": [{"t": "Đoạn code trên tính tổng các số nguyên chẵn trong đoạn <code>[1, n]<\/code>.", "ans": true, "exp": "Chỉ các giá trị i thỏa mãn i % 2 == 0 mới được cộng vào s."}, {"t": "Với <code>n = 0<\/code>, vòng lặp <code>range(1, 1)<\/code> chạy đúng 1 lần.", "ans": false, "exp": "range(1, 1) là dãy rỗng nên vòng lặp chạy 0 lần và in ra 0."}, {"t": "Tổng các lần lặp của 2 vòng lặp lồng nhau <code>for i in range(n): for j in range(m):<\/code> là <code>n × m<\/code>.", "ans": true, "exp": "Với mỗi giá trị i (n lần), vòng j chạy m lần → tổng n × m lần."}, {"t": "<code>list(range(3, 0, -1))<\/code> trả về <code>[3, 2, 1, 0]<\/code>.", "ans": false, "exp": "Giá trị stop = 0 luôn bị loại trừ nên kết quả là [3, 2, 1]."}]}, {"id": "MTF04", "ch": "CH04", "pts": 0.5, "title": "Hàm (def), tham số & phạm vi biến", "context": "Xét đoạn code có định nghĩa hàm và biến cục bộ:", "code": "k = 10\ndef tang(k):\n    k += 5\n    return k\nres = tang(k)\nprint(k, res)", "items": [{"t": "Chương trình in ra <code>10 15<\/code>.", "ans": true, "exp": "k bên trong tang() là biến cục bộ nên biến k toàn cục vẫn là 10; hàm trả về 15."}, {"t": "Nếu xóa dòng <code>return k<\/code>, giá trị của <code>res<\/code> sẽ là <code>15<\/code>.", "ans": false, "exp": "Không có return thì hàm mặc định trả về None."}, {"t": "Một hàm trong Python có thể trả về nhiều giá trị cùng lúc dạng tuple (vd <code>return a, b<\/code>).", "ans": true, "exp": "Python tự đóng gói thành tuple (a, b) và có thể giải nén x, y = ham(...)."}, {"t": "Biến tạo ra bên trong hàm mặc định dùng được trực tiếp ở bên ngoài hàm.", "ans": false, "exp": "Biến cục bộ chỉ tồn tại trong phạm vi của hàm đó; gọi bên ngoài gây NameError."}]}], "order": [{"id": "MORD01", "ch": "CH01", "pts": 0.5, "title": "Tính tổng 3 chữ số của số nguyên n (100 ≤ n ≤ 999)", "desc": "Sắp xếp 5 dòng code để tách hàng trăm, hàng chục, hàng đơn vị của <code>n<\/code> bằng <code>//<\/code> và <code>%<\/code> rồi in tổng.", "lines": ["n = int(input())", "tram = n // 100", "chuc = (n // 10) % 10", "donvi = n % 10", "print(tram + chuc + donvi)"], "initial": [3, 0, 4, 1, 2], "valid_orders": [[0, 1, 2, 3, 4], [0, 1, 3, 2, 4], [0, 2, 1, 3, 4], [0, 2, 3, 1, 4], [0, 3, 1, 2, 4], [0, 3, 2, 1, 4]], "exp": "Phải nhập n trước, sau đó tách 3 chữ số tram / chuc / donvi (có thể tính theo thứ tự bất kỳ), cuối cùng in tổng."}, {"id": "MORD02", "ch": "CH02", "pts": 0.5, "title": "Xếp loại điểm số hợp lệ (0..10)", "desc": "Sắp xếp 6 dòng code nhập số thực <code>d<\/code> và in xếp loại (<code>INVALID<\/code> nếu ngoài [0..10], <code>GIOI<\/code> nếu ≥ 8, <code>KHA<\/code> nếu ≥ 6.5, còn lại <code>DAT<\/code>).", "lines": ["d = float(input())", "if d < 0 or d > 10:", "    print('INVALID')", "elif d >= 8:", "    print('GIOI')", "else:\n    print('KHA' if d >= 6.5 else 'DAT')"], "initial": [4, 1, 5, 0, 3, 2], "valid_orders": [[0, 1, 2, 3, 4, 5]], "exp": "Nhập d → chặn miền ngoài [0..10] trước → kiểm tra nhánh >= 8 → còn lại phân nhánh KHA / DAT."}, {"id": "MORD03", "ch": "CH03", "pts": 0.5, "title": "Tính tổng các số lẻ từ 1 đến n", "desc": "Sắp xếp 5 dòng code dùng <code>range(1, n + 1, 2)<\/code> để tính tổng các số nguyên lẻ không vượt quá <code>n<\/code>.", "lines": ["n = int(input())", "tong = 0", "for x in range(1, n + 1, 2):", "    tong += x", "print(tong)"], "initial": [4, 2, 0, 3, 1], "valid_orders": [[0, 1, 2, 3, 4], [1, 0, 2, 3, 4]], "exp": "Nhập n và khởi tạo tong = 0 (có thể đảo nhau) → vòng for step=2 cộng dồn → in tong."}, {"id": "MORD04", "ch": "CH04", "pts": 0.5, "title": "Viết hàm kiểm tra số nguyên tố & gọi hàm", "desc": "Sắp xếp 6 dòng code định nghĩa hàm <code>is_prime(n)<\/code> và đọc <code>n<\/code> để in <code>YES<\/code> / <code>NO<\/code>.", "lines": ["def is_prime(n):", "    if n < 2: return False", "    d = 2\n    while d * d <= n:\n        if n % d == 0: return False\n        d += 1", "    return True", "n = int(input())", "print('YES' if is_prime(n) else 'NO')"], "initial": [5, 2, 0, 4, 1, 3], "valid_orders": [[0, 1, 2, 3, 4, 5], [4, 0, 1, 2, 3, 5]], "exp": "Định nghĩa đầy đủ hàm is_prime trước khi gọi print(...); dòng nhập n có thể đặt trước def hoặc sau return True."}], "practice": [{"id": "VOL1_MID_B01", "code": "VOL1_MID_B01_DEM_NAM_NHUAN", "folder": "VOL1_MID_CH01_CH04/VOL1_MID_B01_DEM_NAM_NHUAN", "py": "VOL1_MID_B01_DEM_NAM_NHUAN.py", "ch": "CH01–CH02", "pts": 1.5, "title": "Bài 1: Đếm số năm nhuận trong đoạn [A, B]", "statement": "Một năm dương lịch <code>y<\/code> là <strong>năm nhuận<\/strong> nếu <code>y<\/code> chia hết cho <code>400<\/code>, <strong>hoặc<\/strong> <code>y<\/code> chia hết cho <code>4<\/code> nhưng không chia hết cho <code>100<\/code>.<br>Cho hai năm nguyên dương <code>A<\/code> và <code>B<\/code>. Hãy đếm có bao nhiêu năm nhuận trong đoạn <code>[A, B]<\/code> (tính cả <code>A<\/code> và <code>B<\/code>).", "inp": "Một dòng chứa hai số nguyên dương <code>A B<\/code> (<code>1 ≤ A ≤ B ≤ 10⁹<\/code>).", "out": "Một số nguyên duy nhất là số năm nhuận trong đoạn <code>[A, B]<\/code>.", "samples": [{"in": "1999 2004", "out": "2", "note": "Hai năm nhuận là 2000 (chia hết 400) và 2004."}, {"in": "1900 1900", "out": "0", "note": "1900 chia hết 100 nhưng không chia hết 400 nên không nhuận."}, {"in": "1 2000", "out": "485", "note": "Gợi ý O(1): đếm đến B trừ đếm đến A-1 bằng công thức x//4 - x//100 + x//400."}], "rubric": ["Đọc đúng 2 số nguyên A, B chuẩn STDIO và đặt đúng tên file .py (0,25 đ)", "Áp dụng đúng quy tắc năm nhuận (kể cả thế kỷ 1900, 2000) (0,5 đ)", "Cài đặt công thức O(1) prefix count chạy tức thời với B = 10⁹ (0,5 đ)", "Chạy đúng biên A = B và in đúng định dạng (0,25 đ)"], "checklist": ["Đã đặt đúng tên thư mục & tên file Python không dấu.", "Đã tự kiểm tra biên 1900 → 0, 2000 → 1, [1, 2000] → 485.", "Đã dùng công thức O(1) thay vì vòng lặp for tới 10⁹.", "Không in thêm chữ dẫn thừa trong output.", "Đã tải file .py lên đúng thư mục Google Drive cá nhân."]}, {"id": "VOL1_MID_B02", "code": "VOL1_MID_B02_CHAN_VA_DOI_XUNG", "folder": "VOL1_MID_CH01_CH04/VOL1_MID_B02_CHAN_VA_DOI_XUNG", "py": "VOL1_MID_B02_CHAN_VA_DOI_XUNG.py", "ch": "CH03–CH04", "pts": 1.5, "title": "Bài 2: Đếm chữ số chẵn & Kiểm tra số đối xứng", "statement": "Cho số nguyên không âm <code>n<\/code>. Hãy viết ít nhất <strong>2 hàm riêng biệt<\/strong>:<br>• <code>dem_chu_so_chan(n)<\/code>: trả về số lượng chữ số chẵn (<code>0, 2, 4, 6, 8<\/code>) của <code>n<\/code> (lưu ý biên <code>n = 0<\/code> có <strong>1<\/strong> chữ số chẵn).<br>• <code>la_doi_xung(n)<\/code>: trả về <code>True<\/code> nếu đọc <code>n<\/code> từ trái sang phải giống hệt đọc từ phải sang trái.", "inp": "Một dòng chứa số nguyên không âm <code>n<\/code> (<code>0 ≤ n ≤ 10¹⁸<\/code>).", "out": "Dòng 1: Số lượng chữ số chẵn của <code>n<\/code>.<br>Dòng 2: In <code>YES<\/code> nếu <code>n<\/code> là số đối xứng, ngược lại in <code>NO<\/code>.", "samples": [{"in": "12321", "out": "2\nYES", "note": "Chữ số chẵn gồm hai số 2. Đảo ngược của 12321 vẫn là 12321 → YES."}, {"in": "0", "out": "1\nYES", "note": "Biên quan trọng: 0 có đúng 1 chữ số chẵn (là số 0) và đối xứng → YES."}, {"in": "1200", "out": "3\nNO", "note": "Chữ số chẵn: 2, 0, 0 (3 chữ số). Đảo ngược bằng số nguyên là 21 ≠ 1200 → NO."}], "rubric": ["Tách đúng 2 hàm thuần túy return giá trị (không in trong hàm) (0,25 đ)", "Xử lý đúng biên n = 0 (trả về 1 chữ số chẵn và YES) (0,5 đ)", "Đếm đúng chữ số chẵn và đảo số chính xác với n ≤ 10¹⁸ (0,5 đ)", "Định dạng output đúng 2 dòng (số nguyên / YES hoặc NO) (0,25 đ)"], "checklist": ["Đã đặt đúng tên thư mục & tên file Python không dấu.", "Đã tách 2 hàm dem_chu_so_chan(n) và la_doi_xung(n).", "Đã test đúng với n = 0, n = 1200, n = 12321 và n = 10¹⁸.", "Không dùng float để chia tách chữ số.", "Đã tải file .py lên đúng thư mục Google Drive cá nhân."]}]};
+const LETTERS = ["A", "B", "C", "D"];
+const TF_KEYS = ["a", "b", "c", "d"];
+const SCALES = [0.88, 1.0, 1.14, 1.28];
+let sIdx = 1;
+
+let state = "start";
+let startMs = 0, endMs = 0, timerId = null;
+let mcqAns = [];
+let tfAns = [];
+let ordState = [];
+let ordTouched = [];
+let prChecks = [];
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function setScale(d) {
+  sIdx = d === 0 ? 1 : Math.max(0, Math.min(SCALES.length - 1, sIdx + d));
+  document.documentElement.style.setProperty("--s", SCALES[sIdx]);
+  document.getElementById("fd").classList.toggle("active", sIdx === 0);
+  document.getElementById("fr").classList.toggle("active", sIdx === 1);
+  document.getElementById("fu").classList.toggle("active", sIdx >= 2);
+}
+function toggleFs() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+}
+function fmtTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+}
+function fmtPts(x) {
+  return Number(x).toFixed(2).replace(/\.00$/, "").replace(".", ",");
+}
+
+function readBest() {
+  try { return JSON.parse(localStorage.getItem(BEST_KEY) || "{}"); } catch (e) { return {}; }
+}
+function showBestBanner() {
+  const b = readBest()[DATA.id];
+  const el = document.getElementById("best-banner");
+  if (b) {
+    const txt = b.autoMax
+      ? `🏆 Kỷ lục Phần I–III: ${fmtPts(b.score)}/${b.autoMax} đ (${b.pct}%) · ${fmtTime(b.timeSec)} · ${b.attempts} lần làm`
+      : `🏆 Kỷ lục cũ: ${b.score}/${b.total} (${b.pct}%) · ${b.attempts} lần làm`;
+    el.textContent = txt;
+    el.classList.add("show");
+  } else {
+    el.classList.remove("show");
+  }
+}
+function saveBest(autoScore, pct, usedSec) {
+  const m = readBest();
+  const prev = m[DATA.id];
+  const attempts = (prev && prev.attempts ? prev.attempts : 0) + 1;
+  const prevPct = prev ? (prev.pct || 0) : -1;
+  const isNew = !prev || pct > prevPct || (pct === prevPct && usedSec < (prev.timeSec || 999999));
+  if (isNew) {
+    m[DATA.id] = { score: Number(autoScore.toFixed(2)), total: 7, autoMax: 7, pct, timeSec: usedSec, date: new Date().toLocaleDateString("vi-VN"), attempts };
+  } else {
+    m[DATA.id].attempts = attempts;
+  }
+  try { localStorage.setItem(BEST_KEY, JSON.stringify(m)); } catch (e) {}
+  return { best: m[DATA.id], isNew };
+}
+
+function showScreen(name) {
+  state = name;
+  document.getElementById("scr-start").classList.toggle("active", name === "start");
+  document.getElementById("scr-exam").classList.toggle("active", name === "exam");
+  document.getElementById("scr-result").classList.toggle("active", name === "result");
+  document.getElementById("timer-box").style.display = name === "exam" ? "inline-flex" : "none";
+  document.getElementById("tb-submit").style.display = name === "exam" ? "inline-flex" : "none";
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+function showPart(id) {
+  document.querySelectorAll(".ptab").forEach(b => b.classList.toggle("active", b.dataset.part === id));
+  document.querySelectorAll(".part-pane").forEach(p => p.classList.toggle("active", p.id === "pane-" + id));
+  window.scrollTo({ top: 0, behavior: "instant" });
+  if (id === "p4") window.DriveManager?.refresh?.();
+}
+
+function startExam() {
+  if (timerId) clearInterval(timerId);
+  mcqAns = new Array(DATA.mcq.length).fill(null);
+  tfAns = DATA.tf.map(t => new Array(t.items.length).fill(null));
+  ordState = DATA.order.map(o => o.initial.slice());
+  ordTouched = new Array(DATA.order.length).fill(false);
+  prChecks = DATA.practice.map(p => new Array(p.checklist.length).fill(false));
+  startMs = Date.now();
+  endMs = startMs + DATA.minutes * 60 * 1000;
+  renderMcq();
+  renderTf();
+  renderOrd();
+  renderPr();
+  updateTabCounts();
+  showPart("p1");
+  showScreen("exam");
+  tickTimer();
+  timerId = setInterval(tickTimer, 250);
+  window.DriveManager?.refresh?.();
+}
+
+function tickTimer() {
+  const rem = Math.ceil((endMs - Date.now()) / 1000);
+  const box = document.getElementById("timer-box");
+  document.getElementById("timer-txt").textContent = fmtTime(rem);
+  box.classList.toggle("warn", rem <= 300 && rem > 60);
+  box.classList.toggle("danger", rem <= 60);
+  if (rem <= 0) {
+    clearInterval(timerId); timerId = null;
+    closeSubmitModal();
+    submitExam("timeout");
+  }
+}
+
+function updateTabCounts() {
+  const mDone = mcqAns.filter(x => x !== null).length;
+  document.getElementById("pt-p1").textContent = `${mDone}/${DATA.mcq.length} câu · 3,0 đ`;
+  const tDone = tfAns.reduce((s, arr) => s + arr.filter(x => x !== null).length, 0);
+  const tTot = tfAns.reduce((s, arr) => s + arr.length, 0);
+  document.getElementById("pt-p2").textContent = `${tDone}/${tTot} ý · 2,0 đ`;
+  const oDone = ordTouched.filter(Boolean).length;
+  document.getElementById("pt-p3").textContent = `${oDone}/${DATA.order.length} bài đã xếp · 2,0 đ`;
+}
+
+function renderMcq() {
+  document.getElementById("mcq-list").innerHTML = DATA.mcq.map((q, qi) => `
+    <div class="card">
+      <div class="q-head">
+        <span class="badge-num">Câu ${qi + 1}</span>
+        <span class="badge-ch">${q.ch}</span>
+        <span class="badge-pts">${fmtPts(q.pts)} đ</span>
+      </div>
+      <p class="q-text">${q.q}</p>
+      ${q.code ? `<pre class="code-blk">${esc(q.code)}</pre>` : ""}
+      <div class="mcq-opts">
+        ${q.opts.map((o, oi) => `
+          <button type="button" class="opt ${mcqAns[qi] === oi ? 'sel' : ''}" onclick="pickMcq(${qi}, ${oi})">
+            <span class="opt-key">${LETTERS[oi]}</span>
+            <span>${esc(o)}</span>
+          </button>
+        `).join("")}
+      </div>
+    </div>
+  `).join("");
+}
+function pickMcq(qi, oi) {
+  mcqAns[qi] = oi;
+  renderMcq();
+  updateTabCounts();
+}
+
+function renderTf() {
+  document.getElementById("tf-list").innerHTML = DATA.tf.map((t, ti) => `
+    <div class="card">
+      <div class="q-head">
+        <span class="badge-num">Câu ${ti + 1} Đ/S</span>
+        <span class="badge-ch">${t.ch}</span>
+        <span class="badge-pts">${fmtPts(t.pts)} đ</span>
+      </div>
+      <p class="q-text"><strong>${esc(t.title)}</strong> — ${t.context}</p>
+      <pre class="code-blk">${esc(t.code)}</pre>
+      <table class="tf-table">
+        ${t.items.map((it, ii) => `
+          <tr class="tf-row">
+            <td>${TF_KEYS[ii]})</td>
+            <td>${it.t}</td>
+            <td>
+              <button type="button" class="tf-btn t ${tfAns[ti][ii] === true ? 'on' : ''}" onclick="pickTf(${ti}, ${ii}, true)">Đúng</button>
+              <button type="button" class="tf-btn f ${tfAns[ti][ii] === false ? 'on' : ''}" onclick="pickTf(${ti}, ${ii}, false)">Sai</button>
+            </td>
+          </tr>
+        `).join("")}
+      </table>
+    </div>
+  `).join("");
+}
+function pickTf(ti, ii, val) {
+  tfAns[ti][ii] = val;
+  renderTf();
+  updateTabCounts();
+}
+
+function renderOrd() {
+  document.getElementById("ord-list").innerHTML = DATA.order.map((o, oi) => `
+    <div class="card">
+      <div class="q-head">
+        <span class="badge-num">Bài xếp ${oi + 1}</span>
+        <span class="badge-ch">${o.ch}</span>
+        <span class="badge-pts">${fmtPts(o.pts)} đ</span>
+      </div>
+      <p class="q-text"><strong>${esc(o.title)}</strong></p>
+      <p style="margin:0 0 8px;color:#475569;font-size:15.5px">${o.desc}</p>
+      <div class="ord-list">
+        ${ordState[oi].map((lineIdx, pos) => `
+          <div class="ord-item">
+            <span class="ord-pos">${pos + 1}</span>
+            <pre class="ord-code">${esc(o.lines[lineIdx])}</pre>
+            <div class="ord-ctrls">
+              <button type="button" class="mv-btn" title="Đưa lên trên" ${pos === 0 ? "disabled" : ""} onclick="moveOrd(${oi}, ${pos}, -1)">▲</button>
+              <button type="button" class="mv-btn" title="Đưa xuống dưới" ${pos === ordState[oi].length - 1 ? "disabled" : ""} onclick="moveOrd(${oi}, ${pos}, 1)">▼</button>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+      <div class="ord-tools">
+        <button type="button" class="mini-btn" onclick="resetOrd(${oi})">⇄ Đưa về thứ tự xáo trộn ban đầu</button>
+        <span style="font-size:14px;color:${ordTouched[oi] ? '#15803d' : '#64748b'};font-weight:700">${ordTouched[oi] ? '✓ Em đã thao tác sắp xếp bài này' : 'Chưa thay đổi thứ tự'}</span>
+      </div>
+    </div>
+  `).join("");
+}
+function moveOrd(oi, pos, delta) {
+  const arr = ordState[oi];
+  const np = pos + delta;
+  if (np < 0 || np >= arr.length) return;
+  const tmp = arr[pos]; arr[pos] = arr[np]; arr[np] = tmp;
+  ordTouched[oi] = true;
+  renderOrd();
+  updateTabCounts();
+}
+function resetOrd(oi) {
+  ordState[oi] = DATA.order[oi].initial.slice();
+  ordTouched[oi] = false;
+  renderOrd();
+  updateTabCounts();
+}
+
+function copyText(txt, btn) {
+  navigator.clipboard?.writeText(txt).then(() => {
+    const old = btn.textContent;
+    btn.textContent = "✓ Đã chép!";
+    setTimeout(() => btn.textContent = old, 1400);
+  }).catch(() => alert("Đã sẵn sàng copy: " + txt));
+}
+function togglePrCheck(pi, ci, val) {
+  prChecks[pi][ci] = val;
+}
+
+function renderPr() {
+  document.getElementById("pr-list").innerHTML = DATA.practice.map((p, pi) => `
+    <div class="card">
+      <div class="q-head">
+        <span class="badge-num">${p.id}</span>
+        <span class="badge-ch">${p.ch}</span>
+        <span class="badge-pts">${fmtPts(p.pts)} đ (Giáo viên chấm)</span>
+      </div>
+      <h3 style="margin:0 0 10px;color:#0c4a6e;font-size:21px">${esc(p.title)}</h3>
+      <div class="io-box">
+        <div>${p.statement}</div>
+        <div style="margin-top:8px"><strong>Input:</strong> ${p.inp}</div>
+        <div style="margin-top:4px"><strong>Output:</strong> ${p.out}</div>
+      </div>
+      <div class="sample-grid">
+        ${p.samples.map((s, si) => `
+          <div class="smp-card">
+            <strong>Ví dụ ${si + 1} — Input</strong>
+            <pre>${esc(s.in)}</pre>
+            <strong>Output</strong>
+            <pre>${esc(s.out)}</pre>
+            <small>${esc(s.note)}</small>
+          </div>
+        `).join("")}
+      </div>
+      <div class="subm-box">
+        <h4>📂 THÔNG TIN NỘP BÀI (Chuẩn Python Teaching OS)</h4>
+        <div class="subm-kv">
+          <div>Mã bài: <code>${p.code}</code></div>
+          <div>Thư mục nộp bài: <code>${p.folder}</code></div>
+          <div>Tên file Python: <code>${p.py}</code></div>
+        </div>
+        <div class="copy-row">
+          <button type="button" class="cp-btn" onclick="copyText('${p.folder}', this)">📋 Chép đường dẫn thư mục</button>
+          <button type="button" class="cp-btn" onclick="copyText('${p.py}', this)">📋 Chép tên file .py</button>
+          <button type="button" class="cp-btn drive" data-drive-btn onclick="handleDriveOpen()">☁️ Nộp bài Google Drive</button>
+        </div>
+        <ul class="chk-list">
+          ${p.checklist.map((c, ci) => `
+            <li><label><input type="checkbox" onchange="togglePrCheck(${pi}, ${ci}, this.checked)"><span>${esc(c)}</span></label></li>
+          `).join("")}
+        </ul>
+      </div>
+      <div class="rubric-box">
+        <strong>Tiêu chí chấm điểm (Rubric tham khảo — ${fmtPts(p.pts)} đ):</strong>
+        <ul>${p.rubric.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
+      </div>
+    </div>
+  `).join("");
+  window.DriveManager?.refresh?.();
+}
+
+function handleDriveOpen() {
+  const url = window.DriveManager?.getEffectiveUrl?.()?.url || "";
+  if (url) window.open(url, "_blank", "noopener,noreferrer");
+  else window.DriveManager?.openModal?.();
+}
+
+function openSubmitModal() {
+  const mDone = mcqAns.filter(x => x !== null).length;
+  const tDone = tfAns.reduce((s, a) => s + a.filter(x => x !== null).length, 0);
+  const tTot = tfAns.reduce((s, a) => s + a.length, 0);
+  const oDone = ordTouched.filter(Boolean).length;
+  const rem = Math.max(0, Math.ceil((endMs - Date.now()) / 1000));
+  document.getElementById("modal-stats").innerHTML = `
+    <div class="m-box ${mDone < DATA.mcq.length ? 'warn' : ''}">Phần I (Trắc nghiệm): <strong>${mDone}/${DATA.mcq.length}</strong></div>
+    <div class="m-box ${tDone < tTot ? 'warn' : ''}">Phần II (Đúng/Sai): <strong>${tDone}/${tTot} ý</strong></div>
+    <div class="m-box ${oDone < DATA.order.length ? 'warn' : ''}">Phần III (Xếp code): <strong>${oDone}/${DATA.order.length} bài</strong></div>
+    <div class="m-box">⏱ Thời gian còn lại: <strong>${fmtTime(rem)}</strong></div>
+  `;
+  document.getElementById("sub-modal").classList.add("open");
+}
+function closeSubmitModal() {
+  document.getElementById("sub-modal").classList.remove("open");
+}
+
+function submitExam(reason) {
+  if (timerId) { clearInterval(timerId); timerId = null; }
+  closeSubmitModal();
+  const usedSec = Math.min(DATA.minutes * 60, Math.max(1, Math.round((Date.now() - startMs) / 1000)));
+
+  // Score Part I
+  let s1 = 0, c1 = 0;
+  DATA.mcq.forEach((q, i) => { if (mcqAns[i] === q.ans) { s1 += q.pts; c1++; } });
+
+  // Score Part II (0.125 per statement)
+  let s2 = 0, c2 = 0, tTot = 0;
+  DATA.tf.forEach((t, ti) => {
+    t.items.forEach((it, ii) => {
+      tTot++;
+      if (tfAns[ti][ii] === it.ans) { s2 += 0.125; c2++; }
+    });
+  });
+
+  // Score Part III (0.5 per exact match with any valid order)
+  let s3 = 0, c3 = 0;
+  const ordOk = DATA.order.map((o, oi) => {
+    const key = ordState[oi].join(",");
+    const ok = o.valid_orders.some(vo => vo.join(",") === key);
+    if (ok) { s3 += o.pts; c3++; }
+    return ok;
+  });
+
+  const autoScore = s1 + s2 + s3;
+  const pct = Math.round((autoScore / DATA.auto_max) * 100);
+  const passed = pct >= DATA.pass_pct;
+  const { best, isNew } = saveBest(autoScore, pct, usedSec);
+
+  document.getElementById("res-hero").classList.toggle("pass", passed);
+  document.getElementById("res-auto").textContent = `${fmtPts(autoScore)}/7`;
+  document.getElementById("res-pct").textContent = `${pct}% tự động`;
+  const badge = document.getElementById("res-badge");
+  badge.className = "res-badge " + (passed ? "pass" : "retry");
+  badge.textContent = passed ? "🏆 ĐẠT HUY HIỆU VÀNG PHẦN TỰ ĐỘNG (≥ 80%)" : "💪 HÃY ÔN LẠI & THỬ LẠI ĐỂ ĐẠT ≥ 80%";
+  document.getElementById("res-title").textContent = passed
+    ? "Xuất sắc! Em đã nắm vững kiến thức 4 chương đầu CH01–CH04!"
+    : "Em đã hoàn thành bài test CH01–CH04!";
+  document.getElementById("res-meta").innerHTML = `
+    <span>${reason === "timeout" ? "⏰ Hết giờ — Tự động nộp" : "📤 Nộp bài chủ động"}</span>
+    <span>⏱ Thời gian: <strong>${fmtTime(usedSec)}</strong></span>
+    <span>${isNew ? "🌟 Kỷ lục mới:" : "🏅 Kỷ lục:"} <strong>${fmtPts(best.score)}/7 đ (${best.pct}%)</strong></span>
+  `;
+
+  document.getElementById("part-scores").innerHTML = `
+    <div class="ps-card" style="--pc:#0284c7"><span>Phần I · Trắc nghiệm</span><strong>${fmtPts(s1)} / 3 đ</strong><span>Đúng ${c1}/${DATA.mcq.length} câu</span></div>
+    <div class="ps-card" style="--pc:#16a34a"><span>Phần II · Đúng / Sai</span><strong>${fmtPts(s2)} / 2 đ</strong><span>Đúng ${c2}/${tTot} ý</span></div>
+    <div class="ps-card" style="--pc:#d97706"><span>Phần III · Sắp xếp code</span><strong>${fmtPts(s3)} / 2 đ</strong><span>Đúng ${c3}/${DATA.order.length} bài</span></div>
+    <div class="ps-card" style="--pc:#9333ea"><span>Phần IV · Thực hành</span><strong>Chờ GV chấm</strong><span>Tối đa 3,0 đ (Nộp Drive)</span></div>
+  `;
+
+  // Detailed review
+  let rev = `<h4 style="color:#0284c7;margin:6px 0 10px">Phần I — Trắc nghiệm (${c1}/${DATA.mcq.length})</h4>`;
+  rev += DATA.mcq.map((q, i) => {
+    const ok = mcqAns[i] === q.ans;
+    const uTxt = mcqAns[i] === null ? "<em>Chưa trả lời</em>" : `<strong>${LETTERS[mcqAns[i]]}.</strong> ${esc(q.opts[mcqAns[i]])}`;
+    return `<div class="rev-item ${ok ? 'ok' : 'bad'}">
+      <div><strong>Câu ${i + 1}</strong> (${q.ch}) — ${ok ? '✅ Đúng (+0,25 đ)' : '❌ Sai'}</div>
+      <div style="margin:5px 0">${q.q}</div>
+      <div>Bạn chọn: ${uTxt} ${ok ? '' : `| Đáp án đúng: <strong>${LETTERS[q.ans]}.</strong> ${esc(q.opts[q.ans])}`}</div>
+      <div class="rev-exp"><strong>Giải thích:</strong> ${esc(q.exp)}</div>
+    </div>`;
+  }).join("");
+
+  rev += `<h4 style="color:#16a34a;margin:18px 0 10px">Phần II — Đúng / Sai (${c2}/${tTot} ý)</h4>`;
+  rev += DATA.tf.map((t, ti) => {
+    const rows = t.items.map((it, ii) => {
+      const ok = tfAns[ti][ii] === it.ans;
+      const u = tfAns[ti][ii] === null ? "Chưa chọn" : (tfAns[ti][ii] ? "Đúng" : "Sai");
+      const cor = it.ans ? "Đúng" : "Sai";
+      return `<div class="rev-item ${ok ? 'ok' : 'bad'}" style="margin:7px 0;padding:10px 13px">
+        <div><strong>${TF_KEYS[ii]})</strong> ${it.t}</div>
+        <div style="margin-top:4px;font-size:14.5px">${ok ? '✅ Đúng (+0,125 đ)' : '❌ Sai'} · Bạn chọn: <strong>${u}</strong> · Đáp án: <strong>${cor}</strong></div>
+        <div class="rev-exp">${esc(it.exp)}</div>
+      </div>`;
+    }).join("");
+    return `<div style="margin-bottom:14px"><strong>Câu ${ti + 1} Đ/S (${t.ch}): ${esc(t.title)}</strong>${rows}</div>`;
+  }).join("");
+
+  rev += `<h4 style="color:#d97706;margin:18px 0 10px">Phần III — Sắp xếp code (${c3}/${DATA.order.length} bài)</h4>`;
+  rev += DATA.order.map((o, oi) => {
+    const ok = ordOk[oi];
+    const corCode = o.valid_orders[0].map(idx => o.lines[idx]).join("\n");
+    return `<div class="rev-item ${ok ? 'ok' : 'bad'}">
+      <div><strong>Bài xếp ${oi + 1} (${o.ch}): ${esc(o.title)}</strong> — ${ok ? '✅ Đúng (+0,5 đ)' : '❌ Chưa đúng thứ tự'}</div>
+      <pre class="code-blk" style="font-size:14.5px;margin:8px 0">${esc(corCode)}</pre>
+      <div class="rev-exp"><strong>Giải thích:</strong> ${esc(o.exp)}</div>
+    </div>`;
+  }).join("");
+  document.getElementById("rev-body").innerHTML = rev;
+
+  document.getElementById("rev-pr").innerHTML = DATA.practice.map(p => `
+    <div style="padding:10px 13px;border:1.5px solid #cbd5e1;border-radius:11px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div><strong>${esc(p.title)}</strong> · File: <code>${p.py}</code> · Thư mục: <code>${p.folder}</code></div>
+      <button type="button" class="cp-btn drive" onclick="handleDriveOpen()">☁️ Mở Google Drive</button>
+    </div>
+  `).join("");
+
+  showScreen("result");
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeSubmitModal();
+});
+window.addEventListener("beforeunload", e => {
+  if (state === "exam") { e.preventDefault(); e.returnValue = ""; }
+});
+
+showBestBanner();
+</script>
+</body>
+</html>

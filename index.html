@@ -214,6 +214,9 @@ body.lite .firefly { display: none !important; }
   display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px;
   position: relative; z-index: 2;
 }
+@media (min-width: 1120px) {
+  .station-grid.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+}
 .station {
   position: relative; text-align: left; font-family: inherit;
   background: rgba(255,253,247,.96); color: #0f172a;
@@ -279,6 +282,26 @@ body.lite .firefly { display: none !important; }
   font-size: calc(14px * var(--s)); font-weight: 800; color: #166534;
   background: rgba(255,255,255,.82); padding: 3px 10px; border-radius: 999px;
 }
+
+/* Mid-Volume Checkpoint Card (after CH04 in VOL1) */
+.mid-card {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  text-decoration: none; color: #082f49;
+  background: linear-gradient(120deg, #e0f2fe 0%, #bae6fd 52%, #7dd3fc 100%);
+  border: 3px solid #f0f9ff; border-radius: 18px;
+  padding: 16px 22px; margin: 2px 0;
+  box-shadow: 0 14px 30px rgba(0,0,0,.35), 0 0 24px rgba(56,189,248,.35);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.mid-card:hover, .mid-card:focus-visible {
+  transform: translateY(-3px); outline: none;
+  box-shadow: 0 18px 36px rgba(0,0,0,.42), 0 0 34px rgba(56,189,248,.62);
+}
+.mid-card .boss-badge { background: #075985; color: #e0f2fe; }
+.mid-card h3 { margin: 0 0 3px; font-size: calc(19.5px * var(--s)); color: #082f49; }
+.mid-card .boss-meta { font-size: calc(14.5px * var(--s)); font-weight: 700; color: #0c4a6e; }
+.mid-card .boss-cta { background: #0c4a6e; color: #f0f9ff; border-color: #e0f2fe; font-size: calc(15px * var(--s)); padding: 9px 18px; }
 
 /* Compact test button in teacher/quick chapter list */
 .list-sec-head {
@@ -615,9 +638,11 @@ function renderRealm(volId) {
       <div><strong>${rl.mascot_name}:</strong> ${rl.mascot_line}</div>
     </div>
   `;
-  document.getElementById("station-grid").innerHTML = vchs.map((c, idx) => {
+  const sg = document.getElementById("station-grid");
+  sg.classList.toggle("grid-4", volId === "VOL1");
+  sg.innerHTML = vchs.map((c, idx) => {
     const isDone = !!doneMap[c.ch];
-    return `<button type="button" class="station ${isDone?'done':''}" onclick="openStation('${c.ch}')">
+    const cardHtml = `<button type="button" class="station ${isDone?'done':''}" onclick="openStation('${c.ch}')">
       <div class="st-top">
         <span class="st-code">${c.ch}</span>
         <span class="st-lvl">Mức ${c.level}</span>
@@ -627,6 +652,30 @@ function renderRealm(volId) {
       <div class="st-meta">Thư mục: <code>${c.folder}</code> · ${c.probs.length} bài thực hành</div>
       <div class="st-cta">${isDone?'✓ Đã hoàn thành — Nhấn để ôn lại':'▶ Khám phá trạm này →'}</div>
     </button>`;
+    if (volId === "VOL1" && c.ch === "CH04") {
+      let bm = {};
+      try { bm = JSON.parse(localStorage.getItem(TEST_BEST_KEY) || "{}"); } catch (e) {}
+      const mb = bm["VOL1_MID"];
+      const mbHtml = mb
+        ? `<span class="boss-best">${mb.pct >= 80 ? '🏆 Đạt' : '📈 Kỷ lục'}: ${mb.score}/${mb.total} (${mb.pct}%)</span>`
+        : `<span class="boss-best" style="color:#0c4a6e">Kiểm tra sau CH01–CH04</span>`;
+      return cardHtml + `
+        <a class="mid-card" href="tests/VOL1_MID.html">
+          <div class="boss-left">
+            <div class="boss-ico" aria-hidden="true" style="width:56px;height:56px;font-size:28px">⚡</div>
+            <div>
+              <span class="boss-badge">CHECKPOINT GIỮA TẬP 1 · TÍNH GIỜ</span>
+              <h3>BÀI TEST KIỂM TRA CH01–CH04 — Nền tảng Python</h3>
+              <div class="boss-meta">4 phần (TN · Đ/S · Xếp code · Thực hành) · ⏱ 35 phút · 10 điểm</div>
+            </div>
+          </div>
+          <div class="boss-right">
+            <span class="boss-cta">▶ Làm bài kiểm tra →</span>
+            ${mbHtml}
+          </div>
+        </a>`;
+    }
+    return cardHtml;
   }).join("");
 
   let bestMap = {};
@@ -696,7 +745,10 @@ function renderList() {
     const tb = bestMap[rl.id];
     const mins = TEST_MINS[rl.id] || 30;
     const tbTxt = tb ? ` · Kỷ lục: ${tb.score}/${tb.total}` : "";
-    return `<div class="list-sec"><div class="list-sec-head"><h3>${rl.vol_label} · ${rl.realm_name} (${items.length} chương)</h3><a class="list-test-btn" href="tests/${rl.id}.html">🏆 Test ${rl.vol_label} (${mins} phút)${tbTxt}</a></div><div class="list-grid">` +
+    const midBtn = rl.id === "VOL1"
+      ? `<a class="list-test-btn" style="background:linear-gradient(180deg,#bae6fd,#38bdf8);border-color:#0284c7;color:#082f49" href="tests/VOL1_MID.html">⚡ Test CH01–CH04 (35 phút)</a>`
+      : "";
+    return `<div class="list-sec"><div class="list-sec-head"><h3>${rl.vol_label} · ${rl.realm_name} (${items.length} chương)</h3><div style="display:flex;gap:8px;flex-wrap:wrap">${midBtn}<a class="list-test-btn" href="tests/${rl.id}.html">🏆 Test ${rl.vol_label} (${mins} phút)${tbTxt}</a></div></div><div class="list-grid">` +
       items.map(c => `<div class="l-card ${doneMap[c.ch]?'done':''}">
         <div style="display:flex;align-items:center;gap:6px"><span class="st-code">${c.ch}</span><span class="st-lvl">${c.level}</span>
         <label style="margin-left:auto;font-size:13.5px;font-weight:700;color:#15803d;cursor:pointer"><input type="checkbox" ${doneMap[c.ch]?'checked':''} onchange="toggleStationDone('${c.ch}',this.checked)"> Xong</label></div>

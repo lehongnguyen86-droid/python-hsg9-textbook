@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## [v1.3.2-vol1-mid-test] — 2026-12-31
+- **Bổ sung bài test Checkpoint giữa Tập 1 (`tests/VOL1_MID.html`, `CH01–CH04`, 35 phút · 10,0 điểm):**
+  - Đủ 4 phần chuẩn giống `VOL1.html`: Trắc nghiệm (`12` câu · `3,0` đ), Đúng/Sai (`4` câu/`16` ý · `2,0` đ), Sắp xếp code (`4` bài · `2,0` đ) và Thực hành (`2` bài · `3,0` đ: `VOL1_MID_B01_DEM_NAM_NHUAN.py` & `VOL1_MID_B02_CHAN_VA_DOI_XUNG.py`, nộp Google Drive).
+  - Gắn thẻ **`⚡ BÀI TEST KIỂM TRA CH01–CH04`** ngay sau trạm `CH04` trong bản đồ Tập 1 (`#vol=VOL1`) và nút truy cập nhanh trong `Danh sách chương` (`#list`).
+
 ## [v1.3.1-vol1-full-test] — 2026-12-31
 - **Nâng cấp bài test cuối Tập 1 (`tests/VOL1.html`, 45 phút · 10,0 điểm) thành đủ 4 phần:**
   - **Phần I — Trắc nghiệm:** 12 câu × 0,25 đ = **3,0 đ** (phủ `CH01–CH08`).

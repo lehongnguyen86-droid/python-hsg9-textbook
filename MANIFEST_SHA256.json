@@ -1,8 +1,8 @@
 {
   "repo": "PUBLIC",
   "version": "v1.3.0-volume-tests",
-  "file_count": 78,
-  "total_bytes": 6701875,
+  "file_count": 79,
+  "total_bytes": 6771056,
   "files": [
     {
       "path": ".gitignore",
@@ -56,8 +56,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 5259,
-      "sha256": "77ae61031a32ca512f57114556e9073713460b6d77747209d339e445953b89e9"
+      "bytes": 5914,
+      "sha256": "f1f1d76e63d1deef423c74f22df80db9cbc3780ced3d05147852ee860fad329a"
     },
     {
       "path": "chapters/CH01/A4.html",
@@ -361,8 +361,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 75697,
-      "sha256": "1f1ee87525f65b8f578077805f7c3a81cb79b0bb6dd56d827c636cd602d49d4d"
+      "bytes": 78519,
+      "sha256": "5179b51d6d30a2bfaea8d22fdeeaf421e9b33f22f3d93abf1fd006fd31b7d84f"
     },
     {
       "path": "README.md",
@@ -373,6 +373,11 @@
       "path": "tests/VOL1.html",
       "bytes": 65854,
       "sha256": "77cea85c4e4bb07cf3ef06820f82ed92e11d572c2d20594962a36900edd0b838"
+    },
+    {
+      "path": "tests/VOL1_MID.html",
+      "bytes": 65704,
+      "sha256": "91dcf0e55d4730cb4a38c1e658c0fddf630a0c79b9a9e70be79d3ba689c45de0"
     },
     {
       "path": "tests/VOL2.html",
