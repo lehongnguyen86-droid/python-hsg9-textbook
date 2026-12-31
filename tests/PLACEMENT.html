@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Bài Test Xếp Lớp Đầu Vào — Định Vị Lộ Trình Python HSG9</title>
+<style>
+:root { --s: 1; --gold: #facc15; --card: #fffdf7; --ink: #0f172a; }
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; min-height: 100%;
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  background: linear-gradient(155deg,#0f172a 0%,#1e3a5f 48%,#0c4a6e 100%);
+  color: #f8fafc; background-attachment: fixed;
+}
+code, pre { font-family: Consolas, "Cascadia Code", monospace; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 10px 18px; background: rgba(15,23,42,.92); backdrop-filter: blur(12px);
+  border-bottom: 2px solid rgba(250,204,21,.4);
+}
+.tb-left, .tb-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tbtn {
+  display: inline-flex; align-items: center; gap: 5px; padding: 7px 13px; border-radius: 999px;
+  border: 1.5px solid rgba(255,255,255,.22); background: rgba(30,41,59,.88); color: #f8fafc;
+  font-family: inherit; font-weight: 700; font-size: calc(14.5px * var(--s)); text-decoration: none; cursor: pointer;
+}
+.tbtn:hover { background: #0284c7; border-color: #7dd3fc; }
+.tbtn.submit { background: linear-gradient(180deg,#fde047,#f59e0b); color: #451a03; border-color: #fef9c3; font-weight: 900; }
+.badge { background: rgba(56,189,248,.18); border: 1.5px solid rgba(125,211,252,.6); color: #bae6fd; font-weight: 900; font-size: 14px; padding: 5px 12px; border-radius: 999px; }
+.timer { padding: 6px 14px; border-radius: 999px; background: #0f172a; border: 2px solid #22c55e; color: #86efac; font-family: Consolas, monospace; font-weight: 900; font-size: 18px; }
+.timer.warn { border-color: #f59e0b; color: #fde047; }
+.timer.danger { border-color: #ef4444; color: #fecaca; }
+
+.wrap { max-width: 1060px; margin: 0 auto; padding: 24px 18px 64px; }
+.screen { display: none; } .screen.active { display: block; }
+
+.hero-card {
+  background: var(--card); color: var(--ink); border-radius: 26px; padding: 30px 34px;
+  border: 4px solid #38bdf8; box-shadow: 0 28px 68px rgba(0,0,0,.5); text-align: center;
+}
+.ico-ring {
+  width: 86px; height: 86px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 44px; background: radial-gradient(circle at 35% 30%,#e0f2fe,#38bdf8 60%,#0369a1 100%);
+  border: 4px solid #fff; box-shadow: 0 12px 26px rgba(2,132,199,.45);
+}
+.hero-card h1 { margin: 6px 0 10px; font-size: clamp(26px, 3vw, 35px); line-height: 1.25; }
+.hero-sub { margin: 0 auto 18px; max-width: 740px; color: #475569; font-size: 17px; line-height: 1.5; }
+.tier-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin-bottom: 18px; text-align: left; }
+.t-box { background: #f8fafc; border: 2px solid #cbd5e1; border-top: 5px solid var(--tc); border-radius: 14px; padding: 12px 13px; }
+.t-box strong { display: block; font-size: 15px; color: #0f172a; margin-bottom: 4px; }
+.t-box span { font-size: 13.5px; color: #475569; line-height: 1.38; display: block; }
+.prev-rec { display: none; margin: 0 auto 16px; padding: 11px 16px; border-radius: 12px; background: #ecfdf5; border: 2px solid #22c55e; color: #166534; font-weight: 800; font-size: 15.5px; }
+.prev-rec.show { display: block; }
+.cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+.btn-pri {
+  border: 3px solid #fef9c3; cursor: pointer; font-family: inherit; font-weight: 900; font-size: 20px; color: #451a03;
+  padding: 13px 32px; border-radius: 999px; background: linear-gradient(180deg,#fef08a,#facc15 50%,#d97706);
+  box-shadow: 0 12px 26px rgba(180,83,9,.38); text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-pri:hover { transform: translateY(-2px) scale(1.02); }
+.btn-sec {
+  border: 2px solid #7dd3fc; background: #e0f2fe; color: #0c4a6e; font-family: inherit;
+  font-weight: 800; font-size: 16px; padding: 12px 20px; border-radius: 999px; text-decoration: none; cursor: pointer;
+}
+
+/* QUIZ */
+.prog-bar { height: 10px; background: rgba(255,255,255,.18); border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+.prog-bar i { display: block; height: 100%; background: linear-gradient(90deg,#38bdf8,#22c55e,#facc15); transition: width .25s; }
+.q-card { background: var(--card); color: var(--ink); border-radius: 22px; padding: 26px 28px; border: 3px solid rgba(56,189,248,.65); box-shadow: 0 20px 48px rgba(0,0,0,.42); }
+.q-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 2px solid #e2e8f0; }
+.q-pill { background: #0f172a; color: #fde047; font-weight: 900; padding: 4px 12px; border-radius: 999px; font-size: 14.5px; }
+.q-tier { background: #e0f2fe; color: #075985; font-weight: 800; padding: 4px 11px; border-radius: 8px; font-size: 14px; }
+.q-text { font-size: 20px; font-weight: 700; line-height: 1.5; margin: 0 0 14px; }
+.q-text code { background: #e2e8f0; padding: 1px 6px; border-radius: 5px; font-size: .92em; }
+.q-code { background: #0f172a; color: #e2e8f0; border-radius: 13px; padding: 14px 16px; margin: 0 0 16px; font-size: 16.5px; line-height: 1.5; overflow-x: auto; }
+.opts { display: grid; gap: 11px; }
+.opt {
+  display: flex; align-items: flex-start; gap: 12px; width: 100%; text-align: left; font-family: inherit; cursor: pointer;
+  padding: 13px 15px; border-radius: 13px; background: #fff; border: 2.5px solid #cbd5e1; color: #0f172a; font-size: 17.5px; font-weight: 600;
+}
+.opt:hover { border-color: #0284c7; background: #f0f9ff; }
+.opt.sel { border-color: #0284c7; background: #e0f2fe; }
+.opt-k { flex-shrink: 0; width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: #e2e8f0; font-weight: 900; }
+.opt.sel .opt-k { background: #0284c7; color: #fff; }
+.q-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+.palette { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 16px; }
+.p-dot {
+  width: 36px; height: 36px; border-radius: 9px; border: 2px solid rgba(255,255,255,.28); background: rgba(15,23,42,.78);
+  color: #e2e8f0; font-weight: 800; cursor: pointer; font-family: inherit;
+}
+.p-dot.ans { background: #0284c7; border-color: #7dd3fc; color: #fff; }
+.p-dot.cur { border-color: #facc15; box-shadow: 0 0 0 3px rgba(250,204,21,.45); }
+
+/* RESULT */
+.rec-hero {
+  background: linear-gradient(135deg,#f0fdf4 0%,#fffdf7 70%); color: var(--ink);
+  border-radius: 24px; padding: 28px 30px; border: 4px solid #22c55e;
+  box-shadow: 0 24px 60px rgba(0,0,0,.48); margin-bottom: 20px;
+}
+.rec-badge { display: inline-block; padding: 5px 14px; border-radius: 999px; background: #16a34a; color: #fff; font-weight: 900; font-size: 14.5px; margin-bottom: 10px; }
+.rec-hero h2 { margin: 0 0 8px; font-size: clamp(24px, 2.8vw, 32px); color: #0f172a; }
+.rec-hero p { margin: 0 0 14px; font-size: 17px; color: #334155; line-height: 1.5; }
+.tier-res { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; margin-bottom: 20px; }
+.tr-card { background: var(--card); color: var(--ink); border-radius: 16px; padding: 16px 18px; border: 2px solid #cbd5e1; border-left: 7px solid var(--tc); }
+.tr-card.start-here { border-color: #facc15; background: #fffbeb; }
+.bar { height: 10px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin: 8px 0; }
+.bar i { display: block; height: 100%; border-radius: 999px; }
+.rev-card { background: var(--card); color: var(--ink); border-radius: 18px; padding: 20px 22px; }
+.rev-it { border: 1.5px solid #cbd5e1; border-left: 6px solid #dc2626; border-radius: 11px; padding: 11px 14px; margin-bottom: 10px; background: #fef2f2; }
+.rev-it.ok { border-left-color: #16a34a; background: #f0fdf4; }
+
+@media (max-width: 820px) {
+  .tier-grid { grid-template-columns: repeat(2, 1fr); }
+  .tier-res { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .tier-grid { grid-template-columns: 1fr; }
+  .hero-card, .q-card { padding: 18px 15px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="tb-left">
+    <a class="tbtn" href="../index.html">← Trang chủ 3D</a>
+    <span class="badge">🧭 Test xếp lớp đầu vào · 16 câu</span>
+  </div>
+  <div class="tb-right">
+    <div class="timer" id="timer" style="display:none">⏱ <span id="t-txt">20:00</span></div>
+    <button type="button" class="tbtn submit" id="tb-sub" style="display:none" onclick="finishTest()">📤 Xem gợi ý lộ trình</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="screen active" id="scr-start">
+    <div class="hero-card">
+      <div class="ico-ring" aria-hidden="true">🧭</div>
+      <h1>Em nên bắt đầu học từ Tập nào, Chương mấy?</h1>
+      <p class="hero-sub">Làm nhanh bài test xếp lớp gồm <strong>16 câu trắc nghiệm phân tầng (20 phút)</strong> từ cơ bản đến Quy hoạch động. Hệ thống sẽ chỉ ra <strong>đúng Tập &amp; Chương xuất phát phù hợp nhất</strong> với em.</p>
+      <div class="tier-grid" id="tier-overview"></div>
+      <div class="prev-rec" id="prev-rec"></div>
+      <div class="cta-row">
+        <button type="button" class="btn-pri" onclick="startTest()">▶ Bắt đầu test đầu vào (20 phút)</button>
+        <a class="btn-sec" href="../index.html">← Chọn chương tự do</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="scr-quiz">
+    <div class="prog-bar"><i id="p-fill" style="width:0%"></i></div>
+    <div class="q-card">
+      <div class="q-head">
+        <span class="q-pill" id="q-pill">Câu 1 / 16</span>
+        <span class="q-tier" id="q-tier"></span>
+      </div>
+      <p class="q-text" id="q-text"></p>
+      <pre class="q-code" id="q-code" style="display:none"></pre>
+      <div class="opts" id="opts"></div>
+      <div class="q-nav">
+        <button type="button" class="btn-sec" id="b-prev" onclick="go(cur - 1)">← Câu trước</button>
+        <span id="q-stat" style="font-weight:800;color:#475569"></span>
+        <button type="button" class="btn-pri" style="font-size:16px;padding:10px 22px" id="b-next" onclick="nextOrFinish()">Câu tiếp →</button>
+      </div>
+    </div>
+    <div class="palette" id="palette"></div>
+  </section>
+
+  <section class="screen" id="scr-result">
+    <div class="rec-hero" id="rec-hero"></div>
+    <div class="tier-res" id="tier-res"></div>
+    <div class="rev-card">
+      <h3 style="margin:0 0 12px;color:#0c4a6e">📝 Chi tiết đáp án &amp; giải thích (16 câu)</h3>
+      <div id="rev-list"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const AUDIO_REFS = [];
+const PLACE_KEY = "hsg9_placement_v1";
+const LAST_KEY = "hsg9_last_ch_v1";
+const DATA = {"tiers": [{"id": "T1", "name": "Tầng 1 · Tập 1A (CH01–CH04)", "vol": "VOL1", "vol_name": "Tập 1 — Khu rừng Khởi nguyên", "fallback_ch": "CH01", "desc": "Biến, kiểu dữ liệu, rẽ nhánh, vòng lặp & hàm cơ bản.", "color": "#0284c7"}, {"id": "T2", "name": "Tầng 2 · Tập 1B (CH05–CH08)", "vol": "VOL1", "vol_name": "Tập 1 — Khu rừng Khởi nguyên", "fallback_ch": "CH05", "desc": "Xâu ký tự, list/tham chiếu, set/dict & ma trận 2 chiều.", "color": "#0d9488"}, {"id": "T3", "name": "Tầng 3 · Tập 2 (CH09–CH14)", "vol": "VOL2", "vol_name": "Tập 2 — Thung lũng Số học", "fallback_ch": "CH09", "desc": "Ước/chính phương, Euclid ƯCLN, Sàng Eratosthenes, Prefix Sum & Hai con trỏ.", "color": "#d97706"}, {"id": "T4", "name": "Tầng 4 · Tập 3 & 4 (CH15–CH28)", "vol": "VOL3", "vol_name": "Tập 3 — Mê cung Thuật toán", "fallback_ch": "CH15", "desc": "Binary Search, Tham lam, BFS đồ thị & Quy hoạch động.", "color": "#9333ea"}], "questions": [{"tier": "T1", "ch": "CH01", "vol": "VOL1", "q": "Kết quả của <code>print(\"10\" + \"2\", -7 // 3)<\/code> trong Python là?", "code": "", "opts": ["12 -2", "102 -2", "102 -3", "12 -3"], "ans": 2, "exp": "Cộng 2 xâu nối chuỗi ra \"102\". Chia nguyên // làm tròn xuống nên -7 // 3 = -3."}, {"tier": "T1", "ch": "CH02", "vol": "VOL1", "q": "Đoạn code <code>if a != 0 and b % a == 0:<\/code> an toàn khi <code>a = 0<\/code> nhờ cơ chế nào?", "code": "", "opts": ["Đoản mạch (short-circuit) của toán tử and", "Tự ép kiểu float", "Tự bỏ qua lỗi chia 0", "Ưu tiên % hơn and"], "ans": 0, "exp": "Vế trái a != 0 sai nên Python dừng ngay, không tính b % a."}, {"tier": "T1", "ch": "CH03", "vol": "VOL1", "q": "<code>list(range(5, 0, -2))<\/code> tạo ra danh sách nào?", "code": "", "opts": ["[5, 3, 1]", "[5, 3, 1, -1]", "[5, 3]", "[]"], "ans": 0, "exp": "Bắt đầu từ 5, giảm dần 2, dừng trước khi <= 0 → [5, 3, 1]."}, {"tier": "T1", "ch": "CH04", "vol": "VOL1", "q": "Đoạn code sau in ra kết quả gì?", "code": "x = 10\ndef f(x):\n    x = 5\n    return x\nprint(f(x), x)", "opts": ["5 5", "10 10", "5 10", "Lỗi NameError"], "ans": 2, "exp": "x bên trong f() là biến cục bộ nên biến x bên ngoài vẫn bằng 10."}, {"tier": "T2", "ch": "CH05", "vol": "VOL1", "q": "Cho <code>s = \"Python3\"<\/code>. Giá trị của <code>s[1:4]<\/code> là?", "code": "", "opts": ["Pyt", "yth", "ytho", "hon"], "ans": 1, "exp": "Slicing [1:4] lấy các chỉ số 1, 2, 3 → \"yth\"."}, {"tier": "T2", "ch": "CH06", "vol": "VOL1", "q": "Cách tạo ma trận <code>R × C<\/code> toàn số <code>0<\/code> ĐÚNG (không bị dính chung hàng)?", "code": "", "opts": ["[[0] * C] * R", "[[0] * C for _ in range(R)]", "[0] * (R * C)", "tuple([0] * C) * R"], "ans": 1, "exp": "[[0]*C]*R làm cả R hàng dùng chung 1 list. Phải dùng list comprehension."}, {"tier": "T2", "ch": "CH07", "vol": "VOL1", "q": "Độ phức tạp trung bình của phép kiểm tra <code>x in s<\/code> khi <code>s<\/code> là <code>set<\/code>?", "code": "", "opts": ["O(n)", "O(1)", "O(log n)", "O(n²)"], "ans": 1, "exp": "set dùng bảng băm (hash table) nên tra cứu trung bình O(1)."}, {"tier": "T2", "ch": "CH08", "vol": "VOL1", "q": "Điều kiện đúng để lọc mọi ô trên <strong>đường viền<\/strong> ma trận <code>R × C<\/code> (không cộng trùng góc)?", "code": "", "opts": ["r == 0 and c == 0", "r == 0 or r == R - 1 or c == 0 or c == C - 1", "r == c", "r + c == R"], "ans": 1, "exp": "Chạm ít nhất 1 trong 4 cạnh biên đảm bảo mỗi ô biên chỉ tính đúng 1 lần."}, {"tier": "T3", "ch": "CH09", "vol": "VOL2", "q": "Cách kiểm tra số chính phương <code>n ≤ 10¹⁸<\/code> chính xác tuyệt đối trong Python?", "code": "", "opts": ["math.sqrt(n).is_integer()", "math.isqrt(n) ** 2 == n", "n ** 0.5 % 1 == 0", "int(n ** 0.5) == n ** 0.5"], "ans": 1, "exp": "math.isqrt(n) tránh sai số dấu phẩy động 53-bit."}, {"tier": "T3", "ch": "CH10", "vol": "VOL2", "q": "Công thức tính <code>BCNN(a, b)<\/code> (<code>a, b &gt; 0<\/code>) chuẩn không dùng float?", "code": "", "opts": ["a * b / math.gcd(a, b)", "a // math.gcd(a, b) * b", "math.gcd(a, b) // (a * b)", "a + b - math.gcd(a, b)"], "ans": 1, "exp": "Chia nguyên trước a // gcd(a, b) rồi nhân b."}, {"tier": "T3", "ch": "CH11", "vol": "VOL2", "q": "Trong Sàng Eratosthenes từ số nguyên tố <code>p<\/code>, vòng lặp trong nên bắt đầu từ?", "code": "", "opts": ["p", "2 * p", "p * p", "p + 1"], "ans": 2, "exp": "Các bội nhỏ hơn p*p đều đã bị đánh dấu trước đó → O(N log log N)."}, {"tier": "T3", "ch": "CH13", "vol": "VOL2", "q": "Với mảng cộng dồn 1-based <code>pref[0] = 0<\/code>, tổng đoạn <code>[L, R]<\/code> trong <code>O(1)<\/code> là?", "code": "", "opts": ["pref[R] - pref[L]", "pref[R] - pref[L - 1]", "pref[R + 1] - pref[L]", "sum(a[L:R])"], "ans": 1, "exp": "Hiệu hai tiền tố pref[R] - pref[L - 1] đúng bằng đoạn [L, R]."}, {"tier": "T4", "ch": "CH16", "vol": "VOL3", "q": "Hàm nào trong <code>bisect<\/code> trả về vị trí đầu tiên có giá trị <code>&gt;= x<\/code> trên mảng đã sắp?", "code": "", "opts": ["bisect_right", "bisect_left", "index", "count"], "ans": 1, "exp": "bisect_left là lower_bound (>= x)."}, {"tier": "T4", "ch": "CH21", "vol": "VOL3", "q": "Cấu trúc dữ liệu chuẩn làm hàng đợi BFS đạt thao tác lấy đầu <code>O(1)<\/code>?", "code": "", "opts": ["list.pop(0)", "collections.deque với popleft()", "set.pop()", "dict.popitem()"], "ans": 1, "exp": "list.pop(0) tốn O(n) dễ TLE; deque.popleft() luôn O(1)."}, {"tier": "T4", "ch": "CH25", "vol": "VOL4", "q": "Kết quả thuật toán Kadane (đoạn con liên tiếp khác rỗng tổng lớn nhất) trên <code>[-5, -2, -8]<\/code>?", "code": "", "opts": ["0", "-2", "-5", "-15"], "ans": 1, "exp": "Phải khởi tạo cur = best = a[0] nên mảng toàn âm trả về -2."}, {"tier": "T4", "ch": "CH26", "vol": "VOL4", "q": "Trong <strong>Ba lô 0/1<\/strong> dùng mảng 1 chiều <code>dp[0..W]<\/code>, vòng lặp dung lượng <code>cap<\/code> phải duyệt?", "code": "", "opts": ["Xuôi: range(w, W + 1)", "Ngược: range(W, w - 1, -1)", "Ngẫu nhiên", "Chỉ xét cap == W"], "ans": 1, "exp": "Duyệt ngược tránh chọn lặp cùng 1 món đồ nhiều lần."}], "titles": {"CH01": "Biến, Kiểu dữ liệu, Biểu thức & Sai số số thực", "CH02": "Rẽ nhánh (if/elif/else), Toán tử Logic & Điều kiện biên", "CH03": "Vòng lặp (for/while), Bất biến vòng lặp & Lồng nhau", "CH04": "Hàm (def), Phạm vi biến, Tham số & Tách module", "CH05": "Xâu ký tự (String), Slicing, Bất biến & Chuẩn hóa", "CH06": "List, Tuple, Tham chiếu Bộ nhớ & List Comprehension", "CH07": "Set, Dictionary, Bảng tần suất & Độ phức tạp O(1)", "CH08": "Mảng 2 chiều (Ma trận), Duyệt lưới & File I/O chuẩn thi", "CH09": "Tính chia hết, Ước – Bội, Đếm ước O(√n) & Số chính phương", "CH10": "ƯCLN (Euclid), BCNN, Phân số tối giản & Chu kỳ dư", "CH11": "Số nguyên tố, Sàng Eratosthenes & Phân tích thừa số", "CH13": "Mảng cộng dồn 1D/2D & Mảng hiệu (Difference Array)", "CH16": "Tìm kiếm nhị phân (Binary Search) & bisect", "CH21": "BFS cơ bản, Thành phần liên thông & Đồ thị hai phía", "CH25": "Kadane, House Robber vòng tròn & Grid DP", "CH26": "Ba lô 0/1 (Knapsack) & Subset Sum", "CH27": "LIS, LCS, DP đoạn & Cắt thanh gỗ"}};
+const LETTERS = ["A", "B", "C", "D"];
+let cur = 0, ans = [], endMs = 0, tid = null;
+
+function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function fmt(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  return String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0");
+}
+function show(id) {
+  ["scr-start","scr-quiz","scr-result"].forEach(x => document.getElementById(x).classList.toggle("active", x === id));
+  document.getElementById("timer").style.display = id === "scr-quiz" ? "inline-flex" : "none";
+  document.getElementById("tb-sub").style.display = id === "scr-quiz" ? "inline-flex" : "none";
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+document.getElementById("tier-overview").innerHTML = DATA.tiers.map(t => `
+  <div class="t-box" style="--tc:${t.color}"><strong>${t.name}</strong><span>${t.desc}</span></div>
+`).join("");
+
+try {
+  const prev = JSON.parse(localStorage.getItem(PLACE_KEY) || "null");
+  if (prev && prev.startCh) {
+    const el = document.getElementById("prev-rec");
+    el.innerHTML = `🧭 Kết quả gần nhất: <strong>${prev.score}/16 đúng</strong> · Gợi ý bắt đầu tại <strong>${prev.volLabel} · ${prev.startCh}</strong> — <a href="../chapters/${prev.startCh}/index.html" style="color:#0369a1">Mở ngay →</a>`;
+    el.classList.add("show");
+  }
+} catch (e) {}
+
+function startTest() {
+  if (tid) clearInterval(tid);
+  cur = 0; ans = new Array(DATA.questions.length).fill(null);
+  endMs = Date.now() + 20 * 60 * 1000;
+  show("scr-quiz"); render(); tick();
+  tid = setInterval(tick, 300);
+}
+function tick() {
+  const r = Math.ceil((endMs - Date.now()) / 1000);
+  document.getElementById("t-txt").textContent = fmt(r);
+  const tb = document.getElementById("timer");
+  tb.classList.toggle("warn", r <= 180 && r > 60);
+  tb.classList.toggle("danger", r <= 60);
+  if (r <= 0) finishTest();
+}
+function render() {
+  const q = DATA.questions[cur];
+  const tier = DATA.tiers.find(t => t.id === q.tier);
+  document.getElementById("q-pill").textContent = `Câu ${cur + 1} / ${DATA.questions.length}`;
+  document.getElementById("q-tier").textContent = `${tier.name} · ${q.ch}`;
+  document.getElementById("q-text").innerHTML = q.q;
+  const ce = document.getElementById("q-code");
+  if (q.code) { ce.textContent = q.code; ce.style.display = "block"; } else ce.style.display = "none";
+  document.getElementById("opts").innerHTML = q.opts.map((o, i) => `
+    <button type="button" class="opt ${ans[cur] === i ? 'sel' : ''}" onclick="pick(${i})">
+      <span class="opt-k">${LETTERS[i]}</span><span>${esc(o)}</span>
+    </button>
+  `).join("");
+  const done = ans.filter(x => x !== null).length;
+  document.getElementById("q-stat").textContent = `Đã chọn ${done} / ${DATA.questions.length}`;
+  document.getElementById("p-fill").style.width = Math.round(done / DATA.questions.length * 100) + "%";
+  document.getElementById("b-prev").disabled = cur === 0;
+  document.getElementById("b-next").textContent = cur === DATA.questions.length - 1 ? "📤 Xem kết quả →" : "Câu tiếp →";
+  document.getElementById("palette").innerHTML = DATA.questions.map((_, i) => `
+    <button type="button" class="p-dot ${ans[i] !== null ? 'ans' : ''} ${i === cur ? 'cur' : ''}" onclick="go(${i})">${i + 1}</button>
+  `).join("");
+}
+function pick(i) { ans[cur] = i; render(); }
+function go(i) { if (i >= 0 && i < DATA.questions.length) { cur = i; render(); } }
+function nextOrFinish() { if (cur < DATA.questions.length - 1) go(cur + 1); else finishTest(); }
+
+function finishTest() {
+  if (tid) { clearInterval(tid); tid = null; }
+  const tierStats = DATA.tiers.map(t => {
+    const qs = DATA.questions.map((q, i) => ({ q, i })).filter(x => x.q.tier === t.id);
+    const ok = qs.filter(x => ans[x.i] === x.q.ans).length;
+    const firstWrong = qs.find(x => ans[x.i] !== x.q.ans);
+    return { tier: t, ok, tot: qs.length, firstWrongCh: firstWrong ? firstWrong.q.ch : null };
+  });
+  const totalOk = tierStats.reduce((s, x) => s + x.ok, 0);
+
+  // Recommend first tier with < 3/4 correct (75%)
+  const weakTier = tierStats.find(x => x.ok < 3);
+  let recVol = "VOL4", recVolLabel = "Tập 4 — Lâu đài Trí tuệ", recCh = "CH27", recReason = "";
+  if (weakTier) {
+    recCh = weakTier.firstWrongCh || weakTier.tier.fallback_ch;
+    const srcQ = DATA.questions.find(q => q.ch === recCh);
+    recVol = srcQ ? srcQ.vol : weakTier.tier.vol;
+    recVolLabel = {
+      VOL1: "Tập 1 — Khu rừng Khởi nguyên",
+      VOL2: "Tập 2 — Thung lũng Số học",
+      VOL3: "Tập 3 — Mê cung Thuật toán",
+      VOL4: "Tập 4 — Lâu đài Trí tuệ",
+    }[recVol];
+    recReason = `Em đạt <strong>${weakTier.ok}/${weakTier.tot}</strong> ở <strong>${weakTier.tier.name}</strong>. Bắt đầu từ <strong>${recCh}</strong> giúp em lấp đúng lỗ hổng kiến thức đầu tiên mà không phải học lại phần đã vững!`;
+  } else {
+    recReason = `Xuất sắc! Em đạt <strong>từ 3/4 trở lên ở cả 4 tầng (${totalOk}/16 câu)</strong>. Em có thể đi thẳng vào <strong>Tập 4 (CH27–CH28)</strong> và thử sức ngay các bài Test tổng kết cuối tập!`;
+  }
+
+  try {
+    localStorage.setItem(PLACE_KEY, JSON.stringify({ score: totalOk, total: 16, startVol: recVol, volLabel: recVolLabel, startCh: recCh, date: new Date().toLocaleDateString("vi-VN") }));
+    localStorage.setItem(LAST_KEY, recCh);
+  } catch (e) {}
+
+  const chTitle = DATA.titles[recCh] || "";
+  document.getElementById("rec-hero").innerHTML = `
+    <span class="rec-badge">🎯 GỢI Ý LỘ TRÌNH CÁ NHÂN · ${totalOk}/16 CÂU ĐÚNG</span>
+    <h2>Em nên bắt đầu học từ ${recVolLabel} · ${recCh}</h2>
+    <p><strong>${recCh}:</strong> ${chTitle}<br>${recReason}</p>
+    <div class="cta-row" style="justify-content:flex-start">
+      <a class="btn-pri" href="../chapters/${recCh}/index.html">▶ Bắt đầu học ngay từ ${recCh} →</a>
+      <a class="btn-sec" href="../index.html#vol=${recVol}">🗺 Xem bản đồ ${recVolLabel.split('—')[0].trim()}</a>
+      <button type="button" class="btn-sec" style="background:#f1f5f9;border-color:#cbd5e1;color:#0f172a" onclick="startTest()">🔄 Làm lại test đầu vào</button>
+    </div>
+  `;
+
+  document.getElementById("tier-res").innerHTML = tierStats.map(x => {
+    const pct = Math.round(x.ok / x.tot * 100);
+    const isStart = weakTier && weakTier.tier.id === x.tier.id;
+    const status = x.ok >= 3 ? "✅ Đã vững" : (isStart ? "🎯 Nên bắt đầu tại đây" : "📌 Nên học sau khi vững tầng trước");
+    return `<div class="tr-card ${isStart ? 'start-here' : ''}" style="--tc:${x.tier.color}">
+      <div style="display:flex;justify-content:space-between;font-weight:800"><span>${x.tier.name}</span><span>${x.ok}/${x.tot} (${pct}%)</span></div>
+      <div class="bar"><i style="width:${pct}%;background:${x.ok>=3?'#16a34a':x.tier.color}"></i></div>
+      <small style="font-weight:700;color:#334155">${status}</small>
+    </div>`;
+  }).join("");
+
+  document.getElementById("rev-list").innerHTML = DATA.questions.map((q, i) => {
+    const ok = ans[i] === q.ans;
+    const u = ans[i] === null ? "<em>Chưa chọn</em>" : `<strong>${LETTERS[ans[i]]}.</strong> ${esc(q.opts[ans[i]])}`;
+    return `<div class="rev-it ${ok ? 'ok' : ''}">
+      <div><strong>Câu ${i + 1} (${q.ch})</strong> — ${ok ? '✅ Đúng' : '❌ Sai'} · ${q.q}</div>
+      <div style="margin-top:4px;font-size:15px">Bạn chọn: ${u} ${ok ? '' : `| Đáp án đúng: <strong>${LETTERS[q.ans]}.</strong> ${esc(q.opts[q.ans])}`}</div>
+      <div style="margin-top:4px;font-size:14.5px;color:#334155"><strong>Giải thích:</strong> ${esc(q.exp)}</div>
+    </div>`;
+  }).join("");
+
+  show("scr-result");
+}
+</script>
+</body>
+</html>

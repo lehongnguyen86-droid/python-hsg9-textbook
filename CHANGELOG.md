@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## [v1.4.1-placement-test] — 2026-12-31
+- **Bổ sung bài Test xếp lớp đầu vào (`tests/PLACEMENT.html`, 20 phút · 16 câu phân tầng):**
+  - Đánh giá nhanh 4 tầng năng lực từ `CH01` đến `CH28` (4 câu/tầng), tự động gợi ý đúng **Tập & Chương** nên bắt đầu học (lưu `hsg9_placement_v1` & cập nhật `hsg9_last_ch_v1`).
+  - Gắn nút **`🧭 Test đầu vào`** nổi bật ngay thanh CTA trên trang chủ Cuốn sách phép thuật 3D và trong `Danh sách chương` (`#list`).
+
 ## [v1.4.0-all-volume-tests] — 2026-12-31
 - **Triển khai đồng bộ hệ thống 8 bài kiểm tra 4 phần cho cả 4 Tập (`VOL1`–`VOL4`):**
   - Mỗi bài gồm đủ **4 phần chuẩn 10,0 điểm**: Trắc nghiệm (`12` câu · `3,0` đ), Đúng/Sai (`4` câu/`16` ý · `2,0` đ), Sắp xếp code (`4` bài · `2,0` đ) và Bài tập thực hành lập trình Python (`2` bài · `3,0` đ, nộp Google Drive).
