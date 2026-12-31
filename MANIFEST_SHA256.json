@@ -1,8 +1,8 @@
 {
   "repo": "PUBLIC",
   "version": "v1.3.0-volume-tests",
-  "file_count": 79,
-  "total_bytes": 6771056,
+  "file_count": 82,
+  "total_bytes": 7011888,
   "files": [
     {
       "path": ".gitignore",
@@ -56,8 +56,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 5914,
-      "sha256": "f1f1d76e63d1deef423c74f22df80db9cbc3780ced3d05147852ee860fad329a"
+      "bytes": 7062,
+      "sha256": "864b88c98b960575f198397588e3bc3adc0bb452211e9406d4ab1d707da70798"
     },
     {
       "path": "chapters/CH01/A4.html",
@@ -361,8 +361,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 78519,
-      "sha256": "5179b51d6d30a2bfaea8d22fdeeaf421e9b33f22f3d93abf1fd006fd31b7d84f"
+      "bytes": 79250,
+      "sha256": "e4bc4e72d5342d1c718500ce1e825603baa816fabc8eca551d09e65ec28f6d45"
     },
     {
       "path": "README.md",
@@ -381,18 +381,33 @@
     },
     {
       "path": "tests/VOL2.html",
-      "bytes": 46332,
-      "sha256": "32c1fa41cf764a91a807bdf2cc4658da9a442a3f7ac21d3bb389bdab38758e9a"
+      "bytes": 63393,
+      "sha256": "9ac665083fbf45a4ebb91c9d78f55ef42f8a230872db288a5a444da73f8208d4"
+    },
+    {
+      "path": "tests/VOL2_MID.html",
+      "bytes": 63544,
+      "sha256": "4c2798b99e6bf13a26c04c646b276523f03687191b537742bf746617db53a827"
     },
     {
       "path": "tests/VOL3.html",
-      "bytes": 47127,
-      "sha256": "5837d924e82bd9e4834c5cd11bc32bb80f19f414485c3e29ce169b6580915fd7"
+      "bytes": 62927,
+      "sha256": "3540e72df5dc46ac3573813053d4538766500d239ff360f5c93654db89fa7c2a"
+    },
+    {
+      "path": "tests/VOL3_MID.html",
+      "bytes": 64121,
+      "sha256": "92443297af0ebb1fdabf4ec3a1f727d7c2c2fd81175964fc50102b7fbfc7dd2f"
     },
     {
       "path": "tests/VOL4.html",
-      "bytes": 47094,
-      "sha256": "f45f16ce66f49c9065d1c8b5bdaead18051098e14228cfc4cb5a9ff3ac9a021d"
+      "bytes": 62339,
+      "sha256": "97a83792abdd2aa3a0d4ff98089c37587380dba07fce2d052f429d37d77b9752"
+    },
+    {
+      "path": "tests/VOL4_MID.html",
+      "bytes": 63182,
+      "sha256": "73e3b06d5fa6bb683de96e0fabae2b2cb8f28ecd0689b55fb2731dc865ae90f6"
     },
     {
       "path": "vercel.json",

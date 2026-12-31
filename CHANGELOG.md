@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [v1.4.0-all-volume-tests] — 2026-12-31
+- **Triển khai đồng bộ hệ thống 8 bài kiểm tra 4 phần cho cả 4 Tập (`VOL1`–`VOL4`):**
+  - Mỗi bài gồm đủ **4 phần chuẩn 10,0 điểm**: Trắc nghiệm (`12` câu · `3,0` đ), Đúng/Sai (`4` câu/`16` ý · `2,0` đ), Sắp xếp code (`4` bài · `2,0` đ) và Bài tập thực hành lập trình Python (`2` bài · `3,0` đ, nộp Google Drive).
+  - **4 Checkpoint giữa tập (35 phút):** `VOL1_MID.html` (`CH01–CH04`), `VOL2_MID.html` (`CH09–CH11`), `VOL3_MID.html` (`CH15–CH19`), `VOL4_MID.html` (`CH24–CH26`).
+  - **4 Bài test tổng kết cuối tập (45 phút):** `VOL1.html` (`CH01–CH08`), `VOL2.html` (`CH09–CH14`), `VOL3.html` (`CH15–CH23`), `VOL4.html` (`CH24–CH28`).
+  - Toàn bộ `16` bài thực hành đều có ví dụ Input/Output đã kiểm chứng Python; toàn bộ `32` bài sắp xếp code đều được `compile()` kiểm tra cú pháp.
+  - Cập nhật thẻ Checkpoint giữa tập và thẻ Test cuối tập trên cả 4 bản đồ vùng đất (`#vol=VOL1..VOL4`) và `Danh sách chương` (`#list`).
+
 ## [v1.3.2-vol1-mid-test] — 2026-12-31
 - **Bổ sung bài test Checkpoint giữa Tập 1 (`tests/VOL1_MID.html`, `CH01–CH04`, 35 phút · 10,0 điểm):**
   - Đủ 4 phần chuẩn giống `VOL1.html`: Trắc nghiệm (`12` câu · `3,0` đ), Đúng/Sai (`4` câu/`16` ý · `2,0` đ), Sắp xếp code (`4` bài · `2,0` đ) và Thực hành (`2` bài · `3,0` đ: `VOL1_MID_B01_DEM_NAM_NHUAN.py` & `VOL1_MID_B02_CHAN_VA_DOI_XUNG.py`, nộp Google Drive).
